@@ -278,7 +278,7 @@
     }
     body[data-role="member"] [data-leader-only="true"] { display: none !important; }
     @media (min-width: 861px) {
-      body[data-role="member"] .tab-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      body[data-role="member"] .tab-nav { grid-template-columns: 1fr; }
     }
     .role-row {
       display: flex;
@@ -511,10 +511,104 @@
     }
     @media screen {
       body.crisis-mode #emergency-view { display: block; }
+      body.crisis-mode[data-crisis-view="home"] #panel-member { display: none !important; }
       body.crisis-mode[data-crisis-view="command"] #em-hazard-section,
       body.crisis-mode[data-crisis-view="command"] #em-status-strip,
-      body.crisis-mode[data-crisis-view="command"] #em-next60-divider { display: none !important; }
+      body.crisis-mode[data-crisis-view="command"] #em-contacts-drawer { display: none !important; }
+      #panel-member .member-subpane { display: block !important; }
     }
+    .acc-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+    }
+    details.section-accordion {
+      background: #fff;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    details.section-accordion[open] {
+      border-color: var(--teal);
+    }
+    details.section-accordion > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+      background: #f8fafc;
+      user-select: none;
+    }
+    details.section-accordion > summary::-webkit-details-marker { display: none; }
+    details.section-accordion > summary:hover,
+    details.section-accordion > summary:focus-visible {
+      background: #f0f9ff;
+      outline: none;
+    }
+    details.section-accordion > summary .acc-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+    details.section-accordion > summary .acc-chevron {
+      display: inline-block;
+      transition: transform 0.18s ease;
+      font-size: 0.85rem;
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+    details.section-accordion[open] > summary .acc-chevron {
+      transform: rotate(90deg);
+    }
+    details.section-accordion > summary .acc-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--navy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    details.section-accordion[open] > summary .acc-badge {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+    details.section-accordion > .acc-body {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--slate-200);
+    }
+    .em-saved-contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin: 8px 0 12px;
+      font-size: 0.86rem;
+    }
+    .em-contact-item {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+    .em-contact-item strong { display: block; font-size: 0.76rem; color: var(--slate-700); }
     .em-leader-switch {
       display: none;
       gap: 8px;
@@ -897,6 +991,7 @@
     /* Responsive (screen-only so US Letter print width ~739px never triggers mobile 1-column collapse) */
     @media screen and (max-width: 860px) {
       .tab-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      body[data-role="member"] .tab-nav { grid-template-columns: 1fr; }
       .tab-btn:last-child { grid-column: 1 / -1; }
       .dtree { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-2, .grid-3, .fill-grid { grid-template-columns: 1fr; }
@@ -931,6 +1026,29 @@
       }
       th { background: #1e293b !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .badge, .sheet-tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      details.section-accordion { border: none !important; box-shadow: none !important; border-radius: 0 !important; margin: 0 !important; }
+      details.section-accordion > .acc-body { border-top: none !important; padding: 0 !important; }
+      body.print-profile-m1-std details.section-accordion:not(#acc-fridge-card),
+      body.print-profile-m1-large details.section-accordion:not(#acc-fridge-card),
+      body.print-profile-m1-es details.section-accordion:not(#acc-fridge-card),
+      body.print-profile-sn8-flyer details.section-accordion:not(#acc-fridge-card),
+      body.print-profile-m1-std #acc-fridge-card > summary,
+      body.print-profile-m1-large #acc-fridge-card > summary,
+      body.print-profile-m1-es #acc-fridge-card > summary,
+      body.print-profile-sn8-flyer #acc-fridge-card > summary,
+      body.print-profile-m1-std .member-prep-hero,
+      body.print-profile-m1-large .member-prep-hero,
+      body.print-profile-m1-es .member-prep-hero,
+      body.print-profile-sn8-flyer .member-prep-hero,
+      body.print-profile-m1-std .acc-toolbar,
+      body.print-profile-m1-large .acc-toolbar,
+      body.print-profile-m1-es .acc-toolbar,
+      body.print-profile-sn8-flyer .acc-toolbar { display: none !important; }
+      body.print-profile-family-worksheet #acc-fridge-card,
+      body.print-profile-family-worksheet #acc-hazards-care,
+      body.print-profile-family-worksheet #acc-recovery,
+      body.print-profile-family-worksheet .member-prep-hero,
+      body.print-profile-family-worksheet .acc-toolbar { display: none !important; }
       .fill-field input { border: none; border-bottom: 1px solid #000; border-radius: 0; min-height: 20px; padding: 2px 4px; }
       .print-footer-stamp {
         display: block !important;
@@ -2112,7 +2230,7 @@
     <div class="utility-group">
       <button type="button" id="btn-print-kit" class="util-btn" onclick="openModal('print-modal')">Print Kit</button>
       <button type="button" id="btn-large-text" class="util-btn" aria-pressed="false">A+ Larger Text</button>
-      <button type="button" class="util-btn" onclick="openModal('forms-modal')">Forms Index</button>
+      <button type="button" id="btn-forms-index" class="util-btn" data-leader-only="true" onclick="openModal('forms-modal')">Forms Index</button>
       <button type="button" class="util-btn" onclick="openModal('glossary-modal')">Plain-English Guide</button>
       <button type="button" class="util-btn" onclick="openModal('a2hs-modal')">Save to Phone</button>
     </div>
@@ -2153,7 +2271,7 @@
   <!-- ===== 5 CANONICAL TABS (NO MOBILE HORIZONTAL SCROLL) ===== -->
   <nav class="tab-nav-wrap screen-only" aria-label="Main sections">
     <div class="tab-nav" role="tablist">
-      <button type="button" class="tab-btn" role="tab" id="tabbtn-start" aria-controls="panel-start" aria-selected="true" data-tab="start">
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-start" aria-controls="panel-start" aria-selected="false" data-tab="start" data-leader-only="true">
         <span>1. Overview</span>
         <small>Plan Model, Triggers &amp; Sites</small>
       </button>
@@ -2169,7 +2287,7 @@
         <span>4. Stake Plan &amp; Command</span>
         <small>Rollout &amp; Stake Command Kit</small>
       </button>
-      <button type="button" class="tab-btn" role="tab" id="tabbtn-hazards" aria-controls="panel-hazards" aria-selected="false" data-tab="hazards">
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-hazards" aria-controls="panel-hazards" aria-selected="false" data-tab="hazards" data-leader-only="true">
         <span>5. Disruption Appendix</span>
         <small>Recovery Guide &amp; 8 Hazards</small>
       </button>
@@ -2277,9 +2395,21 @@
       </div>
     </div>
 
-    <div id="em-next60-divider" class="em-next60-divider">
-      Next 60 Minutes &amp; Household Status (Member Fridge Card — Scroll Down for Checklist, Green/Yellow/Red &amp; Saved Contacts)
-    </div>
+    <details class="section-accordion" id="em-contacts-drawer">
+      <summary>
+        <span class="acc-title"><span class="acc-chevron" aria-hidden="true">&#9654;</span>My Household Contacts &amp; Print Fridge Card</span>
+        <span class="acc-badge" id="em-contacts-badge">Tap to View</span>
+      </summary>
+      <div class="acc-body">
+        <p style="margin:0 0 8px; font-size:0.84rem; color:var(--slate-700);">Your saved household contacts &amp; shutoffs from this device (100% private):</p>
+        <div id="em-saved-contacts-list" class="em-saved-contacts-grid"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <button type="button" class="btn" style="min-height:40px;" onclick="printProfile('m1-std')">Print Fridge Card (1 Sheet)</button>
+          <button type="button" class="btn btn-outline" style="min-height:40px;" onclick="printProfile('m1-large')">15pt Large Print</button>
+          <button type="button" class="btn btn-outline" style="min-height:40px;" onclick="printProfile('m1-es')">Espa&ntilde;ol (1 Hoja)</button>
+        </div>
+      </div>
+    </details>
   </section>
 
   <main>
@@ -2485,110 +2615,42 @@
     <!-- ========================================================== -->
     <section id="panel-member" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-member">
 
-      <!-- V4.8 PEACETIME-FIRST 3-SUB-TAB BAR (HIDDEN IN EMERGENCY MODE) -->
-      <div class="ward-subtabs member-subtabs screen-only" role="tablist" aria-label="Member preparation sections">
-        <button type="button" id="member-tab-2a" role="tab" aria-controls="member-pane-2a" class="ward-subtab-btn member-subtab-btn active" data-member-sub="2a" aria-selected="true">My Family Prep Worksheet<small>Fillable Tracker, Water Math &amp; Print</small></button>
-        <button type="button" id="member-tab-2b" role="tab" aria-controls="member-pane-2b" class="ward-subtab-btn member-subtab-btn" data-member-sub="2b" aria-selected="false">Prep Guides &amp; 8 Local Hazards<small>Utah Area Guide &amp; Local Home Prep</small></button>
-        <button type="button" id="member-tab-2c" role="tab" aria-controls="member-pane-2c" class="ward-subtab-btn member-subtab-btn" data-member-sub="2c" aria-selected="false">Member Fridge Card<small>Offline Emergency Sheet</small></button>
+      <!-- WARM GOSPEL ENCOURAGEMENT (COMPACT TOP HERO) -->
+      <div class="gospel-banner member-prep-hero screen-only" data-mode="prep">
+        <blockquote>You Are Already More Ready Than You Think &mdash; &ldquo;By small and simple things are great things brought to pass&rdquo; (Alma 37:6)</blockquote>
+        <p>Preparedness is never about fear, perfectionism, or going into debt (<code>GH 22.1.4</code>). Open one section below at a time&mdash;everything you enter saves privately on this device. Tap the red <strong>Emergency Mode</strong> bar above anytime to practice or use during an emergency.</p>
       </div>
 
-      <!-- ===== SUB-TAB 2A: INTERACTIVE FAMILY PREPAREDNESS WORKSHEET (DEFAULT IN PEACETIME) ===== -->
-      <div id="member-pane-2a" role="tabpanel" aria-labelledby="member-tab-2a" class="member-subpane active" data-mode="prep">
-        <div id="family-worksheet-sheet" class="sheet-box" data-print-item="family-worksheet">
-          <div class="sheet-header">
+      <!-- EXPAND / COLLAPSE ALL + QUICK PRINT BAR -->
+      <div class="acc-toolbar screen-only" data-mode="prep" role="region" aria-label="Emergency Prep controls">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="color:var(--navy); font-size:0.9rem;">Emergency Prep Sections (6):</strong>
+          <button type="button" id="btn-member-acc-toggle" class="btn btn-outline" style="min-height:38px; padding:5px 12px; font-size:0.82rem;" onclick="toggleAllAccordions('#panel-member', this)">Expand All</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn" style="min-height:38px; padding:5px 12px; font-size:0.82rem;" onclick="printProfile('m1-std')">Print Fridge Card (1 Sheet)</button>
+          <button type="button" class="btn btn-outline" style="min-height:38px; padding:5px 12px; font-size:0.82rem;" onclick="printProfile('family-worksheet')">Print Family Worksheet</button>
+        </div>
+      </div>
+
+      <!-- FAMILY WORKSHEET WRAPPER (FOR PRINT PROFILE family-worksheet) -->
+      <div id="member-pane-2a" class="member-subpane active" data-mode="prep">
+        <div id="family-worksheet-sheet" class="sheet-box" data-print-item="family-worksheet" style="border:none; box-shadow:none; padding:0; background:transparent;">
+          <div class="sheet-header print-only">
             <div>
-              <span class="sheet-tag teal">Personal &amp; Family Preparedness Worksheet • Saves Privately on This Device</span>
+              <span class="sheet-tag teal">Personal &amp; Family Preparedness Worksheet &bull; Saves Privately on This Device</span>
               <h2 class="sheet-title">My Family Emergency Preparedness Plan &amp; Tracker</h2>
             </div>
-            <span class="screen-only" style="font-size:0.8rem; color:var(--slate-700);">100% private — never sent to a server.</span>
           </div>
 
-          <div class="card card-warn screen-only" style="padding:10px 12px; margin-bottom:12px;">
-            <strong>Cache &amp; Blackout Warning:</strong> Everything you type here saves <strong>only in this browser on this device</strong>. Phone browsers (especially iOS) can clear cached data over time, and web pages won't help if your battery dies in a blackout. <strong>Print your completed worksheet and post it on your fridge!</strong>
-            <div class="prep-toolbar">
-              <button type="button" class="btn" style="min-height:40px;" onclick="printProfile('family-worksheet')">Print My Family Worksheet</button>
-              <button type="button" class="btn btn-outline" style="min-height:40px;" onclick="exportFamilyWorksheet()">Export Local Backup (.json)</button>
-              <button type="button" class="btn btn-outline" style="min-height:40px;" onclick="document.getElementById('prep-import-file').click()">Import Backup</button>
-              <input type="file" id="prep-import-file" accept=".json,application/json" style="display:none;" aria-label="Import family preparedness JSON backup">
-              <button type="button" class="btn btn-outline" style="min-height:40px; border-color:var(--crimson); color:var(--crimson);" onclick="clearFamilyWorksheet()">Clear This Device</button>
-            </div>
-            <div id="prep-backup-msg" class="prep-msg" role="status" aria-live="polite"></div>
-          </div>
-
-          <!-- MODULE 1: HOUSEHOLD WATER & FOOD CALCULATOR -->
-          <h3 style="margin-top:4px;">1. Household Water &amp; Food Calculator (Utah Area Guide)</h3>
-          <div class="fill-grid">
-            <div class="fill-field"><label for="prep-people">Number of People in Household</label><input id="prep-people" type="number" min="0" max="50" inputmode="numeric" data-save-key="v4_prep_people" placeholder="e.g., 4"></div>
-            <div class="fill-field"><label for="prep-pets">Number of Pets (1 gal/pet/day)</label><input id="prep-pets" type="number" min="0" max="30" inputmode="numeric" data-save-key="v4_prep_pets" placeholder="e.g., 1"></div>
-            <div class="fill-field"><label for="prep-water-stored">Drinking Water Stored Right Now (Gallons)</label><input id="prep-water-stored" type="number" min="0" step="0.5" inputmode="decimal" data-save-key="v4_prep_water_stored" placeholder="e.g., 15"></div>
-            <div class="fill-field"><label for="prep-food-days">Non-Perishable Food Supply on Hand (Days — Goal: 14+)</label><input id="prep-food-days" type="number" min="0" max="365" inputmode="numeric" data-save-key="v4_prep_food_days" placeholder="e.g., 14"></div>
-            <div class="fill-field"><label for="prep-rotate-date">Next Kit &amp; Water Rotation Date (Daylight Saving)</label><input id="prep-rotate-date" type="date" data-save-key="v4_prep_rotate_date"></div>
-          </div>
-          <div id="prep-water-calc" class="water-calc-summary" aria-live="polite">
-            <div class="water-stat"><strong id="calc-water-3day">0 gal</strong><small>3-Day Minimum (1 gal/person + pets/day)</small></div>
-            <div class="water-stat"><strong id="calc-water-14day">0 gal</strong><small>14-Day Target Goal (Utah Area Guide)</small></div>
-            <div class="water-stat">
-              <strong id="calc-water-status">Enter household size above</strong>
-              <div class="progress-bar-wrap" style="margin:4px 0 0;"><div class="progress-bar-fill" id="prep-water-bar" style="background:var(--teal);"></div></div>
-            </div>
-          </div>
-
-          <!-- MODULE 2: HOME SHUTOFFS, KIT LOCATIONS & MEETING SPOTS -->
-          <h3>2. Where Things Are in Our Home (Shutoffs, Kits &amp; Meeting Spots)</h3>
-          <div class="fill-grid">
-            <div class="fill-field"><label for="prep-loc-gas">Gas Meter &amp; Non-Sparking Wrench Location (or HOA/Landlord Policy)</label><input id="prep-loc-gas" data-save-key="v4_prep_loc_gas" placeholder="e.g., West side wall, wrench zip-tied to pipe"></div>
-            <div class="fill-field"><label for="prep-loc-water">Main Indoor Culinary Water Shutoff Valve</label><input id="prep-loc-water" data-save-key="v4_prep_loc_water" placeholder="e.g., Basement utility room north wall"></div>
-            <div class="fill-field"><label for="prep-loc-heater">Water Heater Cold-Inlet Valve (40–50 gal Reserve)</label><input id="prep-loc-heater" data-save-key="v4_prep_loc_heater" placeholder="e.g., Utility room, red handle top pipe"></div>
-            <div class="fill-field"><label for="prep-loc-breaker">Main Electrical Breaker Panel</label><input id="prep-loc-breaker" data-save-key="v4_prep_loc_breaker" placeholder="e.g., Garage east wall"></div>
-            <div class="fill-field"><label for="prep-loc-kits">72-Hour Kits / Grab-and-Go Bags Location</label><input id="prep-loc-kits" data-save-key="v4_prep_loc_kits" placeholder="e.g., Front coat closet / garage shelf"></div>
-            <div class="fill-field"><label for="prep-loc-meds">Rescue Meds / Insulin Pouch / O2 Backup Battery</label><input id="prep-loc-meds" data-save-key="v4_prep_loc_meds" placeholder="e.g., Kitchen top shelf + fridge door"></div>
-            <div class="fill-field"><label for="prep-loc-docs">Waterproof Important Docs &amp; Small Cash Location</label><input id="prep-loc-docs" data-save-key="v4_prep_loc_docs" placeholder="e.g., Fireproof box in master closet"></div>
-            <div class="fill-field"><label for="prep-loc-outside">Immediate Outside-Home Meeting Spot (Fire/Gas)</label><input id="prep-loc-outside" data-save-key="v4_prep_loc_outside" placeholder="e.g., Front mailbox / neighbor tree"></div>
-            <div class="fill-field"><label for="prep-loc-rally">Neighborhood Rally / Reunification Fallback Spot</label><input id="prep-loc-rally" data-save-key="v4_prep_loc_rally" placeholder="e.g., Shay Park Pavilion / relative's home"></div>
-          </div>
-
-          <!-- MODULE 3: HOUSEHOLD CONTACTS & REUNIFICATION (SYNCED 1:1 WITH FORM M-1 BACK) -->
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <h3 style="margin-bottom:4px;">3. Household Contacts &amp; Reunification (Auto-Syncs With Member Fridge Card)</h3>
-            <button type="button" class="btn btn-outline screen-only" style="min-height:36px; padding:6px 12px; font-size:0.82rem;" onclick="openSharePrefillModal('family')">Share Family Plan</button>
-          </div>
-          <div class="fill-grid">
-            <div class="fill-field"><label for="prep-m1-household">Our Household Name &amp; Street (Optional)</label><input id="prep-m1-household" data-save-key="v4_m1_household" placeholder="e.g., Smith Family — 412 W Aspen Hills Blvd"></div>
-            <div class="fill-field"><label for="prep-m1-leader-phone">Ministering Companion / Leader Mobile # (For 1-Tap Check-In)</label><input id="prep-m1-leader-phone" type="tel" data-save-key="v4_m1_leader_phone" placeholder="e.g., 801-555-0199"></div>
-            <div class="fill-field"><label for="prep-m1-ward">Our Ward &amp; Assigned FRS Channel (Ch 1–7, Tone 0)</label><input id="prep-m1-ward" data-save-key="v2_m1_ward" placeholder="e.g., Crossroads Ward — FRS Ch 7 (Tone 0)"></div>
-            <div class="fill-field"><label for="prep-m1-relay">Out-of-Area Family Relay (Name &amp; Phone)</label><input id="prep-m1-relay" data-save-key="v2_m1_relay" placeholder="Relative outside Utah Valley"></div>
-            <div class="fill-field"><label for="prep-m1-school">School / Campus / Workplace Emergency Line</label><input id="prep-m1-school" data-save-key="v2_m1_school" placeholder="Riverview Elem (385) 579-7355 / Middle-High / Workplace"></div>
-            <div class="fill-field"><label for="prep-m1-skyward">Authorized School Backup Pickup (2 Local Neighbors in Skyward)</label><input id="prep-m1-skyward" data-save-key="v2_m1_skyward" placeholder="Names + phones (bring Photo ID)"></div>
-            <div class="fill-field"><label for="prep-m1-commuter">East-of-River Commuter Safe Contact (Stay-vs.-Walk Rule)</label><input id="prep-m1-commuter" data-save-key="v2_m1_commuter" placeholder="Coworker/relative east of river"></div>
-            <div class="fill-field"><label for="prep-m1-landlord">Landlord / Property Mgmt 24/7 (or Roommate Contact)</label><input id="prep-m1-landlord" data-save-key="v2_m1_landlord" placeholder="24/7 maintenance + roommate contact"></div>
-            <div class="fill-field"><label for="prep-m1-ins">Home / Renter's Insurance (Loss-of-Use Phone &amp; Policy #)</label><input id="prep-m1-ins" data-save-key="v2_m1_ins" placeholder="Carrier phone + policy #"></div>
-            <div class="fill-field"><label for="prep-m1-buddy">Ministering Companion, EQ/RS District Leader &amp; Rally Spot</label><input id="prep-m1-buddy" data-save-key="v2_m1_buddy" placeholder="Ministering companion + EQ/RS district lead"></div>
-            <div class="fill-field"><label for="prep-m1-dme">Doctor / Pharmacy / Oxygen-DME Supplier (24/7 Line)</label><input id="prep-m1-dme" data-save-key="v2_m1_dme" placeholder="Oxygen cylinder supplier &amp; pharmacy"></div>
-            <div class="fill-field"><label for="prep-m1-pets">Pediatric Rescue Meds / Pets / Special Notes</label><input id="prep-m1-pets" data-save-key="v2_m1_pets" placeholder="Inhaler/EpiPen; leash/carrier; pet water"></div>
-          </div>
-
-          <!-- MODULE 4: 72-HOUR KIT & PANTRY INVENTORY -->
-          <h3>4. 72-Hour Kit &amp; Pantry Inventory (8 Essentials + Medical/Pets)</h3>
-          <div style="font-size:0.82rem; font-weight:700; color:var(--teal);" id="kit72-count">0 of 10 complete (0%)</div>
-          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="kit72-bar" style="background:var(--teal);"></div></div>
-          <div class="grid-2">
-            <ul class="check-list">
-              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_1"><label><strong>Shelter &amp; Warmth:</strong> Sleeping bags/blankets, seasonal layers, tarp/tent, sturdy shoes by beds.</label></li>
-              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_2"><label><strong>Food &amp; Cooking:</strong> 3+ days ready-to-eat food, manual can opener, safe outdoor stove/fuel.</label></li>
-              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_3"><label><strong>Water &amp; Filter:</strong> Food-grade water containers (off concrete) + filter or unscented bleach.</label></li>
-              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_4"><label><strong>Light &amp; Power:</strong> Headlamps/flashlights, spare batteries, charged phone power bank.</label></li>
-              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_5"><label><strong>Comms:</strong> Battery/hand-crank NOAA radio + Ward FRS walkie-talkies (Ch 1–7, Tone 0).</label></li>
-            </ul>
-            <ul class="check-list">
-              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_6"><label><strong>Medical &amp; Hygiene:</strong> First-aid kit, 2–3 wk Rx, N95 masks, soap, double-liner toilet bags + litter.</label></li>
-              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_7"><label><strong>Small Cash:</strong> $20–$50+ in $1/$5 bills &amp; coins for offline purchases.</label></li>
-              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_8"><label><strong>Docs &amp; Comfort:</strong> Waterproof ID/insurance copies, scriptures, kids' quiet activities.</label></li>
-              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_9"><label><strong>Medical Power / Meds (SN-1/2):</strong> O2/CPAP battery tested &amp; insulin cool-pack pouch staged (or N/A).</label></li>
-              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_10"><label><strong>Infants / Pets / Commuter:</strong> Formula/diapers, pet food/carrier, Jordan River car bag (or N/A).</label></li>
-            </ul>
-          </div>
-
-          <!-- MODULE 5: HOUSEHOLD READINESS CHECKLIST (TIER A & TIER B) -->
+          <!-- ACCORDION 1 (OPEN BY DEFAULT): 30-DAY QUICK WINS & $20 STARTER TRACK -->
+          <details class="section-accordion" id="acc-quick-wins" open>
+            <summary>
+              <span class="acc-title"><span class="acc-chevron" aria-hidden="true">&#9654;</span>1. Start Here: 30-Day Quick Wins &amp; $20 Starter Track</span>
+              <span class="acc-badge" id="acc-badge-quick">0/10 done</span>
+            </summary>
+            <div class="acc-body">
+              <!-- MODULE 5: HOUSEHOLD READINESS CHECKLIST (TIER A & TIER B) -->
           <h3>5. Household Readiness Checklist (Tier A Quick Wins &amp; Tier B Steady Growth)</h3>
           <div class="grid-2">
             <div>
@@ -2596,7 +2658,7 @@
               <div style="font-size:0.82rem; font-weight:700; color:var(--green);" id="quick-wins-count">0 of 10 complete</div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="quick-wins-bar"></div></div>
               <ul class="check-list">
-                <li><input type="checkbox" data-check-group="quick" data-save-key="v2_chk_q1"><label>Filled &amp; printed <strong>Form M-1</strong> (fridge/nightstand copy).</label></li>
+                <li><input type="checkbox" data-check-group="quick" data-save-key="v2_chk_q1"><label>Filled &amp; printed <strong>Member Fridge Card</strong> (fridge/nightstand copy).</label></li>
                 <li><input type="checkbox" data-check-group="quick" data-save-key="v2_chk_q2"><label>Saved Intermountain Saratoga ER &amp; local lifelines offline.</label></li>
                 <li><input type="checkbox" data-check-group="quick" data-save-key="v2_chk_q3"><label>Signed up for City/County Everbridge alerts (phone or landline).</label></li>
                 <li><input type="checkbox" data-check-group="quick" data-save-key="v2_chk_q4"><label>Updated Member Tools address/phone (or notified Ward Clerk).</label></li>
@@ -2624,13 +2686,330 @@
               </div>
             </div>
           </div>
+              <div style="margin-top:14px;">
+                <!-- 4-WEEKEND QUICK-START & $20 STARTER TRACK -->
+        <div class="card">
+          <h2>4-Weekend Quick-Start &amp; $20 "Shop-Your-Closet" Track</h2>
+          <p>Preparedness is built peaceably without debt (<code>GH 22.1.4</code>). Start right where you are:</p>
+          <div class="grid-2">
+            <div>
+              <ul>
+                <li><strong>Weekend 1 (30 min, $0):</strong> Fill &amp; print <strong>Member Fridge Card</strong>; verify Member Tools (or tell your Ward Clerk on paper); sign up for <strong>Utah County / Saratoga Springs Everbridge Alerts</strong> (<a href="https://beready.utah.gov" target="_blank" rel="noopener">beready.utah.gov</a> or ask a youth/neighbor to enroll your landline); locate your unit's shutoffs <em>or</em> landlord 24/7 number.</li>
+                <li><strong>Weekend 2 (Water First):</strong> Store 3 days of drinking water (1 gal/person/day + pets), then build toward 14 days. Homeowner bonus: your 40–50 gal water heater holds clean emergency water.</li>
+                <li><strong>Weekend 3 (No-Cook Pantry):</strong> Shop your normal groceries + 1–2 extra cans/week. For affordable 30-year basics, visit the <strong>Saratoga Springs Home Storage Center</strong> (142 W Medical Dr, <a class="phone-link" href="tel:+18014368205">801-436-8205</a> — <em>card only, no AmEx</em>; ask EQ/RS if you need help with card checkout or lifting #10 cans): <a href="https://homestoragecenters.churchofjesuschrist.org/pdf/US_en.pdf" target="_blank" rel="noopener">Order Form PDF (EN)</a> &middot; <a href="https://homestoragecenters.churchofjesuschrist.org/pdf/US_es.pdf" target="_blank" rel="noopener">Español PDF</a>.</li>
+                <li><strong>Weekend 4 (Grab Bag &amp; Practice):</strong> Toss sturdy shoes, flashlight, meds list, warm socks, copies of IDs, and $20–$50 small bills into a backpack.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="card card-safe" style="margin:0; padding:12px;">
+                <h3 style="margin-top:0;">$20 Starter Kit ("Shop Your Closet")</h3>
+                <ul>
+                  <li><strong>Already at home ($0):</strong> Backpack, warm coat/socks, shoes by bed, canned food + manual opener, heavy trash bags (for existing-toilet emergency sanitation), copies of IDs/Rx.</li>
+                  <li><strong>Under $20 total:</strong> 6–8 one-gallon water jugs (~$8), LED flashlight + AA batteries (~$5), unscented liquid bleach or water drops (~$3), duct tape + nitrile gloves (~$4).</li>
+                </ul>
+                <p style="font-size:0.84rem; margin-bottom:0;"><strong>Light Practice Rhythm (Twice a Year at Daylight Saving Time):</strong> Check flashlight/smoke-alarm batteries, rotate snacks/water, and confirm your printed Member Fridge Card contacts. Official Church guides: <a href="https://selfreliance.ChurchofJesusChrist.org" target="_blank" rel="noopener">Self-Reliance &amp; Emotional Resilience</a> &middot; <a href="https://www.churchofjesuschrist.org/bc/content/shared/english/life-help/Temporal-Preparedness-Guide-Utah-Area-Guide-May-2021.pdf" target="_blank" rel="noopener">Utah Area Temporal Prep Guide PDF</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+              </div>
+            </div>
+          </details>
 
-          <div class="print-footer-stamp print-only">Crossroads Stake EOP V4 • My Family Preparedness Worksheet • Keep Privately on Fridge</div>
+          <!-- ACCORDION 2: HOUSEHOLD CONTACTS, SHUTOFFS & 5 LOCAL GATHERING SITES -->
+          <details class="section-accordion" id="acc-contacts">
+            <summary>
+              <span class="acc-title"><span class="acc-chevron" aria-hidden="true">&#9654;</span>2. My Household Contacts, Shutoffs &amp; 5 Local Gathering Sites</span>
+              <span class="acc-badge" id="acc-badge-contacts">0/12 filled</span>
+            </summary>
+            <div class="acc-body">
+              <!-- MODULE 2: HOME SHUTOFFS, KIT LOCATIONS & MEETING SPOTS -->
+          <h3>2. Where Things Are in Our Home (Shutoffs, Kits &amp; Meeting Spots)</h3>
+          <div class="fill-grid">
+            <div class="fill-field"><label for="prep-loc-gas">Gas Meter &amp; Non-Sparking Wrench Location (or HOA/Landlord Policy)</label><input id="prep-loc-gas" data-save-key="v4_prep_loc_gas" placeholder="e.g., West side wall, wrench zip-tied to pipe"></div>
+            <div class="fill-field"><label for="prep-loc-water">Main Indoor Culinary Water Shutoff Valve</label><input id="prep-loc-water" data-save-key="v4_prep_loc_water" placeholder="e.g., Basement utility room north wall"></div>
+            <div class="fill-field"><label for="prep-loc-heater">Water Heater Cold-Inlet Valve (40–50 gal Reserve)</label><input id="prep-loc-heater" data-save-key="v4_prep_loc_heater" placeholder="e.g., Utility room, red handle top pipe"></div>
+            <div class="fill-field"><label for="prep-loc-breaker">Main Electrical Breaker Panel</label><input id="prep-loc-breaker" data-save-key="v4_prep_loc_breaker" placeholder="e.g., Garage east wall"></div>
+            <div class="fill-field"><label for="prep-loc-kits">72-Hour Kits / Grab-and-Go Bags Location</label><input id="prep-loc-kits" data-save-key="v4_prep_loc_kits" placeholder="e.g., Front coat closet / garage shelf"></div>
+            <div class="fill-field"><label for="prep-loc-meds">Rescue Meds / Insulin Pouch / O2 Backup Battery</label><input id="prep-loc-meds" data-save-key="v4_prep_loc_meds" placeholder="e.g., Kitchen top shelf + fridge door"></div>
+            <div class="fill-field"><label for="prep-loc-docs">Waterproof Important Docs &amp; Small Cash Location</label><input id="prep-loc-docs" data-save-key="v4_prep_loc_docs" placeholder="e.g., Fireproof box in master closet"></div>
+            <div class="fill-field"><label for="prep-loc-outside">Immediate Outside-Home Meeting Spot (Fire/Gas)</label><input id="prep-loc-outside" data-save-key="v4_prep_loc_outside" placeholder="e.g., Front mailbox / neighbor tree"></div>
+            <div class="fill-field"><label for="prep-loc-rally">Neighborhood Rally / Reunification Fallback Spot</label><input id="prep-loc-rally" data-save-key="v4_prep_loc_rally" placeholder="e.g., Shay Park Pavilion / relative's home"></div>
+          </div>
+              <div style="margin-top:14px;">
+                <!-- MODULE 3: HOUSEHOLD CONTACTS & REUNIFICATION (SYNCED 1:1 WITH FORM M-1 BACK) -->
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 style="margin-bottom:4px;">3. Household Contacts &amp; Reunification (Auto-Syncs With Member Fridge Card)</h3>
+            <button type="button" class="btn btn-outline screen-only" style="min-height:36px; padding:6px 12px; font-size:0.82rem;" onclick="openSharePrefillModal('family')">Share Family Plan</button>
+          </div>
+          <div class="fill-grid">
+            <div class="fill-field"><label for="prep-m1-household">Our Household Name &amp; Street (Optional)</label><input id="prep-m1-household" data-save-key="v4_m1_household" placeholder="e.g., Smith Family — 412 W Aspen Hills Blvd"></div>
+            <div class="fill-field"><label for="prep-m1-leader-phone">Ministering Companion / Leader Mobile # (For 1-Tap Check-In)</label><input id="prep-m1-leader-phone" type="tel" data-save-key="v4_m1_leader_phone" placeholder="e.g., 801-555-0199"></div>
+            <div class="fill-field"><label for="prep-m1-ward">Our Ward &amp; Assigned FRS Channel (Ch 1–7, Tone 0)</label><input id="prep-m1-ward" data-save-key="v2_m1_ward" placeholder="e.g., Crossroads Ward — FRS Ch 7 (Tone 0)"></div>
+            <div class="fill-field"><label for="prep-m1-relay">Out-of-Area Family Relay (Name &amp; Phone)</label><input id="prep-m1-relay" data-save-key="v2_m1_relay" placeholder="Relative outside Utah Valley"></div>
+            <div class="fill-field"><label for="prep-m1-school">School / Campus / Workplace Emergency Line</label><input id="prep-m1-school" data-save-key="v2_m1_school" placeholder="Riverview Elem (385) 579-7355 / Middle-High / Workplace"></div>
+            <div class="fill-field"><label for="prep-m1-skyward">Authorized School Backup Pickup (2 Local Neighbors in Skyward)</label><input id="prep-m1-skyward" data-save-key="v2_m1_skyward" placeholder="Names + phones (bring Photo ID)"></div>
+            <div class="fill-field"><label for="prep-m1-commuter">East-of-River Commuter Safe Contact (Stay-vs.-Walk Rule)</label><input id="prep-m1-commuter" data-save-key="v2_m1_commuter" placeholder="Coworker/relative east of river"></div>
+            <div class="fill-field"><label for="prep-m1-landlord">Landlord / Property Mgmt 24/7 (or Roommate Contact)</label><input id="prep-m1-landlord" data-save-key="v2_m1_landlord" placeholder="24/7 maintenance + roommate contact"></div>
+            <div class="fill-field"><label for="prep-m1-ins">Home / Renter's Insurance (Loss-of-Use Phone &amp; Policy #)</label><input id="prep-m1-ins" data-save-key="v2_m1_ins" placeholder="Carrier phone + policy #"></div>
+            <div class="fill-field"><label for="prep-m1-buddy">Ministering Companion, EQ/RS District Leader &amp; Rally Spot</label><input id="prep-m1-buddy" data-save-key="v2_m1_buddy" placeholder="Ministering companion + EQ/RS district lead"></div>
+            <div class="fill-field"><label for="prep-m1-dme">Doctor / Pharmacy / Oxygen-DME Supplier (24/7 Line)</label><input id="prep-m1-dme" data-save-key="v2_m1_dme" placeholder="Oxygen cylinder supplier &amp; pharmacy"></div>
+            <div class="fill-field"><label for="prep-m1-pets">Pediatric Rescue Meds / Pets / Special Notes</label><input id="prep-m1-pets" data-save-key="v2_m1_pets" placeholder="Inhaler/EpiPen; leash/carrier; pet water"></div>
+          </div>
+              </div>
+              <div class="card" style="margin-top:14px; padding:12px;">
+                <h3 style="margin-top:0;">5 Local Saratoga Springs Gathering &amp; Reunification Sites</h3>
+                <p style="font-size:0.84rem; margin:0 0 8px;"><strong>Remember (<code>GH 35.5.5</code>):</strong> Do <strong>not</strong> drive to church buildings first after an earthquake or storm&mdash;wait for inspection and Stake Presidency clearance.</p>
+                <div class="table-wrap">
+                  <table style="font-size:0.82rem;">
+                    <thead>
+                      <tr><th>Local Site &amp; Address</th><th>Assigned Units / Role</th><th>Critical Local Note</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>1. Aspen Hills Stake Center (Bldg 1)</strong><br><a href="https://maps.google.com/?q=368+W+Aspen+Hills+Blvd,+Saratoga+Springs,+UT+84045" target="_blank" rel="noopener">368 W Aspen Hills Blvd</a></td>
+                        <td>Aspen Hills, Shay Park, Harvest Hills 10th, <strong>11th Ward (Single Adult)</strong></td>
+                        <td>Wait for building inspection &amp; Stake clearance before entering.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2. Harvest Hills Meetinghouse (Bldg 2)</strong><br><a href="https://maps.google.com/?q=270+W+Harvest+Hills+Blvd,+Saratoga+Springs,+UT+84045" target="_blank" rel="noopener">270 W Harvest Hills Blvd</a></td>
+                        <td>Harvest Hills 1st, Harvest Hills 8th, Crossroads</td>
+                        <td>Wait for building inspection &amp; Stake clearance before entering.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>3. Shay Park Pavilion &amp; Field</strong><br><a href="https://maps.google.com/?q=516+W+Aspen+Hills+Blvd,+Saratoga+Springs,+UT+84045" target="_blank" rel="noopener">516 W Aspen Hills Blvd</a> (0.2 mi W)</td>
+                        <td><strong>Open-Air Alternate Gathering Site</strong></td>
+                        <td>Outdoor fallback if Aspen Hills Stake Center cannot be entered.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>4. Riverview Elementary School</strong><br><a href="https://maps.google.com/?q=273+W+Aspen+Hills+Blvd,+Saratoga+Springs,+UT+84045" target="_blank" rel="noopener">273 W Aspen Hills Blvd</a> (<a class="phone-link" href="tel:+13855797355">385-579-7355</a>)</td>
+                        <td>Alpine School District Student-Parent Reunification</td>
+                        <td>Walk (don&rsquo;t drive into gridlock), bring Photo ID, list 2 local neighbors in Skyward. Never drive here during SR-68 Hazmat.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>5. Saratoga View Senior Living</strong><br><a href="https://maps.google.com/?q=Saratoga+View+Senior+Living,+1429+N+Utah+Cottage+Dr,+Saratoga+Springs,+UT+84045" target="_blank" rel="noopener">1429 N Utah Cottage Dr</a> (<a class="phone-link" href="tel:+13854301020">385-430-1020</a>)</td>
+                        <td><strong>Riverview Branch</strong> (Assisted Living &amp; Memory Care)</td>
+                        <td>Licensed facility manages resident safety &amp; evacuation; families keep contacts current with the nursing desk.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- ACCORDION 3: WATER MATH, 72-HOUR KIT & FOOD PANTRY (DEDUPLICATED) -->
+          <details class="section-accordion" id="acc-water-kit">
+            <summary>
+              <span class="acc-title"><span class="acc-chevron" aria-hidden="true">&#9654;</span>3. Water Math, 72-Hour Kit &amp; Food Pantry</span>
+              <span class="acc-badge" id="acc-badge-kit">0/10 kit</span>
+            </summary>
+            <div class="acc-body">
+              <!-- MODULE 1: HOUSEHOLD WATER & FOOD CALCULATOR -->
+          <h3 style="margin-top:4px;">1. Household Water &amp; Food Calculator (Utah Area Guide)</h3>
+          <div class="fill-grid">
+            <div class="fill-field"><label for="prep-people">Number of People in Household</label><input id="prep-people" type="number" min="0" max="50" inputmode="numeric" data-save-key="v4_prep_people" placeholder="e.g., 4"></div>
+            <div class="fill-field"><label for="prep-pets">Number of Pets (1 gal/pet/day)</label><input id="prep-pets" type="number" min="0" max="30" inputmode="numeric" data-save-key="v4_prep_pets" placeholder="e.g., 1"></div>
+            <div class="fill-field"><label for="prep-water-stored">Drinking Water Stored Right Now (Gallons)</label><input id="prep-water-stored" type="number" min="0" step="0.5" inputmode="decimal" data-save-key="v4_prep_water_stored" placeholder="e.g., 15"></div>
+            <div class="fill-field"><label for="prep-food-days">Non-Perishable Food Supply on Hand (Days — Goal: 14+)</label><input id="prep-food-days" type="number" min="0" max="365" inputmode="numeric" data-save-key="v4_prep_food_days" placeholder="e.g., 14"></div>
+            <div class="fill-field"><label for="prep-rotate-date">Next Kit &amp; Water Rotation Date (Daylight Saving)</label><input id="prep-rotate-date" type="date" data-save-key="v4_prep_rotate_date"></div>
+          </div>
+          <div id="prep-water-calc" class="water-calc-summary" aria-live="polite">
+            <div class="water-stat"><strong id="calc-water-3day">0 gal</strong><small>3-Day Minimum (1 gal/person + pets/day)</small></div>
+            <div class="water-stat"><strong id="calc-water-14day">0 gal</strong><small>14-Day Target Goal (Utah Area Guide)</small></div>
+            <div class="water-stat">
+              <strong id="calc-water-status">Enter household size above</strong>
+              <div class="progress-bar-wrap" style="margin:4px 0 0;"><div class="progress-bar-fill" id="prep-water-bar" style="background:var(--teal);"></div></div>
+            </div>
+          </div>
+              <div style="margin-top:12px;">
+                <div class="card card-safe" style="margin:0; padding:12px;">
+              <h3 style="margin-top:0;">Safe Purification at 4,500 ft Elevation</h3>
+              <ul style="font-size:0.84rem; margin-bottom:0;">
+                <li><strong>Boil:</strong> Rolling boil for <strong>3 full minutes</strong> (high-altitude rule for Saratoga Springs).</li>
+                <li><strong>Unscented Bleach (6–8.25% sodium hypochlorite):</strong> <strong>8 drops per clear gallon</strong> (16 drops if cloudy), stir, wait 30 minutes.</li>
+                <li><strong>NEVER Drink Secondary Irrigation Water:</strong> Saratoga Springs outdoor lawn water comes untreated from Utah Lake—never drink or cook with it without advanced filtration + boiling.</li>
+                <li><strong>Rotate:</strong> Refresh tap-filled jugs every 6–12 months (store out of direct sunlight and off bare concrete).</li>
+              </ul>
+              </div>
+              </div>
+              <div style="margin-top:14px;">
+                <!-- MODULE 4: 72-HOUR KIT & PANTRY INVENTORY -->
+          <h3>4. 72-Hour Kit &amp; Pantry Inventory (8 Essentials + Medical/Pets)</h3>
+          <div style="font-size:0.82rem; font-weight:700; color:var(--teal);" id="kit72-count">0 of 10 complete (0%)</div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="kit72-bar" style="background:var(--teal);"></div></div>
+          <div class="grid-2">
+            <ul class="check-list">
+              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_1"><label><strong>Shelter &amp; Warmth:</strong> Sleeping bags/blankets, seasonal layers, tarp/tent, sturdy shoes by beds.</label></li>
+              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_2"><label><strong>Food &amp; Cooking:</strong> 3+ days ready-to-eat food, manual can opener, safe outdoor stove/fuel.</label></li>
+              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_3"><label><strong>Water &amp; Filter:</strong> Food-grade water containers (off concrete) + filter or unscented bleach.</label></li>
+              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_4"><label><strong>Light &amp; Power:</strong> Headlamps/flashlights, spare batteries, charged phone power bank.</label></li>
+              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_5"><label><strong>Comms:</strong> Battery/hand-crank NOAA radio + Ward FRS walkie-talkies (Ch 1–7, Tone 0).</label></li>
+            </ul>
+            <ul class="check-list">
+              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_6"><label><strong>Medical &amp; Hygiene:</strong> First-aid kit, 2–3 wk Rx, N95 masks, soap, double-liner toilet bags + litter.</label></li>
+              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_7"><label><strong>Small Cash:</strong> $20–$50+ in $1/$5 bills &amp; coins for offline purchases.</label></li>
+              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_8"><label><strong>Docs &amp; Comfort:</strong> Waterproof ID/insurance copies, scriptures, kids' quiet activities.</label></li>
+              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_9"><label><strong>Medical Power / Meds (SN-1/2):</strong> O2/CPAP battery tested &amp; insulin cool-pack pouch staged (or N/A).</label></li>
+              <li><input type="checkbox" data-check-group="kit72" data-save-key="v4_prep_kit_10"><label><strong>Infants / Pets / Commuter:</strong> Formula/diapers, pet food/carrier, Jordan River car bag (or N/A).</label></li>
+            </ul>
+          </div>
+              </div>
+              <div style="margin-top:12px;">
+                <div class="card" style="margin:0; padding:12px;">
+              <h3 style="margin-top:0;">Everyday Pantry vs. 30-Year Staples &amp; Safe Cooking</h3>
+              <ul style="font-size:0.84rem; margin-bottom:0;">
+                <li><strong>Eat What You Store:</strong> Simply buy 1–2 extra cans/boxes of meals your household already eats until you reach a 2-week rotating pantry.</li>
+                <li><strong>30-Year Staples (Optional Gradually):</strong> Saratoga Springs Home Storage Center (142 W Medical Dr, <a class="phone-link" href="tel:+18014368205">801-436-8205</a>) offers affordable #10 cans &amp; pouches (<a href="https://homestoragecenters.churchofjesuschrist.org/pdf/US_en.pdf" target="_blank" rel="noopener">Order Form EN</a> &middot; <a href="https://homestoragecenters.churchofjesuschrist.org/pdf/US_es.pdf" target="_blank" rel="noopener">ES</a>).</li>
+                <li><strong>Safe Cooking:</strong> Use thawed freezer food first; cook with camp stoves/grills <strong>strictly outdoors</strong> (CO kills silently indoors). Apartment/HOA renters: lean on no-cook staples.</li>
+              </ul>
+            </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="print-footer-stamp print-only">Crossroads Stake EOP V4 &bull; My Family Preparedness Worksheet &bull; Keep Privately on Fridge</div>
         </div>
       </div><!-- end #member-pane-2a -->
 
-      <!-- ===== SUB-TAB 2C: PRINTABLE OFFLINE FRIDGE CARD (ALSO SHOWN IN EMERGENCY MODE) ===== -->
-      <div id="member-pane-2c" role="tabpanel" aria-labelledby="member-tab-2c" class="member-subpane">
+      <!-- ACCORDION 4: 8 LOCAL HAZARDS & SPECIAL CARE -->
+      <div id="member-pane-2b" class="member-subpane" data-mode="prep">
+        <details class="section-accordion" id="acc-hazards-care">
+          <summary>
+            <span class="acc-title"><span class="acc-chevron" aria-hidden="true">&#9654;</span>4. Prepare for Our 8 Local Hazards &amp; Special Care</span>
+            <span class="acc-badge">8 Local Hazards</span>
+          </summary>
+          <div class="acc-body">
+            <!-- CRITICAL MEDICAL POWER & MEDICATION WARNING (FIXED P0) -->
+        <div class="card card-danger">
+          <h2>Medical Power &amp; Medication Reality Check (Read Before an Outage)</h2>
+          <ul>
+            <li><strong>Rocky Mountain Power Medical Certificate is NOT Backup Power:</strong> Enrolling in the <a href="https://www.rockymountainpower.net/my-account/payments/bill-payment-assistance/medical-certificate.html" target="_blank" rel="noopener">RMP Medical Certificate Program</a> helps protect against non-payment disconnection and provides courtesy notice of <em>planned</em> outages—<strong>it does NOT guarantee uninterrupted electricity or priority storm restoration.</strong></li>
+            <li><strong>Oxygen Concentrator Users:</strong> Request <strong>backup compressed-oxygen cylinders</strong> from your DME supplier today. If power fails and your backup reserve drops <strong>under 2 hours, call 911 immediately</strong> (never wait for a 2-hour Ward check-in).</li>
+            <li><strong>Medicare Part D &amp; 2–3 Week Refill Buffer:</strong> Ask your pharmacy for 90-day fills, refill consistently on Day 25 of a 30-day cycle, or ask about a once-yearly vacation/disaster override to keep a small buffer on hand.</li>
+            <li><strong>Dual-Season Insulin Rule:</strong> Summer coolers must stay <strong>36–46&deg;F</strong> with a towel between vial and cool pack (direct ice freezes &amp; ruins insulin). Winter blackouts also freeze insulin—keep vials in an interior warm room or inner pocket. <em>(Most opened, in-use insulin stays safe at room temp up to 28 days—verify your label.)</em></li>
+          </ul>
+        </div>
+
+        <!-- 3 COHORT-TAILORED CARDS (REORDER AUTOMATICALLY WHEN COHORT SELECTED) -->
+        <div class="grid-3" style="display:grid;">
+          <div class="card cohort-card" data-for-cohort="family">
+            <img class="prep-thumb" src="assets/prep_01_family_peace.jpg" alt="Family preparedness" loading="lazy">
+            <span class="badge badge-navy">Family Household</span>
+            <h3>Kids, Commuters &amp; Pets</h3>
+            <ul>
+              <li><strong>School Pickup:</strong> Add 2 local neighbors as Authorized Pickups in <strong>Skyward</strong> today. Walk if roads jam; bring Photo ID.</li>
+              <li><strong>Jordan River Commuter Car Kit:</strong> Sturdy walking shoes, water, snacks, warm layer, phone bank, paper map. Follow the <strong>Stay-vs.-Walk</strong> bridge rule.</li>
+              <li><strong>Water &amp; Pets:</strong> Plan 1 gal/person/day + <strong>~1 gal/day for a large dog</strong> + infant formula margin. Ask Ward hosts upfront about pet-friendly rooms.</li>
+            </ul>
+          </div>
+
+          <div class="card cohort-card" data-for-cohort="single">
+            <img class="prep-thumb" src="assets/prep_04_72hr_kit.jpg" alt="Compact apartment kit" loading="lazy">
+            <span class="badge badge-teal" style="background:var(--teal);color:#fff;">Single / Solo &amp; Renters</span>
+            <h3>Small Space, Renters &amp; Roommates</h3>
+            <ul>
+              <li><strong>1-Shelf Prep:</strong> Store 1-gal water jugs under your bed + no-cook HOA-safe food (peanut butter, tuna, protein bars) + compact work/transit/commuter backpack kit.</li>
+              <li><strong>Renter Utility Rule:</strong> Know your unit's breaker/water valve <em>or</em> landlord 24/7 policy—never hunt locked HOA gas mains. Check renter's insurance <strong>Loss-of-Use (ALE)</strong> coverage.</li>
+              <li><strong>Solo &amp; Car-Less Safety:</strong> Pick a daily text "sick-day buddy." Need a wildfire evac ride? Check the box on the Neighbor Care Slip. Update Member Tools semi-annually or whenever you move.</li>
+            </ul>
+          </div>
+
+          <div class="card cohort-card" data-for-cohort="senior">
+            <img class="prep-thumb" src="assets/prep_02_aux_power_medical.jpg" alt="Senior medical readiness" loading="lazy">
+            <span class="badge badge-amber">Senior Citizen (70+) &amp; Saratoga View</span>
+            <h3>Safe Lifting, Paper First &amp; Dignity</h3>
+            <ul>
+              <li><strong>Skip 42-lb Jugs:</strong> Use easy-lift <strong>1- to 2.5-gal spouted jugs</strong> or a $10 hand siphon pump. Never hesitate to ask EQ/RS for heavy lifting, snow shoveling, or card-only Home Storage Center runs.</li>
+              <li><strong>Non-Smartphone Friendly:</strong> Print the <strong>15pt Large-Print Fridge Card</strong>, ask a neighbor/youth to register your landline for voice Everbridge alerts, and hand in the Neighbor Care Slip (you can serve as a phone check-in helper too!).</li>
+              <li><strong>Saratoga View Residents &amp; Adult Children:</strong> The licensed facility handles building generators, nursing care, and official evacuation (Harvest Hills warming fallback). Families should keep a labeled glasses/hearing-aid/comfort pouch on hand and keep emergency contacts current with the nursing desk.</li>
+            </ul>
+          </div>
+        </div>
+            <div style="margin-top:14px;">
+              <!-- RESTORED V1 COMPREHENSIVE PER-HAZARD FAMILY PREP CARD -->
+        <div class="card">
+          <h2>Prepare Your Home for Our 8 Local Saratoga Springs Hazards</h2>
+          <p style="font-size:0.86rem;">Beyond your general 72-hour kit, here are the specific, practical steps that protect homes in our 1.0-mile Saratoga Springs corridor. Renters and seniors: skip homeowner-only items and ask EQ/RS anytime for heavy help.</p>
+          <div class="table-wrap">
+            <table style="font-size:0.82rem;">
+              <thead>
+                <tr>
+                  <th style="width:18%;">Local Hazard</th>
+                  <th style="width:54%;">Comprehensive Before-the-Event Household Preparation</th>
+                  <th style="width:28%;">Renter / Senior Adaptation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>2A. Earthquake</strong><br>(Wasatch M7.0+)</td>
+                  <td>Strap water heater &amp; tall bookcases/TVs to wall studs; tether a non-sparking gas wrench at your meter; label breaker panel &amp; water-heater cold inlet; keep sturdy shoes &amp; flashlight by every bed; practice Drop-Cover-Hold (April ShakeOut) &amp; an outdoor rally spot.</td>
+                  <td><strong>Renters:</strong> Use museum putty; never hunt locked HOA gas mains.<br><strong>Seniors:</strong> Ask EQ/RS to strap heaters &amp; tag shutoffs.</td>
+                </tr>
+                <tr>
+                  <td><strong>2B. Wildfire</strong><br>(Lake Mountain)</td>
+                  <td>Clear tall dry grass, weeds, firewood &amp; gutters 30 ft from decks/fences; keep car gas tanks <strong>&ge;&frac12; full during Red Flag season</strong>; stage N95 masks, waterproof IDs/photos &amp; pet carriers/leashes/meds by the exit; pick north (SR-73) &amp; out-of-area rally spots.</td>
+                  <td><strong>Seniors / Car-Less:</strong> Plan Early-Evac on Watch before dark; note ride need on Neighbor Care Slip.</td>
+                </tr>
+                <tr>
+                  <td><strong>2C. Winter Blizzard</strong><br>(Grid Freeze &lt;32&deg;F)</td>
+                  <td>Caulk drafts, disconnect outdoor hoses &amp; insulate exposed spigots; test battery CO alarms; stage a 1-warm-room kit (indoor tent, cold-rated bags/wool blankets, CO-safe heat only); pack winter car kit (ice scraper, shovel, traction sand, blanket).</td>
+                  <td><strong>Insulin Users:</strong> Keep insulin in warm interior room/inner coat pocket so it never freezes.</td>
+                </tr>
+                <tr>
+                  <td><strong>2D. High Windstorm</strong><br>(70–90+ mph)</td>
+                  <td>Anchor backyard trampolines with <strong>15&quot; steel earth augers</strong>; secure sheds &amp; patio furniture; prune dead tree limbs near roofs/power drops; keep a heavy tarp &amp; duct tape handy for emergency roof patching.</td>
+                  <td><strong>Renters:</strong> Bring in apartment balcony chairs, planters &amp; grills when High Wind Watches issue.</td>
+                </tr>
+                <tr>
+                  <td><strong>2E. Hazmat Plume</strong><br>(SR-68 / Redwood Rd)</td>
+                  <td>Stage a 5-min quick-seal kit (<strong>4–6 mil plastic sheeting, duct/painter's tape, scissors</strong>) in a closet; teach adults/teens to turn off thermostat fan, bath/kitchen exhaust fans &amp; fireplace dampers; enable phone WEA alerts; save Poison Control (<a class="phone-link" href="tel:+18002221222">1-800-222-1222</a>); know Riverview Elem seal-in-place rule.</td>
+                  <td><strong>Basement Renters:</strong> Pre-arrange an upstairs shelter room with landlord/neighbor (heavy gases sink).</td>
+                </tr>
+                <tr>
+                  <td><strong>2F. Culinary Water</strong><br>(Boil / Main Break)</td>
+                  <td>Verify <strong>zero illegal cross-connection</strong> with untreated Utah Lake secondary irrigation water; label outdoor spigots <em>Non-Potable</em>; store a hollow-fiber/gravity filter + unscented bleach alongside 3-min boil rules; locate your water-heater cold inlet before contamination.</td>
+                  <td><strong>Seniors:</strong> Use easy-lift 1–2.5 gal jugs + $10 siphon pump instead of 42-lb 5-gal jugs.</td>
+                </tr>
+                <tr>
+                  <td><strong>2G. Disease / Quarantine</strong><br>(4–12 Weeks)</td>
+                  <td>Stock a Home Sick-Room Kit (adult &amp; pediatric acetaminophen/ibuprofen, oral electrolytes, broth/crackers, thermometer, pulse oximeter, masks, soap/wipes); plan a dedicated sick bedroom/bath &amp; ventilation setup; maintain a modest cash cushion.</td>
+                  <td><strong>Single / Solo Adults:</strong> Pre-select a daily text &ldquo;sick-day buddy&rdquo; so you are never sick alone.</td>
+                </tr>
+                <tr>
+                  <td><strong>2H. Flooding &amp; Debris Flows</strong><br>(Snowmelt / Storm / Lake / Basement)</td>
+                  <td>Clean gutters, downspouts &amp; storm drains before spring thaw and summer monsoons; test basement sump pump &amp; battery backup; store heirlooms, documents &amp; food storage <strong>off basement floors</strong> (on shelves/pallets); locate your main water &amp; electrical shutoffs; keep photos of home/belongings for insurance.</td>
+                  <td><strong>Basement Renters / Seniors:</strong> Know an upstairs refuge &amp; dry route out; never wade into flooded basements with live power — call EQ/RS for Pool 5 pump/wet-vac help.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p data-leader-only="true" style="font-size:0.84rem; margin:8px 0 0;"><button type="button" class="btn btn-outline" style="min-height:38px;" onclick="document.getElementById('tabbtn-hazards').click()">Explore Full Recovery Guide &amp; Disruption Appendix (Tab 5) &rarr;</button></p>
+        </div>
+            </div>
+          </div>
+        </details>
+      </div><!-- end #member-pane-2b -->
+
+      <!-- ACCORDION 5: MEMBER FRIDGE CARD & PRINT OPTIONS (EN / ES / 15PT LARGE PRINT) -->
+      <details class="section-accordion" id="acc-fridge-card">
+        <summary>
+          <span class="acc-title"><span class="acc-chevron" aria-hidden="true">&#9654;</span>5. Member Fridge Card &amp; Print Options (EN / ES / 15pt Large Print)</span>
+          <span class="acc-badge">1-Sheet Offline PDF</span>
+        </summary>
+        <div class="acc-body">
+          <div class="card card-warn screen-only" style="padding:10px 12px; margin-bottom:12px;">
+            <strong>Save a Paper Copy &amp; Backup:</strong> Everything you type saves <strong>only in this browser on this device</strong>. Print your 1-sheet Member Fridge Card for your fridge, or save an optional JSON backup file:
+            <div class="prep-toolbar">
+              <button type="button" class="btn" style="min-height:40px;" onclick="printProfile('m1-std')">Print Fridge Card (1 Sheet)</button>
+              <button type="button" class="btn btn-outline" style="min-height:40px;" onclick="exportFamilyWorksheet()">Export Local Backup (.json)</button>
+              <button type="button" class="btn btn-outline" style="min-height:40px;" onclick="document.getElementById('prep-import-file').click()">Import Backup</button>
+              <input type="file" id="prep-import-file" accept=".json,application/json" style="display:none;" aria-label="Import family preparedness JSON backup">
+              <button type="button" class="btn btn-outline" style="min-height:40px; border-color:var(--crimson); color:var(--crimson);" onclick="clearFamilyWorksheet()">Clear This Device</button>
+            </div>
+            <div id="prep-backup-msg" class="prep-msg" role="status" aria-live="polite"></div>
+          </div>
+          <div id="member-pane-2c" class="member-subpane">
       <!-- MEMBER SHEET 1 FRONT: FORM M-1 (FIRST 60 MINUTES) -->
       <div id="form-m1" class="sheet-box" data-mode="crisis" data-print-item="m1-front">
         <div class="sheet-header">
@@ -2709,7 +3088,8 @@
         </div>
 
         <!-- 1-TAP SEND STATUS TO MY LEADER COMPOSER (SCREEN ONLY — HIDDEN IN PRINT) -->
-        <div id="m1-status-composer" class="status-composer screen-only" role="region" aria-label="Send Status to My Leader">
+        <span id="m1-status-composer-anchor" style="display:none;"></span>
+          <div id="m1-status-composer" class="status-composer screen-only" role="region" aria-label="Send Status to My Leader">
           <h3>Send Status to My Leader (When Cell / SMS Works)</h3>
           <div class="status-btn-row" role="group" aria-label="Choose household status color">
             <button type="button" id="status-btn-green" class="status-choice-btn green" data-status-val="GREEN" aria-pressed="true" onclick="selectMemberStatus('GREEN', false)">GREEN<small>Safe / OK</small></button>
@@ -2960,137 +3340,24 @@
       </div>
 
       </div><!-- end #member-pane-2c -->
-
-      <!-- ===== SUB-TAB 2B: PREPAREDNESS GUIDES & 8 LOCAL HAZARDS (HIDDEN IN CRISIS MODE) ===== -->
-      <div id="member-pane-2b" role="tabpanel" aria-labelledby="member-tab-2b" class="member-subpane" data-mode="prep">
-
-        <!-- WARM GOSPEL ENCOURAGEMENT -->
-        <div class="gospel-banner">
-          <blockquote>You Are Already More Ready Than You Think &mdash; &ldquo;By small and simple things are great things brought to pass&rdquo; (Alma 37:6)</blockquote>
-          <p>Preparedness is never about fear, perfectionism, or going into debt (<code>GH 22.1.4</code>). Even one extra gallon of water, a printed fridge card, and a caring neighbor already put your household miles ahead. Take one small, peaceful step at a time.</p>
         </div>
+      </details>
 
-        <!-- CRITICAL MEDICAL POWER & MEDICATION WARNING (FIXED P0) -->
-        <div class="card card-danger">
-          <h2>Medical Power &amp; Medication Reality Check (Read Before an Outage)</h2>
-          <ul>
-            <li><strong>Rocky Mountain Power Medical Certificate is NOT Backup Power:</strong> Enrolling in the <a href="https://www.rockymountainpower.net/my-account/payments/bill-payment-assistance/medical-certificate.html" target="_blank" rel="noopener">RMP Medical Certificate Program</a> helps protect against non-payment disconnection and provides courtesy notice of <em>planned</em> outages—<strong>it does NOT guarantee uninterrupted electricity or priority storm restoration.</strong></li>
-            <li><strong>Oxygen Concentrator Users:</strong> Request <strong>backup compressed-oxygen cylinders</strong> from your DME supplier today. If power fails and your backup reserve drops <strong>under 2 hours, call 911 immediately</strong> (never wait for a 2-hour Ward check-in).</li>
-            <li><strong>Medicare Part D &amp; 2–3 Week Refill Buffer:</strong> Ask your pharmacy for 90-day fills, refill consistently on Day 25 of a 30-day cycle, or ask about a once-yearly vacation/disaster override to keep a small buffer on hand.</li>
-            <li><strong>Dual-Season Insulin Rule:</strong> Summer coolers must stay <strong>36–46&deg;F</strong> with a towel between vial and cool pack (direct ice freezes &amp; ruins insulin). Winter blackouts also freeze insulin—keep vials in an interior warm room or inner pocket. <em>(Most opened, in-use insulin stays safe at room temp up to 28 days—verify your label.)</em></li>
-          </ul>
-        </div>
-
-        <!-- 3 COHORT-TAILORED CARDS (REORDER AUTOMATICALLY WHEN COHORT SELECTED) -->
-        <div class="grid-3" style="display:grid;">
-          <div class="card cohort-card" data-for-cohort="family">
-            <img class="prep-thumb" src="assets/prep_01_family_peace.jpg" alt="Family preparedness" loading="lazy">
-            <span class="badge badge-navy">Family Household</span>
-            <h3>Kids, Commuters &amp; Pets</h3>
-            <ul>
-              <li><strong>School Pickup:</strong> Add 2 local neighbors as Authorized Pickups in <strong>Skyward</strong> today. Walk if roads jam; bring Photo ID.</li>
-              <li><strong>Jordan River Commuter Car Kit:</strong> Sturdy walking shoes, water, snacks, warm layer, phone bank, paper map. Follow the <strong>Stay-vs.-Walk</strong> bridge rule.</li>
-              <li><strong>Water &amp; Pets:</strong> Plan 1 gal/person/day + <strong>~1 gal/day for a large dog</strong> + infant formula margin. Ask Ward hosts upfront about pet-friendly rooms.</li>
-            </ul>
-          </div>
-
-          <div class="card cohort-card" data-for-cohort="single">
-            <img class="prep-thumb" src="assets/prep_04_72hr_kit.jpg" alt="Compact apartment kit" loading="lazy">
-            <span class="badge badge-teal" style="background:var(--teal);color:#fff;">Single / Solo &amp; Renters</span>
-            <h3>Small Space, Renters &amp; Roommates</h3>
-            <ul>
-              <li><strong>1-Shelf Prep:</strong> Store 1-gal water jugs under your bed + no-cook HOA-safe food (peanut butter, tuna, protein bars) + compact work/transit/commuter backpack kit.</li>
-              <li><strong>Renter Utility Rule:</strong> Know your unit's breaker/water valve <em>or</em> landlord 24/7 policy—never hunt locked HOA gas mains. Check renter's insurance <strong>Loss-of-Use (ALE)</strong> coverage.</li>
-              <li><strong>Solo &amp; Car-Less Safety:</strong> Pick a daily text "sick-day buddy." Need a wildfire evac ride? Check the box on the Neighbor Care Slip. Update Member Tools semi-annually or whenever you move.</li>
-            </ul>
-          </div>
-
-          <div class="card cohort-card" data-for-cohort="senior">
-            <img class="prep-thumb" src="assets/prep_02_aux_power_medical.jpg" alt="Senior medical readiness" loading="lazy">
-            <span class="badge badge-amber">Senior Citizen (70+) &amp; Saratoga View</span>
-            <h3>Safe Lifting, Paper First &amp; Dignity</h3>
-            <ul>
-              <li><strong>Skip 42-lb Jugs:</strong> Use easy-lift <strong>1- to 2.5-gal spouted jugs</strong> or a $10 hand siphon pump. Never hesitate to ask EQ/RS for heavy lifting, snow shoveling, or card-only Home Storage Center runs.</li>
-              <li><strong>Non-Smartphone Friendly:</strong> Print the <strong>15pt Large-Print Fridge Card</strong>, ask a neighbor/youth to register your landline for voice Everbridge alerts, and hand in the Neighbor Care Slip (you can serve as a phone check-in helper too!).</li>
-              <li><strong>Saratoga View Residents &amp; Adult Children:</strong> The licensed facility handles building generators, nursing care, and official evacuation (Harvest Hills warming fallback). Families should keep a labeled glasses/hearing-aid/comfort pouch on hand and keep emergency contacts current with the nursing desk.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- 4-WEEKEND QUICK-START & $20 STARTER TRACK -->
-        <div class="card">
-          <h2>4-Weekend Quick-Start &amp; $20 "Shop-Your-Closet" Track</h2>
-          <p>Preparedness is built peaceably without debt (<code>GH 22.1.4</code>). Start right where you are:</p>
+      <!-- ACCORDION 6: AFTER THE STORM: RECOVERY & SUPPORT -->
+      <details class="section-accordion" id="acc-recovery" data-mode="prep">
+        <summary>
+          <span class="acc-title"><span class="acc-chevron" aria-hidden="true">&#9654;</span>6. After the Storm: Recovery &amp; Support</span>
+          <span class="acc-badge">Personal &amp; Community Care</span>
+        </summary>
+        <div class="acc-body">
           <div class="grid-2">
-            <div>
-              <ul>
-                <li><strong>Weekend 1 (30 min, $0):</strong> Fill &amp; print <strong>Form M-1</strong>; verify Member Tools (or tell your Ward Clerk on paper); sign up for <strong>Utah County / Saratoga Springs Everbridge Alerts</strong> (<a href="https://beready.utah.gov" target="_blank" rel="noopener">beready.utah.gov</a> or ask a youth/neighbor to enroll your landline); locate your unit's shutoffs <em>or</em> landlord 24/7 number.</li>
-                <li><strong>Weekend 2 (Water First):</strong> Store 3 days of drinking water (1 gal/person/day + pets), then build toward 14 days. Homeowner bonus: your 40–50 gal water heater holds clean emergency water.</li>
-                <li><strong>Weekend 3 (No-Cook Pantry):</strong> Shop your normal groceries + 1–2 extra cans/week. For affordable 30-year basics, visit the <strong>Saratoga Springs Home Storage Center</strong> (142 W Medical Dr, <a class="phone-link" href="tel:+18014368205">801-436-8205</a> — <em>card only, no AmEx</em>; ask EQ/RS if you need help with card checkout or lifting #10 cans): <a href="https://homestoragecenters.churchofjesuschrist.org/pdf/US_en.pdf" target="_blank" rel="noopener">Order Form PDF (EN)</a> &middot; <a href="https://homestoragecenters.churchofjesuschrist.org/pdf/US_es.pdf" target="_blank" rel="noopener">Español PDF</a>.</li>
-                <li><strong>Weekend 4 (Grab Bag &amp; Practice):</strong> Toss sturdy shoes, flashlight, meds list, warm socks, copies of IDs, and $20–$50 small bills into a backpack.</li>
-              </ul>
-            </div>
-            <div>
-              <div class="card card-safe" style="margin:0; padding:12px;">
-                <h3 style="margin-top:0;">$20 Starter Kit ("Shop Your Closet")</h3>
-                <ul>
-                  <li><strong>Already at home ($0):</strong> Backpack, warm coat/socks, shoes by bed, canned food + manual opener, heavy trash bags (for existing-toilet emergency sanitation), copies of IDs/Rx.</li>
-                  <li><strong>Under $20 total:</strong> 6–8 one-gallon water jugs (~$8), LED flashlight + AA batteries (~$5), unscented liquid bleach or water drops (~$3), duct tape + nitrile gloves (~$4).</li>
-                </ul>
-                <p style="font-size:0.84rem; margin-bottom:0;"><strong>Light Practice Rhythm (Twice a Year at Daylight Saving Time):</strong> Check flashlight/smoke-alarm batteries, rotate snacks/water, and confirm your printed Form M-1 contacts. Official Church guides: <a href="https://selfreliance.ChurchofJesusChrist.org" target="_blank" rel="noopener">Self-Reliance &amp; Emotional Resilience</a> &middot; <a href="https://www.churchofjesuschrist.org/bc/content/shared/english/life-help/Temporal-Preparedness-Guide-Utah-Area-Guide-May-2021.pdf" target="_blank" rel="noopener">Utah Area Temporal Prep Guide PDF</a>.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- RESTORED UTAH AREA GUIDE SELF-RELIANCE TOOLS (WATER MATH, 8 KIT ESSENTIALS, PANTRY/COOKING, EMOTIONAL RESILIENCE & FUN DRILLS) -->
-        <div class="card">
-          <h2>Household Water Math &amp; Safe Purification (Utah Area Guide)</h2>
-          <p>Water is your #1 survival priority (1 gallon/person/day minimum; add <strong>~1 gal/day for a large dog</strong> and extra for infants/nursing mothers). <strong>Homeowner Bonus:</strong> your 40–50 gallon water heater already holds clean emergency water.</p>
-          <div class="grid-2">
-            <div class="table-wrap">
-              <table style="font-size:0.82rem;">
-                <thead><tr><th>Household Size</th><th>3-Day Goal (72 Hr)</th><th>14-Day Goal (2 Wks)</th><th>Container Tip</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>1 Person (Single / Solo)</strong></td><td>3 gal</td><td>14 gal</td><td>1-gal jugs under bed / closet</td></tr>
-                  <tr><td><strong>2 People (Couple / Senior)</strong></td><td>6 gal</td><td>28 gal</td><td>Easy-lift 2.5-gal spouted jugs + $10 siphon</td></tr>
-                  <tr><td><strong>4 People (Family)</strong></td><td>12 gal</td><td>56 gal</td><td>Water heater (~45 gal) + 2–3 cases/jugs</td></tr>
-                  <tr><td><strong>6 People (Family)</strong></td><td>18 gal</td><td>84 gal</td><td>Water heater + stackable 5-gal / WaterBricks</td></tr>
-                  <tr><td><strong>8 People (Large Family)</strong></td><td>24 gal</td><td>112 gal</td><td>Water heater + 55-gal barrel + siphon pump</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="card card-safe" style="margin:0; padding:12px;">
-              <h3 style="margin-top:0;">Safe Purification at 4,500 ft Elevation</h3>
-              <ul style="font-size:0.84rem; margin-bottom:0;">
-                <li><strong>Boil:</strong> Rolling boil for <strong>3 full minutes</strong> (high-altitude rule for Saratoga Springs).</li>
-                <li><strong>Unscented Bleach (6–8.25% sodium hypochlorite):</strong> <strong>8 drops per clear gallon</strong> (16 drops if cloudy), stir, wait 30 minutes.</li>
-                <li><strong>NEVER Drink Secondary Irrigation Water:</strong> Saratoga Springs outdoor lawn water comes untreated from Utah Lake—never drink or cook with it without advanced filtration + boiling.</li>
-                <li><strong>Rotate:</strong> Refresh tap-filled jugs every 6–12 months (store out of direct sunlight and off bare concrete).</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>The 8 Essentials of a 72-Hour Kit &amp; Safe Pantry / Cooking</h2>
-          <div class="kit-grid">
-            <div class="kit-item"><strong>1. Water &amp; Filter</strong>3 gal/person + straw/gravity filter or bleach drops.</div>
-            <div class="kit-item"><strong>2. No-Cook Food</strong>Ready-to-eat cans, manual opener, peanut butter, bars, baby formula.</div>
-            <div class="kit-item"><strong>3. Light &amp; Power</strong>LED headlamps/flashlights, spare batteries, charged phone power bank.</div>
-            <div class="kit-item"><strong>4. Warmth &amp; Shoes</strong>Sturdy shoes by every bed, wool socks, coat, mylar blankets, gloves.</div>
-            <div class="kit-item"><strong>5. Meds &amp; First Aid</strong>2–3 wk Rx buffer, glasses/hearing-aid batteries, inhaler/EpiPen, trauma gauze.</div>
-            <div class="kit-item"><strong>6. Sanitation</strong>Heavy trash bags + kitty litter (for existing toilet), wipes, TP, N95 masks.</div>
-            <div class="kit-item"><strong>7. Docs &amp; Small Cash</strong>Copies of IDs, insurance, Form M-1, $20–$50 in $1/$5 bills.</div>
-            <div class="kit-item"><strong>8. Comfort &amp; Pets</strong>Scriptures, card game/crayons for kids, pet leash/carrier &amp; 3-day kibble.</div>
-          </div>
-          <div class="grid-2" style="margin-top:12px;">
-            <div class="card" style="margin:0; padding:12px;">
-              <h3 style="margin-top:0;">Everyday Pantry vs. 30-Year Staples &amp; Safe Cooking</h3>
-              <ul style="font-size:0.84rem; margin-bottom:0;">
-                <li><strong>Eat What You Store:</strong> Simply buy 1–2 extra cans/boxes of meals your household already eats until you reach a 2-week rotating pantry.</li>
-                <li><strong>30-Year Staples (Optional Gradually):</strong> Saratoga Springs Home Storage Center (142 W Medical Dr, <a class="phone-link" href="tel:+18014368205">801-436-8205</a>) offers affordable #10 cans &amp; pouches (<a href="https://homestoragecenters.churchofjesuschrist.org/pdf/US_en.pdf" target="_blank" rel="noopener">Order Form EN</a> &middot; <a href="https://homestoragecenters.churchofjesuschrist.org/pdf/US_es.pdf" target="_blank" rel="noopener">ES</a>).</li>
-                <li><strong>Safe Cooking:</strong> Use thawed freezer food first; cook with camp stoves/grills <strong>strictly outdoors</strong> (CO kills silently indoors). Apartment/HOA renters: lean on no-cook staples.</li>
+            <div class="card card-navy" style="margin:0; padding:12px;">
+              <h3 style="margin-top:0;">Facing a Personal Storm (Job Loss, Illness, Grief, House Fire)?</h3>
+              <p style="font-size:0.86rem; margin:0 0 8px;">You never have to wait for a community disaster to ask for help. Reach out privately anytime to your <strong>Relief Society President, Elders Quorum President, or Bishop</strong>.</p>
+              <ul style="font-size:0.84rem; margin:0;">
+                <li><strong>Emotional Crisis (24/7):</strong> Call or text <a class="phone-link" href="tel:988">988</a></li>
+                <li><strong>Utah Community Resources:</strong> Call <a class="phone-link" href="tel:211">211 Utah</a></li>
+                <li><strong>Employment Support:</strong> <a href="https://jobs.utah.gov" target="_blank" rel="noopener">jobs.utah.gov</a> &middot; <a href="https://employment.ChurchofJesusChrist.org" target="_blank" rel="noopener">Church Employment</a></li>
               </ul>
             </div>
             <div class="card" style="margin:0; padding:12px;">
@@ -3098,72 +3365,12 @@
               <ul style="font-size:0.84rem; margin-bottom:0;">
                 <li><strong>Steady Financial Cushion:</strong> Build gradually without debt toward 1 month of expenses; walk through home taking a 2-min phone video for insurance inventory.</li>
                 <li><strong>Emotional Strength Before the Storm:</strong> Join a Stake <strong>Emotional Resilience</strong> or <strong>Personal Finances</strong> group (<a href="https://selfreliance.ChurchofJesusChrist.org" target="_blank" rel="noopener">selfreliance.ChurchofJesusChrist.org</a>).</li>
-                <li><strong>4 Fun 15-Min Drills (Kids, Couples, Roommates):</strong> (1) <em>Pantry Scavenger Hunt</em>; (2) <em>Power-Out Flashlight Dinner</em>; (3) <em>15-Min Valve &amp; Form M-1 Walk</em>; (4) <em>5-Min Grab-Bag Race</em>.</li>
+                <li><strong>4 Fun 15-Min Drills (Kids, Couples, Roommates):</strong> (1) <em>Pantry Scavenger Hunt</em>; (2) <em>Power-Out Flashlight Dinner</em>; (3) <em>15-Min Valve &amp; Member Fridge Card Walk</em>; (4) <em>5-Min Grab-Bag Race</em>.</li>
               </ul>
             </div>
           </div>
         </div>
-
-        <!-- RESTORED V1 COMPREHENSIVE PER-HAZARD FAMILY PREP CARD -->
-        <div class="card">
-          <h2>Prepare Your Home for Our 8 Local Saratoga Springs Hazards</h2>
-          <p style="font-size:0.86rem;">Beyond your general 72-hour kit, here are the specific, practical steps that protect homes in our 1.0-mile Saratoga Springs corridor. Renters and seniors: skip homeowner-only items and ask EQ/RS anytime for heavy help.</p>
-          <div class="table-wrap">
-            <table style="font-size:0.82rem;">
-              <thead>
-                <tr>
-                  <th style="width:18%;">Local Hazard</th>
-                  <th style="width:54%;">Comprehensive Before-the-Event Household Preparation</th>
-                  <th style="width:28%;">Renter / Senior Adaptation</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>2A. Earthquake</strong><br>(Wasatch M7.0+)</td>
-                  <td>Strap water heater &amp; tall bookcases/TVs to wall studs; tether a non-sparking gas wrench at your meter; label breaker panel &amp; water-heater cold inlet; keep sturdy shoes &amp; flashlight by every bed; practice Drop-Cover-Hold (April ShakeOut) &amp; an outdoor rally spot.</td>
-                  <td><strong>Renters:</strong> Use museum putty; never hunt locked HOA gas mains.<br><strong>Seniors:</strong> Ask EQ/RS to strap heaters &amp; tag shutoffs.</td>
-                </tr>
-                <tr>
-                  <td><strong>2B. Wildfire</strong><br>(Lake Mountain)</td>
-                  <td>Clear tall dry grass, weeds, firewood &amp; gutters 30 ft from decks/fences; keep car gas tanks <strong>&ge;&frac12; full during Red Flag season</strong>; stage N95 masks, waterproof IDs/photos &amp; pet carriers/leashes/meds by the exit; pick north (SR-73) &amp; out-of-area rally spots.</td>
-                  <td><strong>Seniors / Car-Less:</strong> Plan Early-Evac on Watch before dark; note ride need on Neighbor Care Slip.</td>
-                </tr>
-                <tr>
-                  <td><strong>2C. Winter Blizzard</strong><br>(Grid Freeze &lt;32&deg;F)</td>
-                  <td>Caulk drafts, disconnect outdoor hoses &amp; insulate exposed spigots; test battery CO alarms; stage a 1-warm-room kit (indoor tent, cold-rated bags/wool blankets, CO-safe heat only); pack winter car kit (ice scraper, shovel, traction sand, blanket).</td>
-                  <td><strong>Insulin Users:</strong> Keep insulin in warm interior room/inner coat pocket so it never freezes.</td>
-                </tr>
-                <tr>
-                  <td><strong>2D. High Windstorm</strong><br>(70–90+ mph)</td>
-                  <td>Anchor backyard trampolines with <strong>15&quot; steel earth augers</strong>; secure sheds &amp; patio furniture; prune dead tree limbs near roofs/power drops; keep a heavy tarp &amp; duct tape handy for emergency roof patching.</td>
-                  <td><strong>Renters:</strong> Bring in apartment balcony chairs, planters &amp; grills when High Wind Watches issue.</td>
-                </tr>
-                <tr>
-                  <td><strong>2E. Hazmat Plume</strong><br>(SR-68 / Redwood Rd)</td>
-                  <td>Stage a 5-min quick-seal kit (<strong>4–6 mil plastic sheeting, duct/painter's tape, scissors</strong>) in a closet; teach adults/teens to turn off thermostat fan, bath/kitchen exhaust fans &amp; fireplace dampers; enable phone WEA alerts; save Poison Control (<a class="phone-link" href="tel:+18002221222">1-800-222-1222</a>); know Riverview Elem seal-in-place rule.</td>
-                  <td><strong>Basement Renters:</strong> Pre-arrange an upstairs shelter room with landlord/neighbor (heavy gases sink).</td>
-                </tr>
-                <tr>
-                  <td><strong>2F. Culinary Water</strong><br>(Boil / Main Break)</td>
-                  <td>Verify <strong>zero illegal cross-connection</strong> with untreated Utah Lake secondary irrigation water; label outdoor spigots <em>Non-Potable</em>; store a hollow-fiber/gravity filter + unscented bleach alongside 3-min boil rules; locate your water-heater cold inlet before contamination.</td>
-                  <td><strong>Seniors:</strong> Use easy-lift 1–2.5 gal jugs + $10 siphon pump instead of 42-lb 5-gal jugs.</td>
-                </tr>
-                <tr>
-                  <td><strong>2G. Disease / Quarantine</strong><br>(4–12 Weeks)</td>
-                  <td>Stock a Home Sick-Room Kit (adult &amp; pediatric acetaminophen/ibuprofen, oral electrolytes, broth/crackers, thermometer, pulse oximeter, masks, soap/wipes); plan a dedicated sick bedroom/bath &amp; ventilation setup; maintain a modest cash cushion.</td>
-                  <td><strong>Single / Solo Adults:</strong> Pre-select a daily text &ldquo;sick-day buddy&rdquo; so you are never sick alone.</td>
-                </tr>
-                <tr>
-                  <td><strong>2H. Flooding &amp; Debris Flows</strong><br>(Snowmelt / Storm / Lake / Basement)</td>
-                  <td>Clean gutters, downspouts &amp; storm drains before spring thaw and summer monsoons; test basement sump pump &amp; battery backup; store heirlooms, documents &amp; food storage <strong>off basement floors</strong> (on shelves/pallets); locate your main water &amp; electrical shutoffs; keep photos of home/belongings for insurance.</td>
-                  <td><strong>Basement Renters / Seniors:</strong> Know an upstairs refuge &amp; dry route out; never wade into flooded basements with live power — call EQ/RS for Pool 5 pump/wet-vac help.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p style="font-size:0.84rem; margin:8px 0 0;"><button type="button" class="btn btn-outline" style="min-height:38px;" onclick="document.getElementById('tabbtn-hazards').click()">Explore Full 4-Horizon Actions &amp; 11 Disruptions in Tab 5 &rarr;</button></p>
-        </div>
-      </div><!-- end #member-pane-2b -->
+      </details>
     </section>
 
     <!-- ========================================================== -->
@@ -5154,7 +5361,7 @@
         </div>
       </div>
 
-      <div class="forms-index-group" style="margin-bottom:0;">
+      <div class="forms-index-group" data-leader-only="true" style="margin-bottom:0;">
         <h3>Complete Archive</h3>
         <div class="forms-index-list">
           <button type="button" class="forms-index-item" onclick="printProfile('full')">
@@ -5496,7 +5703,7 @@
         if (jump) {
           const map = { member: 'member', ward: 'ward', stake: 'stake' };
           switchTab(map[role], false);
-        } else if (role === 'member' && (activeTabId === 'ward' || activeTabId === 'stake')) {
+        } else if (role === 'member' && activeTabId !== 'member') {
           switchTab('member', false);
         }
       };
@@ -5731,15 +5938,22 @@
         if (btn) btn.setAttribute('aria-checked', on ? 'true' : 'false');
         if (txt) txt.textContent = on ? 'EMERGENCY MODE — 0–60 Min Actions' : 'Emergency Mode — Practice & Crisis';
         try { localStorage.setItem('crossroads_v3_crisis', on ? '1' : '0'); } catch (e) {}
+        const composer = document.getElementById('m1-status-composer');
+        const emStrip = document.getElementById('em-status-strip');
+        const compAnchor = document.getElementById('m1-status-composer-anchor');
         if (on) {
+          if (composer && emStrip) emStrip.appendChild(composer);
           syncEmergencyLeaderSwitch();
           selectEmergencyHazard(null);
           setCrisisSubView('home');
         } else if (wasOn) {
+          if (composer && compAnchor && compAnchor.parentNode) {
+            compAnchor.parentNode.insertBefore(composer, compAnchor.nextSibling);
+          }
           document.body.removeAttribute('data-crisis-view');
           const role = document.body.getAttribute('data-role') || 'member';
-          let restoreTab = preCrisisTab || 'start';
-          if (role === 'member' && (restoreTab === 'ward' || restoreTab === 'stake')) restoreTab = 'member';
+          let restoreTab = preCrisisTab || (role === 'member' ? 'member' : 'start');
+          if (role === 'member') restoreTab = 'member';
           switchTab(restoreTab, false);
         }
       };
@@ -5768,6 +5982,22 @@
         });
       };
 
+      function autoOpenAccordionsForPrint() {
+        document.querySelectorAll('details.section-accordion').forEach(d => {
+          if (!d.open) {
+            d.dataset.printAutoOpened = '1';
+            d.open = true;
+          }
+        });
+      }
+      function restoreAccordionsAfterPrint() {
+        document.querySelectorAll('details.section-accordion[data-print-auto-opened="1"]').forEach(d => {
+          d.open = false;
+          delete d.dataset.printAutoOpened;
+        });
+      }
+      window.addEventListener('beforeprint', autoOpenAccordionsForPrint);
+
       window.printProfile = function (profile) {
         if (typeof window.closeModal === 'function') window.closeModal('print-modal');
         const today = new Date().toLocaleDateString();
@@ -5781,6 +6011,7 @@
         });
         document.body.className = document.body.className.replace(/\bprint-profile-\S+/g, '').trim();
         document.body.classList.add('print-profile-' + profile);
+        autoOpenAccordionsForPrint();
         if (profile === 'full') {
           document.querySelectorAll('details.drawer, details.hazard-detail').forEach(d => d.setAttribute('open', 'open'));
           document.querySelectorAll('.horizon-pane').forEach(p => p.classList.add('active'));
@@ -5790,7 +6021,16 @@
 
       window.addEventListener('afterprint', function () {
         document.body.className = document.body.className.replace(/\bprint-profile-\S+/g, '').trim();
+        restoreAccordionsAfterPrint();
       });
+
+      window.toggleAllAccordions = function (containerSel, btn) {
+        const list = Array.from(document.querySelectorAll(containerSel + ' details.section-accordion'));
+        if (!list.length) return;
+        const anyClosed = list.some(d => !d.open);
+        list.forEach(d => { d.open = anyClosed; });
+        if (btn) btn.textContent = anyClosed ? 'Collapse All' : 'Expand All';
+      };
 
       window.openModal = function (id) {
         const el = document.getElementById(id);
@@ -5830,8 +6070,75 @@
           const bar = document.getElementById(g.bar);
           if (lbl) lbl.textContent = checked + ' of ' + total + ' complete (' + pct + '%)';
           if (bar) bar.style.width = pct + '%';
+          if (g.id === 'quick') {
+            const b = document.getElementById('acc-badge-quick');
+            if (b) b.textContent = checked + '/' + total + ' done';
+          }
+          if (g.id === 'kit72') {
+            const b = document.getElementById('acc-badge-kit');
+            if (b) b.textContent = checked + '/' + total + ' kit';
+          }
         });
+        if (typeof syncMemberContactsSummary === 'function') syncMemberContactsSummary();
       }
+
+      function syncMemberContactsSummary() {
+        const contactFields = [
+          { key: 'v4_m1_household', label: 'Household & Street' },
+          { key: 'v4_m1_leader_phone', label: 'Ministering / Leader Mobile' },
+          { key: 'v2_m1_ward', label: 'Ward & FRS Channel' },
+          { key: 'v2_m1_relay', label: 'Out-of-Area Family Relay' },
+          { key: 'v2_m1_school', label: 'School / Workplace Line' },
+          { key: 'v2_m1_skyward', label: 'School Backup Pickups' },
+          { key: 'v2_m1_commuter', label: 'East-of-River Commuter Contact' },
+          { key: 'v2_m1_landlord', label: 'Landlord / Roommate' },
+          { key: 'v2_m1_ins', label: 'Insurance & Policy #' },
+          { key: 'v2_m1_buddy', label: 'Ministering Companion & Rally Spot' },
+          { key: 'v2_m1_dme', label: 'Doctor / Pharmacy / O2 Supplier' },
+          { key: 'v2_m1_pets', label: 'Rescue Meds / Pets / Notes' }
+        ];
+        let filled = 0;
+        const container = document.getElementById('em-saved-contacts-list');
+        const frag = container ? document.createDocumentFragment() : null;
+        contactFields.forEach(cf => {
+          const inp = document.querySelector('[data-save-key="' + cf.key + '"]');
+          const val = inp ? String(inp.value || '').trim() : '';
+          if (val) {
+            filled++;
+            if (frag) {
+              const div = document.createElement('div');
+              div.className = 'em-contact-item';
+              const st = document.createElement('strong');
+              st.textContent = cf.label;
+              const sp = document.createElement('span');
+              sp.textContent = val;
+              div.appendChild(st);
+              div.appendChild(sp);
+              frag.appendChild(div);
+            }
+          }
+        });
+        const badge = document.getElementById('acc-badge-contacts');
+        if (badge) badge.textContent = filled + '/' + contactFields.length + ' filled';
+        const emBadge = document.getElementById('em-contacts-badge');
+        if (emBadge) emBadge.textContent = filled ? (filled + ' Saved') : 'Tap to View';
+        if (container) {
+          container.textContent = '';
+          if (filled === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'em-contact-item';
+            empty.textContent = 'No household contacts saved yet. Exit Emergency Mode and open "2. My Household Contacts" in Emergency Prep to save them privately on this device.';
+            container.appendChild(empty);
+          } else {
+            container.appendChild(frag);
+          }
+        }
+      }
+      document.addEventListener('input', function (e) {
+        if (e.target && e.target.dataset && (e.target.dataset.saveKey || '').includes('_m1_')) {
+          syncMemberContactsSummary();
+        }
+      });
 
       function updateOfflineBadge() {
         const badge = document.getElementById('offline-status-badge');
@@ -6650,7 +6957,13 @@
         if (entry.tab === 'stake' && entry.subtab && window.setStakeSubtab) {
           setStakeSubtab(entry.subtab);
         }
-        highlightTarget(document.getElementById(entry.targetId));
+        const tgt = document.getElementById(entry.targetId);
+        let anc = tgt;
+        while (anc) {
+          if (anc.tagName === 'DETAILS') anc.open = true;
+          anc = anc.parentElement;
+        }
+        highlightTarget(tgt);
       };
 
       const GH_CHAPTER_URLS = {
@@ -6832,8 +7145,9 @@
       }
       selectRole(initRole, false);
       selectCohort(params.get('cohort') || safeGet('crossroads_v2_cohort') || 'all', false);
-      let startTab = resolvedTab || safeGet('crossroads_v2_tab') || 'start';
-      if ((document.body.getAttribute('data-role') || 'member') === 'member' && (startTab === 'ward' || startTab === 'stake')) {
+      const currentRoleInit = document.body.getAttribute('data-role') || 'member';
+      let startTab = resolvedTab || safeGet('crossroads_v2_tab') || (currentRoleInit === 'member' ? 'member' : 'start');
+      if (currentRoleInit === 'member') {
         startTab = 'member';
       }
       switchTab(startTab, false);
