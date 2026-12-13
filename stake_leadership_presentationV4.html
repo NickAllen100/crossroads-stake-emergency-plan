@@ -889,14 +889,14 @@
 
     .print-only { display: none; }
 
-    /* Responsive */
-    @media (max-width: 860px) {
+    /* Responsive (screen-only so US Letter print width ~739px never triggers mobile 1-column collapse) */
+    @media screen and (max-width: 860px) {
       .tab-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tab-btn:last-child { grid-column: 1 / -1; }
       .dtree { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-2, .grid-3, .fill-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 540px) {
+    @media screen and (max-width: 540px) {
       .dtree { grid-template-columns: 1fr; }
       .site-header h1 { font-size: 1.25rem; }
     }
@@ -905,7 +905,7 @@
     /* 5 ROLE-TAILORED PRINT PROFILES (NO 8.4pt OVERRIDE BUG!) */
     /* ======================================================= */
     @media print {
-      @page { margin: 0.4in; size: letter portrait; }
+      @page { margin: 0.3in 0.35in; size: letter portrait; }
       body {
         background: #ffffff !important;
         color: #000000 !important;
@@ -937,7 +937,7 @@
         text-align: right;
       }
 
-      /* Profile 1: Member Fridge Card Standard (1 Double-Sided Sheet) */
+      /* Profile 1: Member Fridge Card Standard (1 Double-Sided Sheet = Exact 2 Pages) */
       html, html.large-text { font-size: 16px !important; }
       body.print-profile-m1-std .tab-panel,
       body.print-profile-m1-std .member-subpane,
@@ -945,13 +945,33 @@
       body.print-profile-m1-std #panel-member,
       body.print-profile-m1-std #member-pane-2c { display: block !important; }
       body.print-profile-m1-std [data-print-item="m1-front"],
-      body.print-profile-m1-std [data-print-item="m1-back"] { display: block !important; }
-      body.print-profile-m1-std [data-print-item="m1-back"] { break-before: page; }
-      body.print-profile-m1-std [data-print-item="m1-back"] .fill-grid { gap: 4px 10px !important; }
-      body.print-profile-m1-std [data-print-item="m1-back"] .fill-field label { font-size: 7.4pt !important; line-height: 1.15 !important; }
-      body.print-profile-m1-std [data-print-item="m1-back"] .fill-field input { font-size: 8.4pt !important; min-height: 16px !important; padding: 1px 2px !important; }
-      body.print-profile-m1-std [data-print-item="m1-back"] .cut-slip { padding: 7px 10px !important; margin-top: 8px !important; }
-      body.print-profile-m1-std { font-size: 9.2pt; }
+      body.print-profile-m1-std [data-print-item="m1-back"] {
+        display: block !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+        padding: 7px 10px !important;
+        margin-bottom: 0 !important;
+      }
+      body.print-profile-m1-std [data-print-item="m1-back"] { break-before: page; page-break-before: always; }
+      body.print-profile-m1-std .grid-2,
+      body.print-profile-m1-std .fill-grid { grid-template-columns: 1fr 1fr !important; gap: 4px 10px !important; }
+      body.print-profile-m1-std .gyr-strip { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; margin-top: 6px !important; }
+      body.print-profile-m1-std { font-size: 8pt !important; line-height: 1.22 !important; }
+      body.print-profile-m1-std .sheet-header { margin-bottom: 5px !important; padding-bottom: 4px !important; }
+      body.print-profile-m1-std .sheet-title { font-size: 10.6pt !important; line-height: 1.15 !important; }
+      body.print-profile-m1-std .sheet-tag { font-size: 7pt !important; padding: 1px 6px !important; }
+      body.print-profile-m1-std h3 { font-size: 8.6pt !important; margin: 5px 0 3px !important; }
+      body.print-profile-m1-std p,
+      body.print-profile-m1-std li { font-size: 7.7pt !important; line-height: 1.22 !important; margin-bottom: 2px !important; }
+      body.print-profile-m1-std ul,
+      body.print-profile-m1-std ol { margin: 2px 0 4px !important; padding-left: 15px !important; }
+      body.print-profile-m1-std .card { padding: 5px 8px !important; margin: 4px 0 !important; }
+      body.print-profile-m1-std .gyr-box { font-size: 7.2pt !important; line-height: 1.2 !important; padding: 5px 6px !important; }
+      body.print-profile-m1-std .gyr-box strong { font-size: 7.6pt !important; }
+      body.print-profile-m1-std [data-print-item="m1-back"] .fill-field label { font-size: 7pt !important; line-height: 1.12 !important; }
+      body.print-profile-m1-std [data-print-item="m1-back"] .fill-field input { font-size: 7.8pt !important; min-height: 14px !important; padding: 1px 2px !important; }
+      body.print-profile-m1-std [data-print-item="m1-back"] .cut-slip { padding: 5px 8px !important; margin-top: 5px !important; font-size: 7.2pt !important; line-height: 1.2 !important; }
+      body.print-profile-m1-std .print-footer-stamp { margin-top: 4px !important; padding-top: 3px !important; font-size: 7pt !important; }
 
       /* Profile 2: Senior 15pt Large-Print Fridge Card (TRUE 15pt!) */
       body.print-profile-m1-large .tab-panel,
@@ -987,17 +1007,39 @@
       body.print-profile-m1-es .member-subpane,
       body.print-profile-m1-es [data-print-item] { display: none !important; }
       body.print-profile-m1-es #panel-member,
-      body.print-profile-m1-es #member-pane-2c,
+      body.print-profile-m1-es #member-pane-2c { display: block !important; }
       body.print-profile-m1-es #m1-es-front,
-      body.print-profile-m1-es #m1-es-back { display: block !important; }
+      body.print-profile-m1-es #m1-es-back {
+        display: block !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+        padding: 7px 10px !important;
+        margin-bottom: 0 !important;
+      }
       body.print-profile-m1-es #m1-es-back { break-before: page; page-break-before: always; }
-      body.print-profile-m1-es { font-size: 8.8pt; }
+      body.print-profile-m1-es .grid-2,
+      body.print-profile-m1-es .fill-grid { grid-template-columns: 1fr 1fr !important; gap: 4px 10px !important; }
+      body.print-profile-m1-es .gyr-strip { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; margin-top: 6px !important; }
+      body.print-profile-m1-es { font-size: 8pt !important; line-height: 1.22 !important; }
+      body.print-profile-m1-es .sheet-header { margin-bottom: 5px !important; padding-bottom: 4px !important; }
+      body.print-profile-m1-es .sheet-title { font-size: 10.6pt !important; line-height: 1.15 !important; }
+      body.print-profile-m1-es .sheet-tag { font-size: 7pt !important; padding: 1px 6px !important; }
+      body.print-profile-m1-es h3 { font-size: 8.6pt !important; margin: 5px 0 3px !important; }
+      body.print-profile-m1-es p,
+      body.print-profile-m1-es li { font-size: 7.7pt !important; line-height: 1.22 !important; margin-bottom: 2px !important; }
+      body.print-profile-m1-es ul,
+      body.print-profile-m1-es ol { margin: 2px 0 4px !important; padding-left: 15px !important; }
+      body.print-profile-m1-es .card { padding: 5px 8px !important; margin: 4px 0 !important; }
+      body.print-profile-m1-es .gyr-box { font-size: 7.2pt !important; line-height: 1.2 !important; padding: 5px 6px !important; }
+      body.print-profile-m1-es .gyr-box strong { font-size: 7.6pt !important; }
+      body.print-profile-m1-es .fill-field label { font-size: 7pt !important; line-height: 1.12 !important; }
+      body.print-profile-m1-es .print-footer-stamp { margin-top: 4px !important; padding-top: 3px !important; font-size: 7pt !important; }
       .es-val-line {
         display: block;
-        min-height: 15pt;
+        min-height: 13pt;
         border-bottom: 0.8pt solid #475569;
         padding: 1pt 2pt;
-        font-size: 8.6pt;
+        font-size: 8pt;
         color: #000000;
         word-break: break-word;
       }
@@ -2043,11 +2085,11 @@
       a.phone-link::before, .life-pill::before { content: none !important; display: none !important; }
     }
 
-    @media (max-width: 860px) {
+    @media screen and (max-width: 860px) {
       .lifecycle-strip, .kit-grid, .horizon-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .role-grid-6, .hz-lanes, .ward-subtabs, .gyr-strip { grid-template-columns: 1fr; }
     }
-    @media (max-width: 540px) {
+    @media screen and (max-width: 540px) {
       .lifecycle-strip, .kit-grid, .horizon-bar { grid-template-columns: 1fr; }
     }
   </style>
