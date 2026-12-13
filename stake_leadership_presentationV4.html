@@ -410,7 +410,7 @@
     /* Cohort highlighting */
     .cohort-card { transition: box-shadow 0.2s, border-color 0.2s; }
     body[data-cohort="family"] .cohort-card[data-for-cohort="family"],
-    body[data-cohort="ysa"] .cohort-card[data-for-cohort="ysa"],
+    body[data-cohort="single"] .cohort-card[data-for-cohort="single"],
     body[data-cohort="senior"] .cohort-card[data-for-cohort="senior"] {
       border-color: var(--navy-mid);
       box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.2);
@@ -2138,7 +2138,7 @@
           <span class="role-label">Tailor for:</span>
           <button type="button" class="cohort-pill active" data-set-cohort="all">All Households</button>
           <button type="button" class="cohort-pill" data-set-cohort="family">Family (Kids &amp; Commuter)</button>
-          <button type="button" class="cohort-pill" data-set-cohort="ysa">Young &amp; Single / Renter (SA 11th)</button>
+          <button type="button" class="cohort-pill" data-set-cohort="single">Single / Solo &amp; Renters</button>
           <button type="button" class="cohort-pill" data-set-cohort="senior">Senior Citizen (70+ / Saratoga View)</button>
         </div>
       </div>
@@ -2384,7 +2384,7 @@
               <tr>
                 <th style="width:18%;">Level &amp; Objective Triggers</th>
                 <th style="width:16%;">Check-In Mode Rule</th>
-                <th style="width:22%;">Member Action (Family / YSA / Senior)</th>
+                <th style="width:22%;">Member Action (Family / Single-Solo / Senior)</th>
                 <th style="width:22%;">Ward Action (Bishop / EQP / RSP)</th>
                 <th style="width:22%;">Stake Action (SP / HC / RS / Prep)</th>
               </tr>
@@ -2407,7 +2407,7 @@
               <tr>
                 <td><span class="badge badge-red">Level 3 — Auto-Activate</span><br>M5.0+ earthquake; Jordan River bridge cut; multi-hour cell/power blackout; mandatory evac; SR-68 hazmat; SP call</td>
                 <td><strong>Hard Shelter-in-Place</strong> during active hazard &rarr; <strong>Ministering Companion Door-Knock Sweep</strong> (<code>W-4</code> Ministering Districts) once civil All-Clear</td>
-                <td><strong>Home First</strong> (homeowners: gas off only if smelled; renters: evacuate upwind; seniors: no dark stairs/valves); post window code; commuting spouse uses <strong>Stay-vs.-Walk</strong> rule; <strong>SA 11th YSA</strong> uses nearest-hub fallback if comms out &gt;2 hrs.</td>
+                <td><strong>Home First</strong> (homeowners: gas off only if smelled; renters: evacuate upwind; seniors: no dark stairs/valves); post window code; commuting spouse uses <strong>Stay-vs.-Walk</strong> rule; <strong>11th Ward (Single Adult)</strong> uses nearest-hub fallback if comms out &gt;2 hrs.</td>
                 <td><strong>Auto-Activate:</strong> Rally at outdoor/home Ward Command (<code>W-0</code>); sweep <code>W-4</code> onto <code>W-4/6</code> board; relay <code>W-5</code> via HAM or Ward FRS Ch 1–7 at <strong>T+60m &amp; T+4h</strong>; offline fast-offering relief.</td>
                 <td>SP (or 1st/2nd Counselor west of river) opens Bldg 1 or <strong>Shay Park mobile kit</strong>; Prep Rep runs <code>145.230 MHz</code> Net Control (single W-5 intake); SP contacts Area Seventy/FM &amp; enforces Media guardrail.</td>
               </tr>
@@ -2431,7 +2431,7 @@
             <tbody>
               <tr>
                 <td><strong>1. Aspen Hills Stake Center (Bldg 1)</strong><br><a href="https://maps.google.com/?q=368+W+Aspen+Hills+Blvd,+Saratoga+Springs,+UT+84045" target="_blank" rel="noopener">368 W Aspen Hills Blvd</a></td>
-                <td>Aspen Hills, Shay Park, Harvest Hills 10th, <strong>SA 11th (YSA)</strong> • Primary Stake Command</td>
+                <td>Aspen Hills, Shay Park, Harvest Hills 10th, <strong>11th Ward (Single Adult)</strong> • Primary Stake Command</td>
                 <td>Wait for HC 10-pt inspection + SP authorization before entering (<code>GH 35.5.5</code>). Portable 12V HAM staging; zero bulk storage.</td>
               </tr>
               <tr>
@@ -2544,7 +2544,7 @@
             <div class="fill-field"><label for="prep-m1-leader-phone">Ministering Companion / Leader Mobile # (For 1-Tap Check-In)</label><input id="prep-m1-leader-phone" type="tel" data-save-key="v4_m1_leader_phone" placeholder="e.g., 801-555-0199"></div>
             <div class="fill-field"><label for="prep-m1-ward">Our Ward &amp; Assigned FRS Channel (Ch 1–7, Tone 0)</label><input id="prep-m1-ward" data-save-key="v2_m1_ward" placeholder="e.g., Crossroads Ward — FRS Ch 7 (Tone 0)"></div>
             <div class="fill-field"><label for="prep-m1-relay">Out-of-Area Family Relay (Name &amp; Phone)</label><input id="prep-m1-relay" data-save-key="v2_m1_relay" placeholder="Relative outside Utah Valley"></div>
-            <div class="fill-field"><label for="prep-m1-school">School / Campus / Workplace Emergency Line</label><input id="prep-m1-school" data-save-key="v2_m1_school" placeholder="Riverview Elem (385) 579-7355 / Middle-High / UVU-BYU"></div>
+            <div class="fill-field"><label for="prep-m1-school">School / Campus / Workplace Emergency Line</label><input id="prep-m1-school" data-save-key="v2_m1_school" placeholder="Riverview Elem (385) 579-7355 / Middle-High / Workplace"></div>
             <div class="fill-field"><label for="prep-m1-skyward">Authorized School Backup Pickup (2 Local Neighbors in Skyward)</label><input id="prep-m1-skyward" data-save-key="v2_m1_skyward" placeholder="Names + phones (bring Photo ID)"></div>
             <div class="fill-field"><label for="prep-m1-commuter">East-of-River Commuter Safe Contact (Stay-vs.-Walk Rule)</label><input id="prep-m1-commuter" data-save-key="v2_m1_commuter" placeholder="Coworker/relative east of river"></div>
             <div class="fill-field"><label for="prep-m1-landlord">Landlord / Property Mgmt 24/7 (or Roommate Contact)</label><input id="prep-m1-landlord" data-save-key="v2_m1_landlord" placeholder="24/7 maintenance + roommate contact"></div>
@@ -2673,7 +2673,7 @@
               <li><strong>Flag Your Window &amp; Check Next Door:</strong>
                 Post or text your household status using the <span class="gyr-pill g">GREEN</span> / <span class="gyr-pill y">YELLOW</span> / <span class="gyr-pill r">RED</span> key below, then check on immediate neighbors.</li>
               <li><strong>Don't Drive to the Church First (<code>GH 35.5.5</code>):</strong> Chapels stay closed until inspected &amp; approved by the Stake President. Wait for a Ward runner, text, or listen 5 min at the top of the hour (<code>:00</code>) on your Ward walkie-talkie channel (<strong>Wards 1–7 = FRS Ch 1–7, Tone 0</strong>).</li>
-              <li><strong>SA 11th YSA / Solo Renters:</strong> If phones stay dead <strong>&gt;2 hours</strong> and no YSA companion reaches you, knock on immediate neighbors or walk (if safe, daylight, non-hazmat) to your nearest hub (<strong>368 W Aspen Hills, 270 W Harvest Hills, or Shay Park</strong>) — Stake Command will relay your safety to the SA 11th Bishop.</li>
+              <li><strong>Single / Solo Adults &amp; Renters:</strong> If phones stay dead <strong>&gt;2 hours</strong> and no ministering companion reaches you, knock on immediate neighbors or walk (if safe, daylight, non-hazmat) to your nearest hub (<strong>368 W Aspen Hills, 270 W Harvest Hills, or Shay Park</strong>) — Stake Command will relay your safety to your Bishop.</li>
             </ol>
           </div>
         </div>
@@ -2769,7 +2769,7 @@
           <div class="fill-field"><label for="m1-leader-phone">Ministering Companion / Leader Mobile # (For 1-Tap Check-In)</label><input id="m1-leader-phone" type="tel" data-save-key="v4_m1_leader_phone" placeholder="e.g., 801-555-0199"></div>
           <div class="fill-field"><label for="m1-ward">Our Ward &amp; Assigned FRS Channel (Ch 1–7, Tone 0)</label><input id="m1-ward" data-save-key="v2_m1_ward" placeholder="e.g., Crossroads Ward — FRS Ch 7 (Tone 0)"></div>
           <div class="fill-field"><label for="m1-relay">Out-of-Area Family Relay (Name &amp; Phone — Texts Often Work First)</label><input id="m1-relay" data-save-key="v2_m1_relay" placeholder="Relative outside Utah Valley"></div>
-          <div class="fill-field"><label for="m1-school">School / Campus / Workplace Emergency Line</label><input id="m1-school" data-save-key="v2_m1_school" placeholder="Riverview Elem (385) 579-7355 / Middle-High / UVU-BYU"></div>
+          <div class="fill-field"><label for="m1-school">School / Campus / Workplace Emergency Line</label><input id="m1-school" data-save-key="v2_m1_school" placeholder="Riverview Elem (385) 579-7355 / Middle-High / Workplace"></div>
           <div class="fill-field"><label for="m1-skyward">Authorized School Backup Pickup (2 Local Neighbors in Skyward)</label><input id="m1-skyward" data-save-key="v2_m1_skyward" placeholder="Names + phones (bring Photo ID; walk if roads jam)"></div>
           <div class="fill-field"><label for="m1-commuter">East-of-River Commuter Safe Contact (Stay-vs.-Walk Rule)</label><input id="m1-commuter" data-save-key="v2_m1_commuter" placeholder="Coworker/relative east of river if SR-73/2100 N bridges close"></div>
           <div class="fill-field"><label for="m1-landlord">Landlord / Property Mgmt 24/7 (or Non-Member Roommate Contact)</label><input id="m1-landlord" data-save-key="v2_m1_landlord" placeholder="24/7 maintenance + roommate emergency contact"></div>
@@ -2979,14 +2979,14 @@
             </ul>
           </div>
 
-          <div class="card cohort-card" data-for-cohort="ysa">
+          <div class="card cohort-card" data-for-cohort="single">
             <img class="prep-thumb" src="assets/prep_04_72hr_kit.jpg" alt="Compact apartment kit" loading="lazy">
-            <span class="badge badge-teal" style="background:var(--teal);color:#fff;">Young &amp; Single / SA 11th / Renter</span>
+            <span class="badge badge-teal" style="background:var(--teal);color:#fff;">Single / Solo &amp; Renters</span>
             <h3>Small Space, Renters &amp; Roommates</h3>
             <ul>
-              <li><strong>1-Shelf Prep:</strong> Store 1-gal water jugs under your bed + no-cook HOA-safe food (peanut butter, tuna, protein bars) + compact UVU/BYU/UTA backpack kit.</li>
+              <li><strong>1-Shelf Prep:</strong> Store 1-gal water jugs under your bed + no-cook HOA-safe food (peanut butter, tuna, protein bars) + compact work/transit/commuter backpack kit.</li>
               <li><strong>Renter Utility Rule:</strong> Know your unit's breaker/water valve <em>or</em> landlord 24/7 policy—never hunt locked HOA gas mains. Check renter's insurance <strong>Loss-of-Use (ALE)</strong> coverage.</li>
-              <li><strong>Solo &amp; Car-Less Safety:</strong> Pick a daily text "sick-day buddy." Need a wildfire evac ride? Check the box on the Neighbor Care Slip. Update Member Tools every semester (Aug/Jan/May).</li>
+              <li><strong>Solo &amp; Car-Less Safety:</strong> Pick a daily text "sick-day buddy." Need a wildfire evac ride? Check the box on the Neighbor Care Slip. Update Member Tools semi-annually or whenever you move.</li>
             </ul>
           </div>
 
@@ -3037,7 +3037,7 @@
               <table style="font-size:0.82rem;">
                 <thead><tr><th>Household Size</th><th>3-Day Goal (72 Hr)</th><th>14-Day Goal (2 Wks)</th><th>Container Tip</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>1 Person (YSA / Solo)</strong></td><td>3 gal</td><td>14 gal</td><td>1-gal jugs under bed / closet</td></tr>
+                  <tr><td><strong>1 Person (Single / Solo)</strong></td><td>3 gal</td><td>14 gal</td><td>1-gal jugs under bed / closet</td></tr>
                   <tr><td><strong>2 People (Couple / Senior)</strong></td><td>6 gal</td><td>28 gal</td><td>Easy-lift 2.5-gal spouted jugs + $10 siphon</td></tr>
                   <tr><td><strong>4 People (Family)</strong></td><td>12 gal</td><td>56 gal</td><td>Water heater (~45 gal) + 2–3 cases/jugs</td></tr>
                   <tr><td><strong>6 People (Family)</strong></td><td>18 gal</td><td>84 gal</td><td>Water heater + stackable 5-gal / WaterBricks</td></tr>
@@ -3136,7 +3136,7 @@
                 <tr>
                   <td><strong>2G. Disease / Quarantine</strong><br>(4–12 Weeks)</td>
                   <td>Stock a Home Sick-Room Kit (adult &amp; pediatric acetaminophen/ibuprofen, oral electrolytes, broth/crackers, thermometer, pulse oximeter, masks, soap/wipes); plan a dedicated sick bedroom/bath &amp; ventilation setup; maintain a modest cash cushion.</td>
-                  <td><strong>Solo / YSA Adults:</strong> Pre-select a daily text &ldquo;sick-day buddy&rdquo; so you are never sick alone.</td>
+                  <td><strong>Single / Solo Adults:</strong> Pre-select a daily text &ldquo;sick-day buddy&rdquo; so you are never sick alone.</td>
                 </tr>
               </tbody>
             </table>
@@ -3285,7 +3285,7 @@
           <option value="Aspen Hills"></option>
           <option value="Shay Park"></option>
           <option value="Harvest Hills 10th"></option>
-          <option value="SA 11th YSA"></option>
+          <option value="11th Ward (Single Adult)"></option>
           <option value="Harvest Hills 1st"></option>
           <option value="Harvest Hills 8th"></option>
           <option value="Crossroads"></option>
@@ -3347,7 +3347,7 @@
               <li><strong>SN-2 (Refrigerated Meds):</strong> Insulin/biologics. Cool packs <strong>36–46&deg;F wrapped in towel (never direct ice)</strong>; protect from winter freezing. Joint EQ+RS hub only after HC building pass.</li>
               <li><strong>SN-3 (Mobility / Car-Less):</strong> Walkers, wheelchairs, non-night drivers, car-less renters needing wildfire evac ride.</li>
               <li><strong>SN-4 (Dialysis / Chronic):</strong> Priority culinary water &amp; road access.</li>
-              <li><strong>SN-5 (Solo / Isolated):</strong> Widows, seniors, &amp; solo young adults living alone.</li>
+              <li><strong>SN-5 (Solo / Isolated):</strong> Widows, seniors, &amp; single/solo adults living alone.</li>
               <li><strong>SN-6 (Sensory / Cognitive):</strong> Quiet room option; calm Ministering Companion check.</li>
               <li><strong>SN-7 (Infants / Expectant / Postpartum / Solo Parents):</strong> Formula, safe water, diapers, extra check-in if spouse is east of river.</li>
               <li><strong>SN-8 (Language, Deaf/HoH &amp; Low-Vision):</strong> Bilingual interpreter <strong>+ in-person door knock, large-print paper flyers &amp; landline voice Everbridge alerts</strong>.</li>
@@ -3371,7 +3371,7 @@
               <li><strong>Mandatory chainsaw PPE:</strong> chaps, helmet, eye &amp; ear protection.</li>
               <li><strong>Zero entry into visibly cracked or gas-smelling homes</strong>; stay 35+ ft from downed lines until RMP confirms de-energized.</li>
             </ul>
-            <p style="margin-top:6px;"><strong>SA 11th YSA Addendum:</strong> Sync rosters <strong>3&times;/yr (Aug/Jan/May)</strong> by apartment complex/zip. In &gt;2-hr blackouts, YSAs check in at nearest hub (Bldg 1, Bldg 2, or Shay Park); Stake Command relays counts back to SA 11th Bishop.<br>
+            <p style="margin-top:6px;"><strong>11th Ward (Single Adult) Addendum:</strong> Sync rosters <strong>quarterly/semi-annually</strong> by apartment complex/zip. In &gt;2-hr blackouts, single/solo adults check in at nearest hub (Bldg 1, Bldg 2, or Shay Park); Stake Command relays counts back to SA 11th Bishop.<br>
             <strong>Riverview Branch (Saratoga View):</strong> Pastoral/emotional support only—<strong>do NOT collect Form W-1 medical records</strong> duplicating licensed nursing files.</p>
           </div>
         </div>
@@ -3419,7 +3419,7 @@
               <ul>
                 <li><strong>All Ministers:</strong> Pause to pray with frightened neighbors; sit with kids while parents clear broken glass.</li>
                 <li><strong>Elders Quorum:</strong> Offer priesthood blessings (<code>GH 18.14</code>), deliver <code>SN-1</code> batteries, and run safe 2-person PPE crews.</li>
-                <li><strong>Relief Society:</strong> Sit with postpartum moms whose spouses are east of the river; check solo YSAs &amp; widows with warm soup or a phone bank.</li>
+                <li><strong>Relief Society:</strong> Sit with postpartum moms whose spouses are east of the river; check single/solo adults &amp; widows with warm soup or a phone bank.</li>
                 <li><strong>Bishopric:</strong> Approve offline Storehouse/fast-offering relief (<code>GH 22.6.1</code>) and calm pastoral reassurance.</li>
               </ul>
             </div>
@@ -3456,11 +3456,11 @@
           <ul class="check-list" style="font-size:0.86rem;">
             <li><input type="checkbox" data-check-group="ward90" data-save-key="v4_w90_1"><label><strong>Step 1 (Days 1–14):</strong> Review Ward Roles at a Glance in Ward Council; call or confirm a <strong>Ward Welfare &amp; Self-Reliance Specialist (<code>GH 22.6.4</code>)</strong>.</label></li>
             <li><input type="checkbox" data-check-group="ward90" data-save-key="v4_w90_2"><label><strong>Step 2 (Days 15–30):</strong> Complete <strong>Form W-0</strong> (Bishopric counselors, Clerk, EQ/RS 1st Counselors, HAM lead, and pre-designated <strong>Outdoor/Home Ward Rally Point</strong>).</label></li>
-            <li><input type="checkbox" data-check-group="ward90" data-save-key="v4_w90_3"><label><strong>Step 3 (Days 31–45):</strong> Ward Clerk prints quarterly LCR <strong>Ministering Districts (EQ Presidency &amp; RS Presidency leads)</strong> onto <code>Form W-4</code> so every companionship rolls status cleanly to leadership (SA 11th YSA: districts grouped by apartment complex/zip).</label></li>
+            <li><input type="checkbox" data-check-group="ward90" data-save-key="v4_w90_3"><label><strong>Step 3 (Days 31–45):</strong> Ward Clerk prints quarterly LCR <strong>Ministering Districts (EQ Presidency &amp; RS Presidency leads)</strong> onto <code>Form W-4</code> so every companionship rolls status cleanly to leadership (11th Ward Single Adult: districts grouped by apartment complex/zip).</label></li>
             <li><input type="checkbox" data-check-group="ward90" data-save-key="v4_w90_4"><label><strong>Step 4 (Days 46–60):</strong> Begin gentle, voluntary <strong>Form W-1</strong> discovery inside normal quarterly <code>GH 21.3</code> ministering interviews (zero diagnoses, zero domestic-abuse entries).</label></li>
             <li><input type="checkbox" data-check-group="ward90" data-save-key="v4_w90_5"><label><strong>Step 5 (Days 61–75):</strong> Run a <strong>2-minute Q1 5th-Sunday voluntary sign-up</strong> for <code>Form W-2/3</code> (equipment, trades, medical, and 4 RS care pools) and share Tab 2 Member Guide.</label></li>
             <li><input type="checkbox" data-check-group="ward90" data-save-key="v4_w90_6"><label><strong>Step 6 (Days 76–85):</strong> Print 5 locked off-site binders (Bishop, EQP, Ward RSP, <strong>EQ 1st Counselor, RS 1st Counselor</strong>) and confirm Ward FRS channel (<code>Ch 1–7, Tone 0</code>).</label></li>
-            <li><input type="checkbox" data-check-group="ward90" data-save-key="v4_w90_7"><label><strong>Step 7 (Days 86–90):</strong> Submit anonymized <strong>Form W-5</strong> (zero names) to Stake Prep Rep by <strong>March 31</strong> (SA 11th YSA: Aug / Jan / May).</label></li>
+            <li><input type="checkbox" data-check-group="ward90" data-save-key="v4_w90_7"><label><strong>Step 7 (Days 86–90):</strong> Submit anonymized <strong>Form W-5</strong> (zero names) to Stake Prep Rep by <strong>March 31</strong> (11th Ward Single Adult: quarterly/semi-annual).</label></li>
           </ul>
         </div>
 
@@ -3491,7 +3491,7 @@
               <ol>
                 <li><strong>&ldquo;Shop-Your-Closet&rdquo; $20 Kit Night:</strong> Bring a backpack from home; walk 4 fun tables (water drops, toilet double-liner demo, Form M-1 fill-in, commuter bag).</li>
                 <li><strong>Youth + Senior Tech &amp; Valve Service Evening:</strong> Youth pair with seniors to register landlines for Everbridge, print 15pt Fridge Cards &amp; tag valves.</li>
-                <li><strong>No-Cook &amp; Pantry Taste-Test Social:</strong> Sample favorite rotating pantry &amp; Home Storage meals; share budget recipes for families and YSAs.</li>
+                <li><strong>No-Cook &amp; Pantry Taste-Test Social:</strong> Sample favorite rotating pantry &amp; Home Storage meals; share budget recipes for families and single/solo households.</li>
                 <li><strong>CPAP Battery, Siphon Pump &amp; Warm-Room Demo:</strong> 30-min hands-on demo of 2.5-gal siphon pumps, towel-wrapped insulin coolers &amp; CO-safe heat.</li>
               </ol>
 
@@ -3499,7 +3499,7 @@
               <ol style="margin-bottom:0;">
                 <li><strong>Min 0–10:</strong> Hand out printed <strong>Form M-1</strong> (keep a <strong>15pt stack</strong> at door); read D&amp;C 38:30, 15-Sec Tree &amp; <code>GH 35.5.5</code> chapel rule.</li>
                 <li><strong>Min 10–25:</strong> Fill out <code>Form M-1</code> live; pair youth with seniors for Everbridge/landline signup.</li>
-                <li><strong>Min 25–38:</strong> 3-Cohort Peer Show-and-Tell (4 min each: Family Skyward/commuter; YSA 1-shelf/hub rule; Senior 2.5-gal siphon/Care Slip).</li>
+                <li><strong>Min 25–38:</strong> 3-Cohort Peer Show-and-Tell (4 min each: Family Skyward/commuter; Single/Solo 1-shelf/hub rule; Senior 2.5-gal siphon/Care Slip).</li>
                 <li><strong>Min 38–45:</strong> Circle <strong>1 Tier-A Quick Win</strong> &amp; drop optional 2-min <code>W-2/3</code> slips at exit.</li>
               </ol>
             </div>
@@ -3539,7 +3539,7 @@
           <strong class="sn-code">SN-2</strong> Refrigerated Meds (Insulin 36–46&deg;F, no direct ice) &middot;
           <strong class="sn-code">SN-3</strong> Mobility / Car-Less / No-Night-Drive &middot;
           <strong class="sn-code">SN-4</strong> Dialysis / Chronic (priority water/road) &middot;
-          <strong class="sn-code">SN-5</strong> Solo / Widow / Isolated (incl. solo YSAs) &middot;
+          <strong class="sn-code">SN-5</strong> Solo / Widow / Isolated (incl. single/solo adults) &middot;
           <strong class="sn-code">SN-6</strong> Sensory / Cognitive &middot;
           <strong class="sn-code">SN-7</strong> Infants / Expectant / Postpartum / Solo Parent &middot;
           <strong class="sn-code">SN-8</strong> Language / Deaf / HoH / Low-Vision / Landline-Only.
@@ -3813,7 +3813,7 @@
           </table>
         </div>
         <div style="font-size:0.82rem; margin:6px 0 0;">
-          <label for="w5-urgent"><strong>Urgent Unmet Needs / Storehouse Requests (Bishop Key Required, <code>GH 22.6.1</code>) / SA 11th YSA Walk-Ins to Relay (Zero Member Names):</strong></label>
+          <label for="w5-urgent"><strong>Urgent Unmet Needs / Storehouse Requests (Bishop Key Required, <code>GH 22.6.1</code>) / 11th Ward (Single Adult) Walk-Ins to Relay (Zero Member Names):</strong></label>
           <textarea id="w5-urgent" class="cell-textarea" rows="2" style="margin-top:4px;" data-save-key="v4_w5_urgent" placeholder="e.g., Need 1 SN-1 backup battery; 2 host homes needed; zero member names"></textarea>
           <div id="w5-urgent-print" class="print-only w5-urgent-print"></div>
         </div>
@@ -3922,7 +3922,7 @@
                 <tr><th><label for="sa-risk">Church Risk Mgmt &amp; Area Comms</label></th><td><input id="sa-risk" class="cell-input" data-save-key="v4_stake_risk" placeholder="Risk Mgmt &amp; Area Comms contacts"></td></tr>
                 <tr><th><label for="sa-neighbor-stakes">Lehi &amp; American Fork Stake Pres</label></th><td><input id="sa-neighbor-stakes" class="cell-input" data-save-key="v4_stake_neighbor_stakes" placeholder="Reciprocal host-housing contacts"></td></tr>
                 <tr><th><label for="sa-bishops-1">Aspen Hills / Shay Park Bishops</label></th><td><input id="sa-bishops-1" class="cell-input" data-save-key="v4_stake_bishops_1" placeholder="Names &amp; mobile numbers"></td></tr>
-                <tr><th><label for="sa-bishops-2">HH 10th / SA 11th YSA Bishops</label></th><td><input id="sa-bishops-2" class="cell-input" data-save-key="v4_stake_bishops_2" placeholder="Names &amp; mobile numbers"></td></tr>
+                <tr><th><label for="sa-bishops-2">HH 10th / 11th Ward (SA) Bishops</label></th><td><input id="sa-bishops-2" class="cell-input" data-save-key="v4_stake_bishops_2" placeholder="Names &amp; mobile numbers"></td></tr>
                 <tr><th><label for="sa-bishops-3">HH 1st / HH 8th / Crossroads Bishops</label></th><td><input id="sa-bishops-3" class="cell-input" data-save-key="v4_stake_bishops_3" placeholder="Names &amp; mobile numbers"></td></tr>
                 <tr><th><label for="sa-rv-rs">Riverview Branch Pres / Stake RS</label></th><td><input id="sa-rv-rs" class="cell-input" data-save-key="v4_stake_rv_rs" placeholder="Names &amp; mobile numbers"></td></tr>
               </tbody>
@@ -3943,7 +3943,7 @@
                 <tr><td><strong>Ch 1</strong></td><td>Aspen Hills Ward</td><td><strong>Ch 7</strong></td><td>Crossroads Ward</td></tr>
                 <tr><td><strong>Ch 2</strong></td><td>Shay Park Ward</td><td><strong>Ch 8</strong></td><td>Bldg 1 Library Relay</td></tr>
                 <tr><td><strong>Ch 3</strong></td><td>Harvest Hills 10th Ward</td><td><strong>Ch 9</strong></td><td>Bldg 2 Library Relay</td></tr>
-                <tr><td><strong>Ch 4</strong></td><td>SA 11th Ward (YSA)</td><td><strong>Ch 10</strong></td><td>Shay Park Alternate Hub</td></tr>
+                <tr><td><strong>Ch 4</strong></td><td>11th Ward (Single Adult)</td><td><strong>Ch 10</strong></td><td>Shay Park Alternate Hub</td></tr>
                 <tr><td><strong>Ch 5</strong></td><td>Harvest Hills 1st Ward</td><td><strong>Ch 11</strong></td><td>Saratoga View Care Center</td></tr>
                 <tr><td><strong>Ch 6</strong></td><td>Harvest Hills 8th Ward</td><td><strong>Ch 12–14</strong></td><td>Stake Tactical / Spare</td></tr>
               </tbody>
@@ -3959,7 +3959,7 @@
             <strong>Auto-Monitor Triggers &amp; Single-Intake Cadence:</strong>
             <ul style="margin-bottom:0;">
               <li><strong>Auto-Check-In:</strong> Felt quake &ge;M4.5, cell failure &gt;15 min, Everbridge evac/shelter, or &gt;2-hr extreme-weather outage &rarr; HAMs check in at <code>:00 / :30</code>.</li>
-              <li><strong>W-5 Care Update Cadence:</strong> Voice/radio check-in at <strong>T+60 min</strong>; full <code>W-5</code> at <strong>T+4 hrs</strong>; every 12 hrs thereafter. Log all 7 Wards + Riverview status + SA 11th YSA walk-in relays at our <strong>One Shared Stake Listening Post</strong> so Stake Pres, HCs &amp; Stake RS work from one live board.</li>
+              <li><strong>W-5 Care Update Cadence:</strong> Voice/radio check-in at <strong>T+60 min</strong>; full <code>W-5</code> at <strong>T+4 hrs</strong>; every 12 hrs thereafter. Log all 7 Wards + Riverview status + 11th Ward (Single Adult) walk-in relays at our <strong>One Shared Stake Listening Post</strong> so Stake Pres, HCs &amp; Stake RS work from one live board.</li>
               <li><strong>Shay Park 12V Mobile HAM/Lighting Kit Custodian:</strong> <input id="sa-gobox-custodian" class="inline-input" style="width:170px;" data-save-key="v4_stake_gobox_custodian" aria-label="Shay Park 12V Go-Box Custodian" placeholder="Primary custodian &amp; phone"> (Backup: <input id="sa-gobox-backup" class="inline-input" style="width:150px;" data-save-key="v4_stake_gobox_backup" aria-label="Shay Park 12V Go-Box Backup" placeholder="Backup &amp; phone">).</li>
             </ul>
           </div>
@@ -4165,7 +4165,7 @@
                 <tr data-live-ward="aspen"><td>Aspen Hills (Ch 1)</td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="total" data-save-key="v4_live_aspen_total" aria-label="Aspen Hills Live Total Homes"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="checked" data-save-key="v4_live_aspen_checked" aria-label="Aspen Hills Live Checked"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="green" data-save-key="v4_live_aspen_green" aria-label="Aspen Hills Live GREEN"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="yellow" data-save-key="v4_live_aspen_yellow" aria-label="Aspen Hills Live YELLOW"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="red" data-save-key="v4_live_aspen_red" aria-label="Aspen Hills Live RED"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="unacct" data-save-key="v4_live_aspen_unacct" aria-label="Aspen Hills Live Unaccounted"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="displaced" data-save-key="v4_live_aspen_displaced" aria-label="Aspen Hills Live Displaced"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="injuries" data-save-key="v4_live_aspen_injuries" aria-label="Aspen Hills Live Injuries"></td><td><input type="text" class="cell-input" data-save-key="v4_live_aspen_urgent" aria-label="Aspen Hills Urgent Unmet Needs" placeholder="Pool needs / urgent requests"></td><td><input type="text" class="cell-input" style="min-width:60px;" data-save-key="v4_live_aspen_updated" aria-label="Aspen Hills Last Update Time" placeholder="T+60m"></td></tr>
                 <tr data-live-ward="shay"><td>Shay Park (Ch 2)</td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="total" data-save-key="v4_live_shay_total" aria-label="Shay Park Live Total Homes"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="checked" data-save-key="v4_live_shay_checked" aria-label="Shay Park Live Checked"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="green" data-save-key="v4_live_shay_green" aria-label="Shay Park Live GREEN"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="yellow" data-save-key="v4_live_shay_yellow" aria-label="Shay Park Live YELLOW"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="red" data-save-key="v4_live_shay_red" aria-label="Shay Park Live RED"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="unacct" data-save-key="v4_live_shay_unacct" aria-label="Shay Park Live Unaccounted"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="displaced" data-save-key="v4_live_shay_displaced" aria-label="Shay Park Live Displaced"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="injuries" data-save-key="v4_live_shay_injuries" aria-label="Shay Park Live Injuries"></td><td><input type="text" class="cell-input" data-save-key="v4_live_shay_urgent" aria-label="Shay Park Urgent Unmet Needs" placeholder="Pool needs / urgent requests"></td><td><input type="text" class="cell-input" style="min-width:60px;" data-save-key="v4_live_shay_updated" aria-label="Shay Park Last Update Time" placeholder="T+60m"></td></tr>
                 <tr data-live-ward="hh10"><td>Harvest Hills 10th (Ch 3)</td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="total" data-save-key="v4_live_hh10_total" aria-label="Harvest Hills 10th Live Total Homes"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="checked" data-save-key="v4_live_hh10_checked" aria-label="Harvest Hills 10th Live Checked"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="green" data-save-key="v4_live_hh10_green" aria-label="Harvest Hills 10th Live GREEN"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="yellow" data-save-key="v4_live_hh10_yellow" aria-label="Harvest Hills 10th Live YELLOW"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="red" data-save-key="v4_live_hh10_red" aria-label="Harvest Hills 10th Live RED"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="unacct" data-save-key="v4_live_hh10_unacct" aria-label="Harvest Hills 10th Live Unaccounted"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="displaced" data-save-key="v4_live_hh10_displaced" aria-label="Harvest Hills 10th Live Displaced"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="injuries" data-save-key="v4_live_hh10_injuries" aria-label="Harvest Hills 10th Live Injuries"></td><td><input type="text" class="cell-input" data-save-key="v4_live_hh10_urgent" aria-label="Harvest Hills 10th Urgent Unmet Needs" placeholder="Pool needs / urgent requests"></td><td><input type="text" class="cell-input" style="min-width:60px;" data-save-key="v4_live_hh10_updated" aria-label="Harvest Hills 10th Last Update Time" placeholder="T+60m"></td></tr>
-                <tr data-live-ward="ysa11"><td>SA 11th YSA (Ch 4)</td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="total" data-save-key="v4_live_ysa11_total" aria-label="SA 11th YSA Live Total Homes"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="checked" data-save-key="v4_live_ysa11_checked" aria-label="SA 11th YSA Live Checked"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="green" data-save-key="v4_live_ysa11_green" aria-label="SA 11th YSA Live GREEN"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="yellow" data-save-key="v4_live_ysa11_yellow" aria-label="SA 11th YSA Live YELLOW"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="red" data-save-key="v4_live_ysa11_red" aria-label="SA 11th YSA Live RED"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="unacct" data-save-key="v4_live_ysa11_unacct" aria-label="SA 11th YSA Live Unaccounted"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="displaced" data-save-key="v4_live_ysa11_displaced" aria-label="SA 11th YSA Live Displaced"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="injuries" data-save-key="v4_live_ysa11_injuries" aria-label="SA 11th YSA Live Injuries"></td><td><input type="text" class="cell-input" data-save-key="v4_live_ysa11_urgent" aria-label="SA 11th YSA Urgent Unmet Needs" placeholder="Pool needs / urgent requests"></td><td><input type="text" class="cell-input" style="min-width:60px;" data-save-key="v4_live_ysa11_updated" aria-label="SA 11th YSA Last Update Time" placeholder="T+60m"></td></tr>
+                <tr data-live-ward="sa11"><td>11th Ward (SA · Ch 4)</td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="total" data-save-key="v4_live_sa11_total" aria-label="11th Ward (Single Adult) Live Total Homes"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="checked" data-save-key="v4_live_sa11_checked" aria-label="11th Ward (Single Adult) Live Checked"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="green" data-save-key="v4_live_sa11_green" aria-label="11th Ward (Single Adult) Live GREEN"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="yellow" data-save-key="v4_live_sa11_yellow" aria-label="11th Ward (Single Adult) Live YELLOW"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="red" data-save-key="v4_live_sa11_red" aria-label="11th Ward (Single Adult) Live RED"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="unacct" data-save-key="v4_live_sa11_unacct" aria-label="11th Ward (Single Adult) Live Unaccounted"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="displaced" data-save-key="v4_live_sa11_displaced" aria-label="11th Ward (Single Adult) Live Displaced"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="injuries" data-save-key="v4_live_sa11_injuries" aria-label="11th Ward (Single Adult) Live Injuries"></td><td><input type="text" class="cell-input" data-save-key="v4_live_sa11_urgent" aria-label="11th Ward (Single Adult) Urgent Unmet Needs" placeholder="Pool needs / urgent requests"></td><td><input type="text" class="cell-input" style="min-width:60px;" data-save-key="v4_live_sa11_updated" aria-label="11th Ward (Single Adult) Last Update Time" placeholder="T+60m"></td></tr>
                 <tr data-live-ward="hh1"><td>Harvest Hills 1st (Ch 5)</td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="total" data-save-key="v4_live_hh1_total" aria-label="Harvest Hills 1st Live Total Homes"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="checked" data-save-key="v4_live_hh1_checked" aria-label="Harvest Hills 1st Live Checked"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="green" data-save-key="v4_live_hh1_green" aria-label="Harvest Hills 1st Live GREEN"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="yellow" data-save-key="v4_live_hh1_yellow" aria-label="Harvest Hills 1st Live YELLOW"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="red" data-save-key="v4_live_hh1_red" aria-label="Harvest Hills 1st Live RED"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="unacct" data-save-key="v4_live_hh1_unacct" aria-label="Harvest Hills 1st Live Unaccounted"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="displaced" data-save-key="v4_live_hh1_displaced" aria-label="Harvest Hills 1st Live Displaced"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="injuries" data-save-key="v4_live_hh1_injuries" aria-label="Harvest Hills 1st Live Injuries"></td><td><input type="text" class="cell-input" data-save-key="v4_live_hh1_urgent" aria-label="Harvest Hills 1st Urgent Unmet Needs" placeholder="Pool needs / urgent requests"></td><td><input type="text" class="cell-input" style="min-width:60px;" data-save-key="v4_live_hh1_updated" aria-label="Harvest Hills 1st Last Update Time" placeholder="T+60m"></td></tr>
                 <tr data-live-ward="hh8"><td>Harvest Hills 8th (Ch 6)*</td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="total" data-save-key="v4_live_hh8_total" aria-label="Harvest Hills 8th Live Total Homes"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="checked" data-save-key="v4_live_hh8_checked" aria-label="Harvest Hills 8th Live Checked"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="green" data-save-key="v4_live_hh8_green" aria-label="Harvest Hills 8th Live GREEN"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="yellow" data-save-key="v4_live_hh8_yellow" aria-label="Harvest Hills 8th Live YELLOW"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="red" data-save-key="v4_live_hh8_red" aria-label="Harvest Hills 8th Live RED"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="unacct" data-save-key="v4_live_hh8_unacct" aria-label="Harvest Hills 8th Live Unaccounted"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="displaced" data-save-key="v4_live_hh8_displaced" aria-label="Harvest Hills 8th Live Displaced"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="injuries" data-save-key="v4_live_hh8_injuries" aria-label="Harvest Hills 8th Live Injuries"></td><td><input type="text" class="cell-input" data-save-key="v4_live_hh8_urgent" aria-label="Harvest Hills 8th Urgent Unmet Needs" placeholder="Pool needs / urgent requests"></td><td><input type="text" class="cell-input" style="min-width:60px;" data-save-key="v4_live_hh8_updated" aria-label="Harvest Hills 8th Last Update Time" placeholder="T+60m"></td></tr>
                 <tr data-live-ward="crossroads"><td>Crossroads (Ch 7)*</td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="total" data-save-key="v4_live_crossroads_total" aria-label="Crossroads Live Total Homes"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="checked" data-save-key="v4_live_crossroads_checked" aria-label="Crossroads Live Checked"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="green" data-save-key="v4_live_crossroads_green" aria-label="Crossroads Live GREEN"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="yellow" data-save-key="v4_live_crossroads_yellow" aria-label="Crossroads Live YELLOW"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="red" data-save-key="v4_live_crossroads_red" aria-label="Crossroads Live RED"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="unacct" data-save-key="v4_live_crossroads_unacct" aria-label="Crossroads Live Unaccounted"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="displaced" data-save-key="v4_live_crossroads_displaced" aria-label="Crossroads Live Displaced"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-live-col="injuries" data-save-key="v4_live_crossroads_injuries" aria-label="Crossroads Live Injuries"></td><td><input type="text" class="cell-input" data-save-key="v4_live_crossroads_urgent" aria-label="Crossroads Urgent Unmet Needs" placeholder="Pool needs / urgent requests"></td><td><input type="text" class="cell-input" style="min-width:60px;" data-save-key="v4_live_crossroads_updated" aria-label="Crossroads Last Update Time" placeholder="T+60m"></td></tr>
@@ -4210,7 +4210,7 @@
               <tr data-reg-ward="aspen"><td>Aspen Hills (Ch 1)</td><td><span class="sn1-split"><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_tot" data-save-key="v4_reg_aspen_sn1_tot" aria-label="Aspen Hills SN-1 Total">/<input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_noaux" data-save-key="v4_reg_aspen_sn1_noaux" aria-label="Aspen Hills SN-1 No Aux"></span></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn2" data-save-key="v4_reg_aspen_sn2" aria-label="Aspen Hills SN-2"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn3" data-save-key="v4_reg_aspen_sn3" aria-label="Aspen Hills SN-3"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn46" data-save-key="v4_reg_aspen_sn46" aria-label="Aspen Hills SN-4-6"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn7" data-save-key="v4_reg_aspen_sn7" aria-label="Aspen Hills SN-7"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn8" data-save-key="v4_reg_aspen_sn8" aria-label="Aspen Hills SN-8"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p1" data-save-key="v4_reg_aspen_p1" aria-label="Aspen Hills Pool 1 Power"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p2" data-save-key="v4_reg_aspen_p2" aria-label="Aspen Hills Pool 2 Saws"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p3" data-save-key="v4_reg_aspen_p3" aria-label="Aspen Hills Pool 3 Plumb/Elec"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p4" data-save-key="v4_reg_aspen_p4" aria-label="Aspen Hills Pool 4 Plow/Ride"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p5" data-save-key="v4_reg_aspen_p5" aria-label="Aspen Hills Pool 5 Filters"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p6" data-save-key="v4_reg_aspen_p6" aria-label="Aspen Hills Pool 6 Hosts"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p7" data-save-key="v4_reg_aspen_p7" aria-label="Aspen Hills Pool 7 Med/Lang"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p8" data-save-key="v4_reg_aspen_p8" aria-label="Aspen Hills Pool 8 Cool/MH"></td></tr>
               <tr data-reg-ward="shay"><td>Shay Park (Ch 2)</td><td><span class="sn1-split"><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_tot" data-save-key="v4_reg_shay_sn1_tot" aria-label="Shay Park SN-1 Total">/<input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_noaux" data-save-key="v4_reg_shay_sn1_noaux" aria-label="Shay Park SN-1 No Aux"></span></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn2" data-save-key="v4_reg_shay_sn2" aria-label="Shay Park SN-2"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn3" data-save-key="v4_reg_shay_sn3" aria-label="Shay Park SN-3"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn46" data-save-key="v4_reg_shay_sn46" aria-label="Shay Park SN-4-6"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn7" data-save-key="v4_reg_shay_sn7" aria-label="Shay Park SN-7"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn8" data-save-key="v4_reg_shay_sn8" aria-label="Shay Park SN-8"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p1" data-save-key="v4_reg_shay_p1" aria-label="Shay Park Pool 1 Power"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p2" data-save-key="v4_reg_shay_p2" aria-label="Shay Park Pool 2 Saws"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p3" data-save-key="v4_reg_shay_p3" aria-label="Shay Park Pool 3 Plumb/Elec"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p4" data-save-key="v4_reg_shay_p4" aria-label="Shay Park Pool 4 Plow/Ride"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p5" data-save-key="v4_reg_shay_p5" aria-label="Shay Park Pool 5 Filters"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p6" data-save-key="v4_reg_shay_p6" aria-label="Shay Park Pool 6 Hosts"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p7" data-save-key="v4_reg_shay_p7" aria-label="Shay Park Pool 7 Med/Lang"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p8" data-save-key="v4_reg_shay_p8" aria-label="Shay Park Pool 8 Cool/MH"></td></tr>
               <tr data-reg-ward="hh10"><td>Harvest Hills 10th (Ch 3)</td><td><span class="sn1-split"><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_tot" data-save-key="v4_reg_hh10_sn1_tot" aria-label="Harvest Hills 10th SN-1 Total">/<input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_noaux" data-save-key="v4_reg_hh10_sn1_noaux" aria-label="Harvest Hills 10th SN-1 No Aux"></span></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn2" data-save-key="v4_reg_hh10_sn2" aria-label="Harvest Hills 10th SN-2"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn3" data-save-key="v4_reg_hh10_sn3" aria-label="Harvest Hills 10th SN-3"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn46" data-save-key="v4_reg_hh10_sn46" aria-label="Harvest Hills 10th SN-4-6"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn7" data-save-key="v4_reg_hh10_sn7" aria-label="Harvest Hills 10th SN-7"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn8" data-save-key="v4_reg_hh10_sn8" aria-label="Harvest Hills 10th SN-8"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p1" data-save-key="v4_reg_hh10_p1" aria-label="Harvest Hills 10th Pool 1 Power"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p2" data-save-key="v4_reg_hh10_p2" aria-label="Harvest Hills 10th Pool 2 Saws"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p3" data-save-key="v4_reg_hh10_p3" aria-label="Harvest Hills 10th Pool 3 Plumb/Elec"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p4" data-save-key="v4_reg_hh10_p4" aria-label="Harvest Hills 10th Pool 4 Plow/Ride"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p5" data-save-key="v4_reg_hh10_p5" aria-label="Harvest Hills 10th Pool 5 Filters"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p6" data-save-key="v4_reg_hh10_p6" aria-label="Harvest Hills 10th Pool 6 Hosts"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p7" data-save-key="v4_reg_hh10_p7" aria-label="Harvest Hills 10th Pool 7 Med/Lang"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p8" data-save-key="v4_reg_hh10_p8" aria-label="Harvest Hills 10th Pool 8 Cool/MH"></td></tr>
-              <tr data-reg-ward="ysa11"><td>SA 11th YSA (Ch 4)</td><td><span class="sn1-split"><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_tot" data-save-key="v4_reg_ysa11_sn1_tot" aria-label="SA 11th YSA SN-1 Total">/<input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_noaux" data-save-key="v4_reg_ysa11_sn1_noaux" aria-label="SA 11th YSA SN-1 No Aux"></span></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn2" data-save-key="v4_reg_ysa11_sn2" aria-label="SA 11th YSA SN-2"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn3" data-save-key="v4_reg_ysa11_sn3" aria-label="SA 11th YSA SN-3"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn46" data-save-key="v4_reg_ysa11_sn46" aria-label="SA 11th YSA SN-4-6"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn7" data-save-key="v4_reg_ysa11_sn7" aria-label="SA 11th YSA SN-7"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn8" data-save-key="v4_reg_ysa11_sn8" aria-label="SA 11th YSA SN-8"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p1" data-save-key="v4_reg_ysa11_p1" aria-label="SA 11th YSA Pool 1 Power"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p2" data-save-key="v4_reg_ysa11_p2" aria-label="SA 11th YSA Pool 2 Saws"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p3" data-save-key="v4_reg_ysa11_p3" aria-label="SA 11th YSA Pool 3 Plumb/Elec"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p4" data-save-key="v4_reg_ysa11_p4" aria-label="SA 11th YSA Pool 4 Plow/Ride"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p5" data-save-key="v4_reg_ysa11_p5" aria-label="SA 11th YSA Pool 5 Filters"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p6" data-save-key="v4_reg_ysa11_p6" aria-label="SA 11th YSA Pool 6 Hosts"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p7" data-save-key="v4_reg_ysa11_p7" aria-label="SA 11th YSA Pool 7 Med/Lang"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p8" data-save-key="v4_reg_ysa11_p8" aria-label="SA 11th YSA Pool 8 Cool/MH"></td></tr>
+              <tr data-reg-ward="sa11"><td>11th Ward (SA · Ch 4)</td><td><span class="sn1-split"><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_tot" data-save-key="v4_reg_sa11_sn1_tot" aria-label="11th Ward (Single Adult) SN-1 Total">/<input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_noaux" data-save-key="v4_reg_sa11_sn1_noaux" aria-label="11th Ward (Single Adult) SN-1 No Aux"></span></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn2" data-save-key="v4_reg_sa11_sn2" aria-label="11th Ward (Single Adult) SN-2"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn3" data-save-key="v4_reg_sa11_sn3" aria-label="11th Ward (Single Adult) SN-3"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn46" data-save-key="v4_reg_sa11_sn46" aria-label="11th Ward (Single Adult) SN-4-6"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn7" data-save-key="v4_reg_sa11_sn7" aria-label="11th Ward (Single Adult) SN-7"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn8" data-save-key="v4_reg_sa11_sn8" aria-label="11th Ward (Single Adult) SN-8"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p1" data-save-key="v4_reg_sa11_p1" aria-label="11th Ward (Single Adult) Pool 1 Power"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p2" data-save-key="v4_reg_sa11_p2" aria-label="11th Ward (Single Adult) Pool 2 Saws"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p3" data-save-key="v4_reg_sa11_p3" aria-label="11th Ward (Single Adult) Pool 3 Plumb/Elec"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p4" data-save-key="v4_reg_sa11_p4" aria-label="11th Ward (Single Adult) Pool 4 Plow/Ride"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p5" data-save-key="v4_reg_sa11_p5" aria-label="11th Ward (Single Adult) Pool 5 Filters"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p6" data-save-key="v4_reg_sa11_p6" aria-label="11th Ward (Single Adult) Pool 6 Hosts"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p7" data-save-key="v4_reg_sa11_p7" aria-label="11th Ward (Single Adult) Pool 7 Med/Lang"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p8" data-save-key="v4_reg_sa11_p8" aria-label="11th Ward (Single Adult) Pool 8 Cool/MH"></td></tr>
               <tr data-reg-ward="hh1"><td>Harvest Hills 1st (Ch 5)</td><td><span class="sn1-split"><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_tot" data-save-key="v4_reg_hh1_sn1_tot" aria-label="Harvest Hills 1st SN-1 Total">/<input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_noaux" data-save-key="v4_reg_hh1_sn1_noaux" aria-label="Harvest Hills 1st SN-1 No Aux"></span></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn2" data-save-key="v4_reg_hh1_sn2" aria-label="Harvest Hills 1st SN-2"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn3" data-save-key="v4_reg_hh1_sn3" aria-label="Harvest Hills 1st SN-3"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn46" data-save-key="v4_reg_hh1_sn46" aria-label="Harvest Hills 1st SN-4-6"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn7" data-save-key="v4_reg_hh1_sn7" aria-label="Harvest Hills 1st SN-7"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn8" data-save-key="v4_reg_hh1_sn8" aria-label="Harvest Hills 1st SN-8"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p1" data-save-key="v4_reg_hh1_p1" aria-label="Harvest Hills 1st Pool 1 Power"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p2" data-save-key="v4_reg_hh1_p2" aria-label="Harvest Hills 1st Pool 2 Saws"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p3" data-save-key="v4_reg_hh1_p3" aria-label="Harvest Hills 1st Pool 3 Plumb/Elec"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p4" data-save-key="v4_reg_hh1_p4" aria-label="Harvest Hills 1st Pool 4 Plow/Ride"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p5" data-save-key="v4_reg_hh1_p5" aria-label="Harvest Hills 1st Pool 5 Filters"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p6" data-save-key="v4_reg_hh1_p6" aria-label="Harvest Hills 1st Pool 6 Hosts"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p7" data-save-key="v4_reg_hh1_p7" aria-label="Harvest Hills 1st Pool 7 Med/Lang"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p8" data-save-key="v4_reg_hh1_p8" aria-label="Harvest Hills 1st Pool 8 Cool/MH"></td></tr>
               <tr data-reg-ward="hh8"><td>Harvest Hills 8th (Ch 6)*</td><td><span class="sn1-split"><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_tot" data-save-key="v4_reg_hh8_sn1_tot" aria-label="Harvest Hills 8th SN-1 Total">/<input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_noaux" data-save-key="v4_reg_hh8_sn1_noaux" aria-label="Harvest Hills 8th SN-1 No Aux"></span></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn2" data-save-key="v4_reg_hh8_sn2" aria-label="Harvest Hills 8th SN-2"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn3" data-save-key="v4_reg_hh8_sn3" aria-label="Harvest Hills 8th SN-3"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn46" data-save-key="v4_reg_hh8_sn46" aria-label="Harvest Hills 8th SN-4-6"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn7" data-save-key="v4_reg_hh8_sn7" aria-label="Harvest Hills 8th SN-7"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn8" data-save-key="v4_reg_hh8_sn8" aria-label="Harvest Hills 8th SN-8"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p1" data-save-key="v4_reg_hh8_p1" aria-label="Harvest Hills 8th Pool 1 Power"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p2" data-save-key="v4_reg_hh8_p2" aria-label="Harvest Hills 8th Pool 2 Saws"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p3" data-save-key="v4_reg_hh8_p3" aria-label="Harvest Hills 8th Pool 3 Plumb/Elec"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p4" data-save-key="v4_reg_hh8_p4" aria-label="Harvest Hills 8th Pool 4 Plow/Ride"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p5" data-save-key="v4_reg_hh8_p5" aria-label="Harvest Hills 8th Pool 5 Filters"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p6" data-save-key="v4_reg_hh8_p6" aria-label="Harvest Hills 8th Pool 6 Hosts"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p7" data-save-key="v4_reg_hh8_p7" aria-label="Harvest Hills 8th Pool 7 Med/Lang"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p8" data-save-key="v4_reg_hh8_p8" aria-label="Harvest Hills 8th Pool 8 Cool/MH"></td></tr>
               <tr data-reg-ward="crossroads"><td>Crossroads (Ch 7)*</td><td><span class="sn1-split"><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_tot" data-save-key="v4_reg_crossroads_sn1_tot" aria-label="Crossroads SN-1 Total">/<input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn1_noaux" data-save-key="v4_reg_crossroads_sn1_noaux" aria-label="Crossroads SN-1 No Aux"></span></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn2" data-save-key="v4_reg_crossroads_sn2" aria-label="Crossroads SN-2"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn3" data-save-key="v4_reg_crossroads_sn3" aria-label="Crossroads SN-3"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn46" data-save-key="v4_reg_crossroads_sn46" aria-label="Crossroads SN-4-6"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn7" data-save-key="v4_reg_crossroads_sn7" aria-label="Crossroads SN-7"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="sn8" data-save-key="v4_reg_crossroads_sn8" aria-label="Crossroads SN-8"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p1" data-save-key="v4_reg_crossroads_p1" aria-label="Crossroads Pool 1 Power"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p2" data-save-key="v4_reg_crossroads_p2" aria-label="Crossroads Pool 2 Saws"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p3" data-save-key="v4_reg_crossroads_p3" aria-label="Crossroads Pool 3 Plumb/Elec"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p4" data-save-key="v4_reg_crossroads_p4" aria-label="Crossroads Pool 4 Plow/Ride"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p5" data-save-key="v4_reg_crossroads_p5" aria-label="Crossroads Pool 5 Filters"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p6" data-save-key="v4_reg_crossroads_p6" aria-label="Crossroads Pool 6 Hosts"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p7" data-save-key="v4_reg_crossroads_p7" aria-label="Crossroads Pool 7 Med/Lang"></td><td><input type="number" min="0" inputmode="numeric" class="num-input" data-reg-col="p8" data-save-key="v4_reg_crossroads_p8" aria-label="Crossroads Pool 8 Cool/MH"></td></tr>
@@ -4339,7 +4339,7 @@
                   <td style="text-align:center;"><input type="checkbox" class="stake-act-chk" data-check-group="stakeAction" data-save-key="v4_stake_act_chk_4" aria-label="Mark Action 4 complete"></td>
                   <td><span class="badge badge-navy">Phase 1: Foundations</span><br><strong>4. Collect First 7-Ward Form W-5 Rollup (Zero Member Names):</strong> Aggregate anonymized <code>SN-1–8</code> gaps &amp; voluntary Pools 1–8 into the Unified Stake Readiness Register. <em>Talk to:</em> All 7 Ward Welfare Specialists &amp; Ward Clerks.<br><button type="button" class="btn btn-outline screen-only" style="min-height:38px; padding:4px 10px; font-size:0.78rem; margin-top:4px;" onclick="openSharePrefillModal('stake')">Share Stake Setup to Wards</button></td>
                   <td><strong>Stake Prep Rep (<code>GH 22.9.4</code>)</strong><br><input class="stake-act-input" data-save-key="v4_stake_act_owner_4" placeholder="Owner name" aria-label="Action 4 owner"><input class="stake-act-input" type="date" data-save-key="v4_stake_act_due_4" aria-label="Action 4 target due date"></td>
-                  <td>100% of Wards submit anonymized <code>Form W-5</code> by March 31 (SA 11th Aug/Jan/May); Tab 4 Register totals populated.</td>
+                  <td>100% of Wards submit anonymized <code>Form W-5</code> by March 31 (all 7 Wards + Riverview Branch); Tab 4 Register totals populated.</td>
                 </tr>
                 <tr>
                   <td style="text-align:center;"><input type="checkbox" class="stake-act-chk" data-check-group="stakeAction" data-save-key="v4_stake_act_chk_5" aria-label="Mark Action 5 complete"></td>
@@ -4419,7 +4419,7 @@
                   <td><strong>5 min in Ward Council:</strong> Rolling <code>W-1</code> refresh for babies, postpartum, widows &amp; move-ins.</td>
                   <td>Ward Clerk prints refreshed LCR Ministering Districts onto <code>W-4</code>; seasonal 4-Quarter prep notes.</td>
                   <td><strong>15-Min Reachability Practice:</strong> Low-stress ministering check-in (Spring text + Fall in-person); audit 5 binders.</td>
-                  <td><strong>Q1 (Mar 31):</strong> 2-min 5th-Sunday <code>W-2/3</code> sign-up &amp; anonymized <code>W-5</code> rollup (SA 11th Aug/Jan/May).</td>
+                  <td><strong>Q1 (Mar 31):</strong> 2-min 5th-Sunday <code>W-2/3</code> sign-up &amp; anonymized <code>W-5</code> rollup (all 7 Wards + Riverview Branch).</td>
                 </tr>
                 <tr>
                   <td><strong>Stake Council</strong></td>
@@ -4450,7 +4450,7 @@
           <ol style="font-size:0.84rem;">
             <li><strong>Min 0–5 (Frame):</strong> Distribute printed <code>S-A</code> &amp; <code>S-B</code>. State: <em>&ldquo;No shaming, no perfectionism—we find friction on paper so we can serve with love at 2:00 AM.&rdquo;</em></li>
             <li><strong>Min 5–15 (Tabletop Scenario Step 1 — Hour 1):</strong> Announce scenario (e.g., <em>Tues 2:00 PM quake, cell towers down, Stake Pres stranded in Lehi</em>). Test Level 3 auto-trigger, east-of-river succession, loving neighbor checks, and Bldg 1 10-pt visual check.</li>
-            <li><strong>Min 15–35 (Tabletop Scenario Step 2 — Day 1 to Week 1):</strong> Deal 3 sample <code>W-5</code> care updates (SN-1 O2 &lt;2h, SA 11th YSA walk-in at Bldg 2, Saratoga View wheelchair request + 12 displaced families needing meals/laundry). Practice One Shared Listening Post + Need &rarr; Resource matching + host-fatigue checks.</li>
+            <li><strong>Min 15–35 (Tabletop Scenario Step 2 — Day 1 to Week 1):</strong> Deal 3 sample <code>W-5</code> care updates (SN-1 O2 &lt;2h, 11th Ward (Single Adult) walk-in at Bldg 2, Saratoga View wheelchair request + 12 displaced families needing meals/laundry). Practice One Shared Listening Post + Need &rarr; Resource matching + host-fatigue checks.</li>
             <li><strong>Min 35–50 (Tabletop Scenario Step 3 — Week 2 to Month 2 Recovery):</strong> Add a policy &amp; compassion curveball (e.g., <em>Bldg 1 yellow-tagged, TV reporter at Shay Park, widowed sister targeted by roof scammer, rising anxiety/grief</em>). Verify <code>GH 35.5.5</code> Area Pres+FM escalation, <code>GH 22.6.1</code> Storehouse orders, Media guardrail, and EQ/RS long-term recovery care.</li>
             <li><strong>Min 50–60 (Capture Max 3 Fixes):</strong> Assign owner + due date for up to 3 concrete improvements back into Stage 0 and adjourn on time.</li>
           </ol>
@@ -4692,7 +4692,7 @@
               <div class="hz-lanes">
                 <div class="hz-lane"><strong class="lane-hd">Household / Family</strong><ul><li>Gas OFF <em>only</em> if smelled/hissing (renters: evacuate upwind).</li><li>Close water-heater cold inlet; observe <strong>"DO NOT FLUSH"</strong> (double-liner toilet).</li><li>Post Green/Yellow/Red window sign; check next door.</li><li>Commuters east of river follow Stay-vs.-Walk bridge rule.</li></ul></div>
                 <div class="hz-lane"><strong class="lane-hd">Ward (Bishop, EQ &amp; RS)</strong><ul><li>Activate <code>W-4</code> Ministering District check-ins (door knocks if comms fail); check <code>W-1</code> homes first.</li><li>Pause to pray, offer blessings &amp; calm kids during aftershocks.</li><li>Match local host homes for damaged dwellings; deliver <code>SN-1</code> batteries.</li><li>Send anonymized <code>W-5</code> at T+60m &amp; T+4h; offline fast offerings.</li></ul></div>
-                <div class="hz-lane"><strong class="lane-hd">Stake Support</strong><ul><li>HC Track 1 runs 10-pt check on Bldg 1 &amp; 2 (shift to <strong>Shay Park</strong> if red-tagged).</li><li>Route acute trauma west of river (Intermountain ER).</li><li>Prep Rep runs <code>145.230 MHz</code> Listening Post &amp; SA 11th YSA relays.</li></ul></div>
+                <div class="hz-lane"><strong class="lane-hd">Stake Support</strong><ul><li>HC Track 1 runs 10-pt check on Bldg 1 &amp; 2 (shift to <strong>Shay Park</strong> if red-tagged).</li><li>Route acute trauma west of river (Intermountain ER).</li><li>Prep Rep runs <code>145.230 MHz</code> Listening Post &amp; 11th Ward (Single Adult) relays.</li></ul></div>
               </div>
             </div>
             <div class="hz-band hz-h2" data-hz="h2">
@@ -4984,7 +4984,7 @@
             <div class="hz-band hz-h0" data-hz="h0">
               <div class="hz-band-title">Before (Preparation &amp; Coordination)</div>
               <div class="hz-lanes">
-                <div class="hz-lane"><strong class="lane-hd">Household / Family</strong><ul><li>Stock Home Sick-Room Kit (adult &amp; pediatric fever reducers, electrolytes, thermometer, pulse oximeter, masks, wipes).</li><li>Plan a ventilated sick room/bath &amp; modest cash cushion.</li><li>Solo/YSA adults pre-pick a daily text &ldquo;sick-day buddy.&rdquo;</li></ul></div>
+                <div class="hz-lane"><strong class="lane-hd">Household / Family</strong><ul><li>Stock Home Sick-Room Kit (adult &amp; pediatric fever reducers, electrolytes, thermometer, pulse oximeter, masks, wipes).</li><li>Plan a ventilated sick room/bath &amp; modest cash cushion.</li><li>Single / Solo adults pre-pick a daily text &ldquo;sick-day buddy.&rdquo;</li></ul></div>
                 <div class="hz-lane"><strong class="lane-hd">Ward (Bishop, EQ &amp; RS)</strong><ul><li>Empower RS Service Coordinators (<code>GH 9.3.3</code>) for porch-drop rosters.</li><li>Build warm ministering phone/text habits before isolation hits.</li></ul></div>
                 <div class="hz-lane"><strong class="lane-hd">Stake Support</strong><ul><li>Keep Utah County Health (<a class="phone-link" href="tel:+18018517000">801-851-7000</a>) &amp; Saratoga View shield plan ready.</li></ul></div>
               </div>
@@ -4993,7 +4993,7 @@
               <div class="hz-band-title">Short-Term (0–72 Hours — Protect Vulnerable &amp; Remote Care)</div>
               <div class="hz-lanes">
                 <div class="hz-lane"><strong class="lane-hd">Household / Family</strong><ul><li>Monitor red flags (<code>SpO2 &lt;92%</code> or breathing distress &rarr; ER).</li><li>Isolate sick members &amp; text ministering buddy if needing groceries/Rx.</li></ul></div>
-                <div class="hz-lane"><strong class="lane-hd">Ward (Bishop, EQ &amp; RS)</strong><ul><li>Switch all ministering to <strong>phone/text &amp; contactless porch drops</strong> (step back 15 ft).</li><li>Shield Saratoga View Senior Living (zero in-person visits).</li><li>Check daily on solo YSAs, widows &amp; immune-compromised members.</li></ul></div>
+                <div class="hz-lane"><strong class="lane-hd">Ward (Bishop, EQ &amp; RS)</strong><ul><li>Switch all ministering to <strong>phone/text &amp; contactless porch drops</strong> (step back 15 ft).</li><li>Shield Saratoga View Senior Living (zero in-person visits).</li><li>Check daily on single/solo adults, widows &amp; immune-compromised members.</li></ul></div>
                 <div class="hz-lane"><strong class="lane-hd">Stake Support</strong><ul><li>SP &amp; Area Seventy authorize worship pause &amp; home sacrament (<code>GH 29.2.1.1 / 29.5</code>).</li></ul></div>
               </div>
             </div>
@@ -5297,7 +5297,7 @@
             <tr data-sn-row="SN-5">
               <td class="sn-col-code">SN-5</td>
               <td><strong>Solo / Isolated</strong></td>
-              <td>Widows, seniors, and solo young adults living alone who benefit from early check-ins, warm visits, and daily companionship during extended outages.</td>
+              <td>Widows, seniors, and single/solo adults living alone who benefit from early check-ins, warm visits, and daily companionship during extended outages.</td>
             </tr>
             <tr data-sn-row="SN-6">
               <td class="sn-col-code">SN-6</td>
@@ -5381,7 +5381,7 @@
       const COHORT_LABELS = {
         all: 'All Households',
         family: 'Family',
-        ysa: 'YSA / Renter',
+        single: 'Single / Solo',
         senior: 'Senior 70+'
       };
 
@@ -5428,7 +5428,7 @@
       };
 
       window.selectCohort = function (cohort, collapse) {
-        if (!['all', 'family', 'ysa', 'senior'].includes(cohort)) cohort = 'all';
+        if (!['all', 'family', 'single', 'senior'].includes(cohort)) cohort = 'all';
         document.body.setAttribute('data-cohort', cohort);
         document.querySelectorAll('.cohort-pill').forEach(b => {
           const active = b.dataset.setCohort === cohort;
@@ -5454,7 +5454,7 @@
           guardrail: 'DO NOT run outside during shaking or turn gas back on yourself. Renters: NEVER hunt locked HOA gas mains—evacuate upwind and call Enbridge outside. Seniors: no dark stairs or outdoor valves alone.',
           cohort: {
             senior: 'Senior Safety: Stay off dark stairs and do not touch outdoor gas/water valves alone—wait for daylight or your Ministering Companion.',
-            ysa: 'Renter / YSA Rule: Never enter locked HOA utility rooms for gas valves; if phones fail >2 hrs, check in at Bldg 1, Bldg 2, or Shay Park.',
+            single: 'Single / Solo & Renter Rule: Never enter locked HOA utility rooms for gas valves; if phones fail >2 hrs, check in at Bldg 1, Bldg 2, or Shay Park.',
             family: 'Family Bridge Rule: If a commuter is east of the Jordan River and SR-73/2100 N bridges look damaged, DO NOT cross—shelter east and text your out-of-area relay.'
           }
         },
@@ -5469,7 +5469,7 @@
           guardrail: 'DO NOT wait to see flames or drive south toward Lake Mountain. If trapped by smoke/fire, call 911 immediately.',
           cohort: {
             senior: 'Senior / Non-Night-Driver Rule: Leave EARLY on Wildfire Watch before dark—do not wait for a midnight evacuation order.',
-            ysa: 'Car-Less / Renter Rule: Contact your pre-assigned Ward ride immediately on Wildfire Watch; bring roommates and pets.',
+            single: 'Car-Less / Single-Solo Rule: Contact your pre-assigned Ward ride immediately on Wildfire Watch; bring roommates and pets.',
             family: 'Family Rule: Confirm Skyward school pickup plan and keep vehicle tanks above half full on Red Flag days.'
           }
         },
@@ -5484,7 +5484,7 @@
           guardrail: 'DO NOT go outside to check on neighbors and DO NOT drive to Riverview Elementary during an active plume—the school seals students safely indoors.',
           cohort: {
             senior: 'Senior / Oxygen Rule: Keep windows sealed; if breathing distress occurs or oxygen reserve drops under 2 hours, call 911 immediately.',
-            ysa: 'Basement Renter Rule: Move to a pre-arranged upstairs landlord/neighbor room or seal the highest interior room with HVAC OFF.',
+            single: 'Basement Renter / Solo Rule: Move to a pre-arranged upstairs landlord/neighbor room or seal the highest interior room with HVAC OFF.',
             family: 'Parent Rule: Do NOT drive through the plume to Riverview Elementary; wait for Alpine School District All-Clear reunification instructions.'
           }
         },
@@ -5499,7 +5499,7 @@
           guardrail: 'CRITICAL LIFE SAFETY: Oxygen concentrator <2 hrs backup reserve = CALL 911 IMMEDIATELY (RMP Medical Cert is NOT backup power). NEVER run generators, camp stoves, charcoal, or propane heaters indoors—20+ ft outside only!',
           cohort: {
             senior: 'Senior Safety: Accept a warm host home early before nightfall; avoid icy walkways and never use unvented heaters indoors.',
-            ysa: 'Apartment / YSA Rule: If heat fails >2 hrs in sub-freezing weather, coordinate with neighbors or a Ward host home (singles & pets welcome).',
+            single: 'Apartment / Single-Solo Rule: If heat fails >2 hrs in sub-freezing weather, coordinate with neighbors or a Ward host home (singles & pets welcome).',
             family: 'Family Rule: Keep infants warm with skin-to-skin/layers in the warm room and conserve phone batteries for top-of-the-hour (:00) check-ins.'
           }
         },
@@ -5514,7 +5514,7 @@
           guardrail: 'DO NOT flip light switches, use matches, start a car in the garage, or re-enter a gas-smelling or burning structure for belongings.',
           cohort: {
             senior: 'Senior Safety: Do not hesitate to call 911 first; take your meds list/glasses if within arm’s reach, otherwise exit immediately.',
-            ysa: 'Apartment / Townhome Rule: Knock on hallway doors on your way out upwind and notify landlord/property management from outside.',
+            single: 'Apartment / Townhome Rule: Knock on hallway doors on your way out upwind and notify landlord/property management from outside.',
             family: 'Family Rule: Account for all children and pets at your outside meeting spot before anyone calls back to the house.'
           }
         },
@@ -5529,7 +5529,7 @@
           guardrail: 'DO NOT go outside to chase trampolines/debris during active gusts, and NEVER climb wet/windy ladders or run chainsaws alone.',
           cohort: {
             senior: 'Senior Safety: Stay strictly indoors during high winds; ask EQ/RS helping hands to check yard or fence damage after winds subside.',
-            ysa: 'Renter / Commuter Rule: Park clear of mature trees and power lines if safe beforehand; check patio items before wind peaks.',
+            single: 'Renter / Commuter Rule: Park clear of mature trees and power lines if safe beforehand; check patio items before wind peaks.',
             family: 'Family Rule: Keep kids away from backyard trampolines and exterior windows until gusts stay below 25 mph.'
           }
         },
@@ -5544,7 +5544,7 @@
           guardrail: 'NEVER drink pressurized secondary irrigation water (untreated Utah Lake water)—it is non-potable and hazardous even if clear.',
           cohort: {
             senior: 'Senior Safety: Use easy-lift 1–2.5 gal jugs or a siphon pump; call Ward EQ/RS for water delivery rather than lifting heavy containers.',
-            ysa: 'Renter / YSA Rule: Fill clean pitchers/pots immediately at first notice of low pressure; check with Ward RS/EQ for gravity water filter access.',
+            single: 'Single / Solo & Renter Rule: Fill clean pitchers/pots immediately at first notice of low pressure; check with Ward RS/EQ for gravity water filter access.',
             family: 'Infant Formula Rule: Use sealed bottled water or 3-minute boiled & cooled water strictly for infant formula and baby bottles.'
           }
         }
@@ -6486,7 +6486,7 @@
         'SN-2':    'Refrigerated Meds — Insulin/biologics (36–46°F towel-wrapped; never direct ice)',
         'SN-3':    'Mobility / Car-Less — Walkers, wheelchairs, non-night drivers, evac rides',
         'SN-4':    'Dialysis / Chronic — Priority culinary water & road access',
-        'SN-5':    'Solo / Isolated — Widows, seniors & solo young adults living alone',
+        'SN-5':    'Solo / Isolated — Widows, seniors & single/solo adults living alone',
         'SN-6':    'Sensory / Cognitive — Quiet room option & calm Ministering Companion check',
         'SN-7':    'Infants / Expectant / Postpartum / Solo Parents — Formula, water, diapers',
         'SN-8':    'Language / Deaf / HoH / Low-Vision / Landline-Only — Interpreter, door knock, large print',
@@ -6759,7 +6759,7 @@
         v4_stake_risk: 'Church Risk Mgmt & Area Comms',
         v4_stake_neighbor_stakes: 'Lehi & American Fork Stake Pres',
         v4_stake_bishops_1: 'Aspen Hills / Shay Park Bishops',
-        v4_stake_bishops_2: 'HH 10th / SA 11th YSA Bishops',
+        v4_stake_bishops_2: 'HH 10th / 11th Ward (SA) Bishops',
         v4_stake_bishops_3: 'HH 1st / HH 8th / Crossroads Bishops',
         v4_stake_rv_rs: 'Riverview Branch Pres / Stake RS',
         v4_stake_gobox_custodian: 'Shay Park 12V Go-Box Custodian',
@@ -7335,7 +7335,7 @@
         aspen: 'Aspen Hills',
         shay: 'Shay Park',
         hh10: 'Harvest Hills 10th',
-        ysa11: 'SA 11th YSA',
+        sa11: '11th Ward (Single Adult)',
         hh1: 'Harvest Hills 1st',
         hh8: 'Harvest Hills 8th',
         crossroads: 'Crossroads'
@@ -7373,7 +7373,7 @@
         if (s === 'aspen' || /\baspen hills\b/.test(s)) return 'aspen';
         if (s === 'shay' || /\bshay park\b/.test(s)) return 'shay';
         if (s === 'hh10' || /\b(?:harvest hills|hh)\s*10(?:th)?\b/.test(s)) return 'hh10';
-        if (s === 'ysa11' || /\b(?:sa\s*11(?:th)?|11(?:th)?\s*(?:ward\s*)?ysa|saratoga\s*11(?:th)?)\b/.test(s) || s === 'ysa') return 'ysa11';
+        if (s === 'sa11' || /\b(?:11(?:th)?\s*(?:ward)?(?:\s*\(?(?:sa|single\s*adult)\)?)?|sa\s*11(?:th)?|saratoga\s*11(?:th)?)\b/.test(s)) return 'sa11';
         if (s === 'hh1' || /\b(?:harvest hills|hh)\s*1(?:st)?\b/.test(s)) return 'hh1';
         if (s === 'hh8' || /\b(?:harvest hills|hh)\s*8(?:th)?\b/.test(s)) return 'hh8';
         if (s === 'crossroads' || /\bcrossroads\b/.test(s)) return 'crossroads';
