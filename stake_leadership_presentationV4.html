@@ -2105,7 +2105,7 @@
   <div class="crisis-bar screen-only" role="region" aria-label="Emergency mode and quick tools">
     <button id="btn-crisis-mode" class="crisis-toggle-btn" role="switch" aria-checked="false" type="button">
       <span class="crisis-dot" aria-hidden="true"></span>
-      <span id="crisis-btn-text">MODE: PEACETIME &amp; RECOVERY (Tap for Emergency Only)</span>
+      <span id="crisis-btn-text">Emergency Mode &mdash; Practice &amp; Crisis</span>
     </button>
     <button id="btn-crisis-exit" class="crisis-bar-exit" type="button" onclick="setCrisisMode(false)">Exit Emergency Mode</button>
 
@@ -2154,24 +2154,24 @@
   <nav class="tab-nav-wrap screen-only" aria-label="Main sections">
     <div class="tab-nav" role="tablist">
       <button type="button" class="tab-btn" role="tab" id="tabbtn-start" aria-controls="panel-start" aria-selected="true" data-tab="start">
-        <span>1. Start &amp; Model</span>
-        <small>Lifecycle, Triggers &amp; Sites</small>
+        <span>1. Overview</span>
+        <small>Plan Model, Triggers &amp; Sites</small>
       </button>
       <button type="button" class="tab-btn" role="tab" id="tabbtn-member" aria-controls="panel-member" aria-selected="false" data-tab="member">
-        <span>2. Member Self-Reliance</span>
-        <small>Form M-1 &amp; Home Prep</small>
+        <span>2. Emergency Prep</span>
+        <small>Family Plan &amp; Fridge Card</small>
       </button>
       <button type="button" class="tab-btn" role="tab" id="tabbtn-ward" aria-controls="panel-ward" aria-selected="false" data-tab="ward" data-leader-only="true">
-        <span>3. Ward Ministering &amp; Forms</span>
-        <small>EQ/RS Care + 5 Sheets</small>
+        <span>3. Ward Plan &amp; Forms</span>
+        <small>EQ/RS Care &amp; Ward Binder</small>
       </button>
       <button type="button" class="tab-btn" role="tab" id="tabbtn-stake" aria-controls="panel-stake" aria-selected="false" data-tab="stake" data-leader-only="true">
-        <span>4. Stake Coord &amp; Command</span>
-        <small>Pre-Event + Sheets S-A/B</small>
+        <span>4. Stake Plan &amp; Command</span>
+        <small>Rollout &amp; Stake Command Kit</small>
       </button>
       <button type="button" class="tab-btn" role="tab" id="tabbtn-hazards" aria-controls="panel-hazards" aria-selected="false" data-tab="hazards">
-        <span>5. 11-Disruption Appendix</span>
-        <small>4-Horizon Recovery Guide</small>
+        <span>5. Disruption Appendix</span>
+        <small>Recovery Guide &amp; 8 Hazards</small>
       </button>
     </div>
   </nav>
@@ -2180,14 +2180,14 @@
   <div class="offline-banner screen-only">
     <div>
       <strong>Blackout Reality Check:</strong> Tap-to-call links and phone web bookmarks fail when cell towers die.
-      <strong>Print Form M-1 (or save a PDF to your phone files) today</strong> and keep a paper copy on your fridge.
+      <strong>Print your Member Fridge Card (or save a PDF to your phone files) today</strong> and keep a paper copy on your fridge.
     </div>
     <span id="offline-status-badge" class="status-badge">Online • Checking Offline Cache...</span>
   </div>
 
   <div class="crisis-active-banner screen-only" role="alert">
-    <span>EMERGENCY RIGHT NOW MODE ACTIVE — All prep guides, calendars &amp; photos are hidden so only 0–60 minute actions show.</span>
-    <button type="button" class="btn btn-outline" onclick="setCrisisMode(false)">Exit Crisis Mode</button>
+    <span>EMERGENCY MODE ACTIVE &mdash; Showing calm 0–60 minute actions for practice or active incidents.</span>
+    <button type="button" class="btn btn-outline" onclick="setCrisisMode(false)">Exit Emergency Mode</button>
   </div>
 
   <div class="senior-print-prompt screen-only">
@@ -2199,7 +2199,11 @@
   <section id="emergency-view" class="screen-only" aria-label="Emergency Right Now Action Screen">
     <div id="em-leader-switch" class="em-leader-switch" role="group" aria-label="Switch between Home First and Leadership Command">
       <button type="button" id="em-btn-home" class="em-switch-btn" aria-pressed="true" onclick="setCrisisSubView('home')">1. My Home First (0–10m)</button>
-      <button type="button" id="em-btn-command" class="em-switch-btn" aria-pressed="false" onclick="setCrisisSubView('command')">2. Ward Command (Form W-0/0B)</button>
+      <button type="button" id="em-btn-command" class="em-switch-btn" aria-pressed="false" onclick="setCrisisSubView('command')">2. Ward Command Sheet (W-0)</button>
+    </div>
+
+    <div id="em-practice-cue" class="card card-safe" style="padding:8px 12px; margin-bottom:10px; font-size:0.86rem;">
+      <strong>Practice Any Time:</strong> Walk through this screen during calm weeks so your household knows these steps by heart before an emergency.
     </div>
 
     <div class="em-call-card">
@@ -2274,7 +2278,7 @@
     </div>
 
     <div id="em-next60-divider" class="em-next60-divider">
-      Next 60 Minutes &amp; Household Status (Form M-1 — Scroll Down for Checklist, Green/Yellow/Red &amp; Saved Contacts)
+      Next 60 Minutes &amp; Household Status (Member Fridge Card — Scroll Down for Checklist, Green/Yellow/Red &amp; Saved Contacts)
     </div>
   </section>
 
@@ -2287,7 +2291,7 @@
       <!-- GOSPEL FOUNDATION BANNER (PEACETIME VIEW) -->
       <div class="gospel-banner" data-mode="prep">
         <blockquote>&ldquo;If ye are prepared ye shall not fear&rdquo; (Doctrine &amp; Covenants 38:30) &middot; &ldquo;See that all these things are done in wisdom and order&rdquo; (Mosiah 4:27)</blockquote>
-        <p>We prepare in peace—without debt, shame, or fear—so we can care for our own households and walk alongside our neighbors as the Savior would (<a class="gh-ref-link" href="https://www.churchofjesuschrist.org/study/manual/general-handbook/22-providing-for-temporal-needs-and-building-self-reliance?lang=eng" target="_blank" rel="noopener noreferrer" title="Open General Handbook Chapter 22 — Providing for Temporal Needs and Building Self-Reliance"><em>General Handbook</em> 22.1</a>). Tap the red bar above anytime for <strong>Emergency Right Now (0–60 Min Only)</strong>; leave it off for full preparation, ministering, and recovery guidance.</p>
+        <p>We prepare in peace—without debt, shame, or fear—so we can care for our own households and walk alongside our neighbors as the Savior would (<a class="gh-ref-link" href="https://www.churchofjesuschrist.org/study/manual/general-handbook/22-providing-for-temporal-needs-and-building-self-reliance?lang=eng" target="_blank" rel="noopener noreferrer" title="Open General Handbook Chapter 22 — Providing for Temporal Needs and Building Self-Reliance"><em>General Handbook</em> 22.1</a>). Tap the red bar above anytime for <strong>Emergency Mode &mdash; Practice &amp; Crisis</strong> (calm 0–60 minute actions); leave it off for full preparation, ministering, and recovery guidance.</p>
       </div>
 
       <div class="card card-navy" data-mode="crisis">
@@ -2302,7 +2306,7 @@
         </div>
         <p style="font-size:0.86rem; color:var(--slate-700); margin-top:8px;">
           <strong>Start Here:</strong>
-          <button type="button" class="btn btn-outline" style="min-height:36px; padding:4px 10px; margin:2px;" onclick="selectRole('member', true)">Members: Form M-1 &amp; Self-Reliance &rarr;</button>
+          <button type="button" class="btn btn-outline" style="min-height:36px; padding:4px 10px; margin:2px;" onclick="selectRole('member', true)">Members: Emergency Prep &amp; Fridge Card &rarr;</button>
           <button type="button" class="btn btn-outline" style="min-height:36px; padding:4px 10px; margin:2px;" onclick="selectRole('ward', true)">Ward Leaders: EQ/RS Ministering &amp; Binder &rarr;</button>
           <button type="button" class="btn btn-outline" style="min-height:36px; padding:4px 10px; margin:2px;" onclick="selectRole('stake', true)">Stake Leaders: Pre-Event &amp; Command Kit &rarr;</button>
         </p>
@@ -2483,9 +2487,9 @@
 
       <!-- V4.8 PEACETIME-FIRST 3-SUB-TAB BAR (HIDDEN IN EMERGENCY MODE) -->
       <div class="ward-subtabs member-subtabs screen-only" role="tablist" aria-label="Member preparation sections">
-        <button type="button" id="member-tab-2a" role="tab" aria-controls="member-pane-2a" class="ward-subtab-btn member-subtab-btn active" data-member-sub="2a" aria-selected="true">2A. My Family Prep Worksheet<small>Fillable Tracker, Water Math &amp; Print</small></button>
-        <button type="button" id="member-tab-2b" role="tab" aria-controls="member-pane-2b" class="ward-subtab-btn member-subtab-btn" data-member-sub="2b" aria-selected="false">2B. Prep Guides &amp; 8 Hazards<small>Utah Area Guide &amp; Local Home Prep</small></button>
-        <button type="button" id="member-tab-2c" role="tab" aria-controls="member-pane-2c" class="ward-subtab-btn member-subtab-btn" data-member-sub="2c" aria-selected="false">2C. Printable Fridge Card (Form M-1)<small>2:00 AM Offline Emergency Sheet</small></button>
+        <button type="button" id="member-tab-2a" role="tab" aria-controls="member-pane-2a" class="ward-subtab-btn member-subtab-btn active" data-member-sub="2a" aria-selected="true">My Family Prep Worksheet<small>Fillable Tracker, Water Math &amp; Print</small></button>
+        <button type="button" id="member-tab-2b" role="tab" aria-controls="member-pane-2b" class="ward-subtab-btn member-subtab-btn" data-member-sub="2b" aria-selected="false">Prep Guides &amp; 8 Local Hazards<small>Utah Area Guide &amp; Local Home Prep</small></button>
+        <button type="button" id="member-tab-2c" role="tab" aria-controls="member-pane-2c" class="ward-subtab-btn member-subtab-btn" data-member-sub="2c" aria-selected="false">Member Fridge Card<small>Offline Emergency Sheet</small></button>
       </div>
 
       <!-- ===== SUB-TAB 2A: INTERACTIVE FAMILY PREPAREDNESS WORKSHEET (DEFAULT IN PEACETIME) ===== -->
@@ -2545,7 +2549,7 @@
 
           <!-- MODULE 3: HOUSEHOLD CONTACTS & REUNIFICATION (SYNCED 1:1 WITH FORM M-1 BACK) -->
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <h3 style="margin-bottom:4px;">3. Household Contacts &amp; Reunification (Auto-Syncs 1:1 With Printable Form M-1)</h3>
+            <h3 style="margin-bottom:4px;">3. Household Contacts &amp; Reunification (Auto-Syncs With Member Fridge Card)</h3>
             <button type="button" class="btn btn-outline screen-only" style="min-height:36px; padding:6px 12px; font-size:0.82rem;" onclick="openSharePrefillModal('family')">Share Family Plan</button>
           </div>
           <div class="fill-grid">
@@ -2625,20 +2629,20 @@
         </div>
       </div><!-- end #member-pane-2a -->
 
-      <!-- ===== SUB-TAB 2C: PRINTABLE 2:00 AM FRIDGE CARD (FORM M-1 — ALSO SHOWN IN EMERGENCY MODE) ===== -->
+      <!-- ===== SUB-TAB 2C: PRINTABLE OFFLINE FRIDGE CARD (ALSO SHOWN IN EMERGENCY MODE) ===== -->
       <div id="member-pane-2c" role="tabpanel" aria-labelledby="member-tab-2c" class="member-subpane">
       <!-- MEMBER SHEET 1 FRONT: FORM M-1 (FIRST 60 MINUTES) -->
       <div id="form-m1" class="sheet-box" data-mode="crisis" data-print-item="m1-front">
         <div class="sheet-header">
           <div>
-            <span class="sheet-tag red">Member Sheet 1 (Front) • Form M-1</span>
-            <h2 class="sheet-title">Emergency Right Now: First 60 Minutes (Offline Fridge Card)</h2>
+            <span class="sheet-tag red">Member Fridge Card (Front) &bull; Offline Emergency Sheet</span>
+            <h2 class="sheet-title">Emergency Right Now: First 60 Minutes</h2>
           </div>
           <div class="screen-only" style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn" onclick="printProfile('m1-std')">Print Fridge Card (1 Sheet)</button>
             <button type="button" class="btn btn-outline" onclick="printProfile('m1-large')">Print 15pt Senior Large Print</button>
-            <button type="button" class="btn btn-outline" onclick="printProfile('m1-es')">Espa&ntilde;ol (Form M-1 ES)</button>
-            <button type="button" class="btn btn-outline" onclick="printProfile('sn8-flyer')">SN-8 Bilingual Flyer</button>
+            <button type="button" class="btn btn-outline" onclick="printProfile('m1-es')">Espa&ntilde;ol (Tarjeta Familiar)</button>
+            <button type="button" class="btn btn-outline" onclick="printProfile('sn8-flyer')">Bilingual / Large-Print Door Flyer</button>
           </div>
         </div>
 
@@ -2765,7 +2769,7 @@
       <div class="sheet-box" data-mode="crisis" data-print-item="m1-back">
         <div class="sheet-header">
           <div>
-            <span class="sheet-tag teal">Member Sheet 1 (Back) • Auto-Saves Privately on This Device</span>
+            <span class="sheet-tag teal">Member Fridge Card (Back) &bull; Saves Privately on This Device</span>
             <h2 class="sheet-title">Household Contacts, Reunification, 2-Min How-Tos &amp; Neighbor Care Slip</h2>
           </div>
           <div class="screen-only" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -2854,7 +2858,7 @@
       <div id="m1-es-front" class="sheet-box print-only" lang="es" data-print-item="m1-es-front">
         <div class="sheet-header">
           <div>
-            <span class="sheet-tag red">Hoja Familiar 1 (Frente) &bull; Form M-1 en Espa&ntilde;ol</span>
+            <span class="sheet-tag red">Tarjeta Familiar (Frente) &bull; Hoja de Emergencia Sin Internet</span>
             <h2 class="sheet-title">Emergencia Ahora Mismo: Primeros 60 Minutos (Tarjeta para el Refrigerador)</h2>
           </div>
         </div>
@@ -2935,7 +2939,7 @@
       <div id="sn8-flyer-sheet" class="sheet-box print-only" data-print-item="sn8-flyer">
         <div class="sheet-header">
           <div>
-            <span class="sheet-tag teal">SN-8 Large-Print Bilingual Flyer &bull; Volante Biling&uuml;e Letra Grande (15pt+)</span>
+            <span class="sheet-tag teal">Bilingual / Large-Print Door Flyer &bull; Volante Biling&uuml;e (15pt+)</span>
             <h2 class="sheet-title">Emergency Help &amp; Window Guide / Ayuda de Emergencia</h2>
           </div>
         </div>
@@ -3186,9 +3190,9 @@
 
       <!-- V4 3-SEGMENT WARD SUB-TABS (HIDDEN IN CRISIS MODE; ALL 5 SHEETS PRINT IN WARD-PACK) -->
       <div class="ward-subtabs screen-only" role="tablist" aria-label="Ward sections">
-        <button type="button" class="ward-subtab-btn active" data-ward-sub="3a">3A. Ward Roles &amp; Active Response<small>Who Does What + Form W-0/0B</small></button>
-        <button type="button" class="ward-subtab-btn" data-ward-sub="3b">3B. Year-Round Ministering &amp; Prep<small>4 Horizons, 90-Day Launch &amp; Rhythm</small></button>
-        <button type="button" class="ward-subtab-btn" data-ward-sub="3c">3C. Printable Offline Forms (W-1–W-5)<small>Clean Write-In Binder Templates</small></button>
+        <button type="button" class="ward-subtab-btn active" data-ward-sub="3a">Ward Roles &amp; Command Sheet<small>Who Does What + Ward Command Sheet (W-0)</small></button>
+        <button type="button" class="ward-subtab-btn" data-ward-sub="3b">Year-Round Ministering &amp; Prep<small>Recovery Guide, 90-Day Launch &amp; Rhythm</small></button>
+        <button type="button" class="ward-subtab-btn" data-ward-sub="3c">Ward Binder Forms<small>Extra-Care, Pools, Check-In &amp; Status (W-1–W-5)</small></button>
       </div>
 
       <!-- ===== SUB-TAB 3A: WARD ROLES & ACTIVE RESPONSE ===== -->
@@ -3286,8 +3290,8 @@
       <div id="form-w0" class="sheet-box" data-mode="crisis" data-print-item="ward-sheet-1">
         <div class="sheet-header">
           <div>
-            <span class="sheet-tag">Ward Sheet 1 (Front &amp; Back) • Forms W-0 &amp; W-0B</span>
-            <h2 class="sheet-title">Ward Command Quick Sheet, Succession &amp; Field Reference</h2>
+            <span class="sheet-tag">Ward Binder Sheet 1 &bull; W-0 / W-0B</span>
+            <h2 class="sheet-title">Ward Command Sheet, Succession &amp; Field Reference</h2>
           </div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:0.84rem;">
             <label for="w0-ward-name"><strong>Ward:</strong></label>
@@ -3540,8 +3544,8 @@
       <div id="form-w1" class="sheet-box" data-mode="crisis" data-print-item="ward-sheet-2">
         <div class="sheet-header">
           <div>
-            <span class="sheet-tag red">Ward Sheet 2 • Form W-1 (Paper-Only Binder Form — Never Stored Online • GH 22.4.5)</span>
-            <h2 class="sheet-title">Voluntary Extra-Care Household Register (<code>GH 22.4.5</code>)</h2>
+            <span class="sheet-tag red">Ward Binder Sheet 2 &bull; W-1 (Paper-Only &mdash; Never Stored Online &bull; GH 22.4.5)</span>
+            <h2 class="sheet-title">Extra-Care Household List (<code>GH 22.4.5</code>)</h2>
           </div>
           <span><strong>Last Monthly Review:</strong> __________</span>
         </div>
@@ -3601,8 +3605,8 @@
       <div id="form-w23" class="sheet-box" data-mode="crisis" data-print-item="ward-sheet-3">
         <div class="sheet-header">
           <div>
-            <span class="sheet-tag">Ward Sheet 3 (Front &amp; Back) • Forms W-2 &amp; W-3 (Paper-Only Binder Form — Print &amp; Write By Hand)</span>
-            <h2 class="sheet-title">Voluntary Equipment, Trades, Medical &amp; Relief Society Care Pools</h2>
+            <span class="sheet-tag">Ward Binder Sheet 3 &bull; W-2 / W-3 (Paper-Only &mdash; Print &amp; Write By Hand)</span>
+            <h2 class="sheet-title">Ward Equipment &amp; Helper Pools</h2>
           </div>
           <span><strong>Q1 5th-Sunday Update:</strong> __________</span>
         </div>
@@ -3660,8 +3664,8 @@
       <div id="form-w46" class="sheet-box" data-mode="crisis" data-print-item="ward-sheet-4">
         <div class="sheet-header">
           <div>
-            <span class="sheet-tag">Ward Sheet 4 (Front &amp; Back) • Forms W-4 &amp; W-6 (Optional Zero-Name Numeric Tally • Names Stay Paper-Only)</span>
-            <h2 class="sheet-title">Ministering District Check-In Rollup &amp; Ward Care / Helping Hands Board</h2>
+            <span class="sheet-tag">Ward Binder Sheet 4 &bull; W-4 / W-6 (Zero-Name Numeric Tally &bull; Names Stay Paper-Only)</span>
+            <h2 class="sheet-title">Ministering Check-In Board &amp; Care Log</h2>
           </div>
           <span><strong>Board Scribe (Clerk/Spec):</strong> ______________</span>
         </div>
@@ -3741,8 +3745,8 @@
       <div id="form-w5" class="sheet-box" data-mode="crisis" data-print-item="ward-sheet-5">
         <div class="sheet-header">
           <div>
-            <span class="sheet-tag teal">Ward Sheet 5 • Form W-5 (ZERO MEMBER NAMES — GH 22.4.5)</span>
-            <h2 class="sheet-title">Ward &rarr; Stake Anonymized Care &amp; Status Update (Strictly 1 Page)</h2>
+            <span class="sheet-tag teal">Ward Binder Sheet 5 &bull; W-5 (Zero Member Names &bull; GH 22.4.5)</span>
+            <h2 class="sheet-title">Ward Status Report to Stake (Strictly 1 Page)</h2>
           </div>
           <div style="font-size:0.82rem; display:flex; flex-wrap:wrap; align-items:center; gap:4px;" role="radiogroup" aria-label="Form W-5 report mode">
             <strong>Mode:</strong>
@@ -3892,8 +3896,8 @@
 
       <!-- V4.9 2-SUB-TAB STAKE SWITCHER (HIDDEN IN EMERGENCY MODE; 4A DEFAULT) -->
       <div class="ward-subtabs stake-subtabs screen-only" role="tablist" aria-label="Stake sections">
-        <button type="button" id="stake-tab-4a" role="tab" aria-controls="stake-pane-4a" aria-selected="true" class="ward-subtab-btn stake-subtab-btn active" data-stake-sub="4a">4A. Stake Command Kit<small>Sheets S-A/S-B, Register &amp; Directory</small></button>
-        <button type="button" id="stake-tab-4b" role="tab" aria-controls="stake-pane-4b" aria-selected="false" class="ward-subtab-btn stake-subtab-btn" data-stake-sub="4b">4B. Rollout Action List &amp; Cadence<small>12-Item Council Checklist, Owners &amp; Schedule</small></button>
+        <button type="button" id="stake-tab-4a" role="tab" aria-controls="stake-pane-4a" aria-selected="true" class="ward-subtab-btn stake-subtab-btn active" data-stake-sub="4a">Stake Command Kit<small>Stake Command Sheets (S-A/S-B), Register &amp; Directory</small></button>
+        <button type="button" id="stake-tab-4b" role="tab" aria-controls="stake-pane-4b" aria-selected="false" class="ward-subtab-btn stake-subtab-btn" data-stake-sub="4b">Rollout Action List &amp; Cadence<small>12-Item Council Checklist, Owners &amp; Schedule</small></button>
       </div>
 
       <!-- ===== SUB-TAB 4A: OPERATIONAL STAKE COMMAND KIT ===== -->
@@ -3903,8 +3907,8 @@
       <div id="form-sa" class="sheet-box" data-mode="crisis" data-print-item="stake-sheet-1">
         <div class="sheet-header">
           <div>
-            <span class="sheet-tag">Stake Sheet 1 (Front &amp; Back) • Sheet S-A (Forms S-0 &amp; S-3)</span>
-            <h2 class="sheet-title">Stake Presidency Command, Succession &amp; HAM/FRS Net Control</h2>
+            <span class="sheet-tag">Stake Binder Sheet 1 &bull; S-A (S-0 / S-3)</span>
+            <h2 class="sheet-title">Stake Command Sheet, Succession &amp; Radio Net Control</h2>
           </div>
           <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
             <span style="font-size:0.84rem;"><strong>Primary Command:</strong> Bldg 1 &rarr; <strong>Fallback:</strong> Shay Park Pavilion</span>
@@ -4051,8 +4055,8 @@
       <div id="form-sb" class="sheet-box" data-mode="crisis" data-print-item="stake-sheet-2">
         <div class="sheet-header">
           <div>
-            <span class="sheet-tag">Stake Sheet 2 (Front &amp; Back) • Sheet S-B (Forms S-1 &amp; S-2)</span>
-            <h2 class="sheet-title">High Councilor 4-Track Card, 10-Pt Building Check &amp; Stake RS Welfare</h2>
+            <span class="sheet-tag">Stake Binder Sheet 2 &bull; S-B (S-1 / S-2)</span>
+            <h2 class="sheet-title">High Council 4-Track Card, Building Check &amp; Stake RS Welfare</h2>
           </div>
           <span style="font-size:0.84rem;"><strong>Rule:</strong> HCs Inspect &amp; Recommend Only &middot; 2-Deep West-of-River Backups</span>
         </div>
@@ -4464,7 +4468,7 @@
           <h3>Reusable 60-Minute Annual Stake Council Tabletop Facilitator Script (Fall)</h3>
           <p style="font-size:0.84rem;"><em>Rotate annually: Year 1 = M7.0 Quake (Tues 2:00 PM) &rarr; Year 2 = Lake Mountain Wildfire (Red Flag) &rarr; Year 3 = Sub-Zero 72-Hr Blizzard. Assign each Council member <strong>1 of the 4 Disruption Clusters</strong> from Tab 5 (Stay Alive &amp; Healthy / Keep Homes Livable / Feed &amp; Move People / Coordinate &amp; Gather) so all 11 official Church disruption categories are rehearsed—never just radios and buildings.</em></p>
           <ol style="font-size:0.84rem;">
-            <li><strong>Min 0–5 (Frame):</strong> Distribute printed <code>S-A</code> &amp; <code>S-B</code>. State: <em>&ldquo;No shaming, no perfectionism—we find friction on paper so we can serve with love at 2:00 AM.&rdquo;</em></li>
+            <li><strong>Min 0–5 (Frame):</strong> Distribute printed <code>S-A</code> &amp; <code>S-B</code>. State: <em>&ldquo;No shaming, no perfectionism—we find friction on paper so we can serve with love in an emergency.&rdquo;</em></li>
             <li><strong>Min 5–15 (Tabletop Scenario Step 1 — Hour 1):</strong> Announce scenario (e.g., <em>Tues 2:00 PM quake, cell towers down, Stake Pres stranded in Lehi</em>). Test Level 3 auto-trigger, east-of-river succession, loving neighbor checks, and Bldg 1 10-pt visual check.</li>
             <li><strong>Min 15–35 (Tabletop Scenario Step 2 — Day 1 to Week 1):</strong> Deal 3 sample <code>W-5</code> care updates (SN-1 O2 &lt;2h, 11th Ward (Single Adult) walk-in at Bldg 2, Saratoga View wheelchair request + 12 displaced families needing meals/laundry). Practice One Shared Listening Post + Need &rarr; Resource matching + host-fatigue checks.</li>
             <li><strong>Min 35–50 (Tabletop Scenario Step 3 — Week 2 to Month 2 Recovery):</strong> Add a policy &amp; compassion curveball (e.g., <em>Bldg 1 yellow-tagged, TV reporter at Shay Park, widowed sister targeted by roof scammer, rising anxiety/grief</em>). Verify <code>GH 35.5.5</code> Area Pres+FM escalation, <code>GH 22.6.1</code> Storehouse orders, Media guardrail, and EQ/RS long-term recovery care.</li>
@@ -4482,8 +4486,8 @@
 
       <!-- CRISIS MODE VISIBLE STRIP (ONLY PART SHOWN IN 1-TAP CRISIS MODE) -->
       <div class="card card-warn" data-mode="crisis">
-        <h2>Hazard Quick-Compare Strip (2:00 AM Reference)</h2>
-        <p style="font-size:0.86rem; margin-bottom:8px;"><em>At 2:00 AM, use <strong>Form M-1</strong>, <strong>Form W-0</strong>, or <strong>Sheet S-A</strong> first. In Peacetime &amp; Recovery Mode below, explore the full <strong>11 Official Church Disruption Categories</strong> and <strong>4-Horizon Recovery Playbooks</strong>.</em></p>
+        <h2>Hazard Quick-Compare Strip (Quick Reference)</h2>
+        <p style="font-size:0.86rem; margin-bottom:8px;"><em>In an active emergency, use the <strong>Member Fridge Card</strong>, <strong>Ward Command Sheet (W-0)</strong>, or <strong>Stake Command Sheet (S-A)</strong> first. In Peacetime &amp; Recovery Mode below, explore the full <strong>Disruption Appendix</strong> and <strong>Recovery Guide</strong>.</em></p>
         <div class="table-wrap">
           <table style="font-size:0.82rem;">
             <thead><tr><th>Hazard</th><th>Warning</th><th>Church Facilities</th><th>Go or Stay?</th><th>#1 Life-Safety Delta</th></tr></thead>
@@ -5107,8 +5111,8 @@
             <span class="fi-go">Print &rarr;</span>
           </button>
           <button type="button" class="forms-index-item" onclick="printProfile('m1-std')">
-            <span class="fi-code">Form M-1</span>
-            <span class="fi-desc"><strong>Member Fridge Card (1 Sheet)</strong><small>Double-sided (9.5pt) — First 60 Min + Contacts + Neighbor Care Slip</small></span>
+            <span class="fi-code">1 Sheet</span>
+            <span class="fi-desc"><strong>Member Fridge Card (1 Sheet)</strong><small>Double-sided Offline Emergency Sheet &mdash; First 60 Min + Contacts + Neighbor Care Slip</small></span>
             <span class="fi-go">Print &rarr;</span>
           </button>
           <button type="button" class="forms-index-item" onclick="printProfile('m1-large')">
@@ -5118,12 +5122,12 @@
           </button>
           <button type="button" class="forms-index-item" onclick="printProfile('m1-es')">
             <span class="fi-code">Espa&ntilde;ol</span>
-            <span class="fi-desc"><strong lang="es">Tarjeta de Emergencia en Espa&ntilde;ol (Form M-1 ES)</strong><small lang="es">1 hoja frente y vuelta en espa&ntilde;ol con sus contactos guardados</small></span>
+            <span class="fi-desc"><strong lang="es">Tarjeta de Emergencia en Espa&ntilde;ol</strong><small lang="es">1 hoja frente y vuelta en espa&ntilde;ol con sus contactos guardados</small></span>
             <span class="fi-go">Print &rarr;</span>
           </button>
           <button type="button" class="forms-index-item" onclick="printProfile('sn8-flyer')">
-            <span class="fi-code">SN-8 Flyer</span>
-            <span class="fi-desc"><strong>SN-8 Bilingual / Large-Print Flyer (EN / ES)</strong><small>1-page 15pt+ door-knock &amp; lifeline handout (911, ER, Green/Yellow/Red)</small></span>
+            <span class="fi-code">Door Flyer</span>
+            <span class="fi-desc"><strong>Bilingual / Large-Print Door Flyer (EN / ES)</strong><small>1-page 15pt+ door-knock &amp; lifeline handout (911, ER, Green/Yellow/Red)</small></span>
             <span class="fi-go">Print &rarr;</span>
           </button>
         </div>
@@ -5175,8 +5179,8 @@
         <h3>Home &amp; Family (Tab 2)</h3>
         <div class="forms-index-list">
           <button type="button" class="forms-index-item" onclick="jumpToForm('M-1')">
-            <span class="fi-code">Form M-1</span>
-            <span class="fi-desc"><strong>Household Fridge Card (Front &amp; Back)</strong><small>First 60 Min, Green/Yellow/Red Status Key, Contacts &amp; Neighbor Care Slip</small></span>
+            <span class="fi-code">Fridge Card</span>
+            <span class="fi-desc"><strong>Member Fridge Card (Front &amp; Back)</strong><small>Offline Emergency Sheet &mdash; First 60 Min, Status Key, Contacts &amp; Neighbor Care Slip</small></span>
             <span class="fi-go">Open &rarr;</span>
           </button>
         </div>
@@ -5187,7 +5191,7 @@
         <div class="forms-index-list">
           <button type="button" class="forms-index-item" onclick="jumpToForm('W-0')">
             <span class="fi-code">Form W-0</span>
-            <span class="fi-desc"><strong>Ward Command Quick Sheet &amp; First 60 Minutes</strong><small>Autonomous activation, succession, Min 0–60 checklist &amp; Storehouse protocol</small></span>
+            <span class="fi-desc"><strong>Ward Command Sheet &amp; First 60 Minutes</strong><small>Autonomous activation, succession, Min 0–60 checklist &amp; Storehouse protocol</small></span>
             <span class="fi-go">Open &rarr;</span>
           </button>
           <button type="button" class="forms-index-item" onclick="jumpToForm('W-0B')">
@@ -5197,22 +5201,22 @@
           </button>
           <button type="button" class="forms-index-item" onclick="jumpToForm('W-1')">
             <span class="fi-code">Form W-1</span>
-            <span class="fi-desc"><strong>Voluntary Extra-Care Household Register (Locked Only)</strong><small>Confidential functional needs (GH 22.4.5 — zero diagnoses, zero abuse entries)</small></span>
+            <span class="fi-desc"><strong>Extra-Care Household List (Locked Paper Only)</strong><small>Confidential functional needs (GH 22.4.5 — zero diagnoses, zero abuse entries)</small></span>
             <span class="fi-go">Open &rarr;</span>
           </button>
           <button type="button" class="forms-index-item" onclick="jumpToForm('W-2/3')">
             <span class="fi-code">Form W-2/3</span>
-            <span class="fi-desc"><strong>Voluntary Equipment, Skills &amp; RS Care Pools</strong><small>Q1 5th-Sunday sign-up: power stations, chainsaws, medical, host homes, coolers</small></span>
+            <span class="fi-desc"><strong>Ward Equipment &amp; Helper Pools</strong><small>Q1 5th-Sunday sign-up: power stations, chainsaws, medical, host homes, coolers</small></span>
             <span class="fi-go">Open &rarr;</span>
           </button>
           <button type="button" class="forms-index-item" onclick="jumpToForm('W-4/6')">
             <span class="fi-code">Form W-4/6</span>
-            <span class="fi-desc"><strong>Ministering District Check-In Rollup &amp; Live Care Board</strong><small>EQ/RS Ministering Districts (Green/Yellow/Red rollup), work-crew &amp; battery loan log</small></span>
+            <span class="fi-desc"><strong>Ministering Check-In Board &amp; Care Log</strong><small>EQ/RS Ministering Districts (Green/Yellow/Red rollup), work-crew &amp; battery loan log</small></span>
             <span class="fi-go">Open &rarr;</span>
           </button>
           <button type="button" class="forms-index-item" onclick="jumpToForm('W-5')">
             <span class="fi-code">Form W-5</span>
-            <span class="fi-desc"><strong>Ward &rarr; Stake Anonymized Care Update (Zero Names)</strong><small>1-page headcount &amp; unmet-needs slip sent at T+60m / T+4h (and Mar 31 audit)</small></span>
+            <span class="fi-desc"><strong>Ward Status Report to Stake (Zero Names)</strong><small>1-page headcount &amp; unmet-needs slip sent at T+60m / T+4h (and Mar 31 audit)</small></span>
             <span class="fi-go">Open &rarr;</span>
           </button>
         </div>
@@ -5223,7 +5227,7 @@
         <div class="forms-index-list">
           <button type="button" class="forms-index-item" onclick="jumpToForm('S-A')">
             <span class="fi-code">Sheet S-A / S-0</span>
-            <span class="fi-desc"><strong>Stake Presidency Command &amp; Succession</strong><small>First-hour keys, Area escalation, meetinghouse shelter approval &amp; roster</small></span>
+            <span class="fi-desc"><strong>Stake Command Sheet &amp; Succession</strong><small>First-hour keys, Area escalation, meetinghouse shelter approval &amp; roster</small></span>
             <span class="fi-go">Open &rarr;</span>
           </button>
           <button type="button" class="forms-index-item" onclick="jumpToForm('S-3')">
@@ -5399,7 +5403,7 @@
       <ul>
         <li><strong>Form M-1:</strong> Your 1-page printable Household Fridge Card (Standard or 15pt Senior Large Print).</li>
         <li><strong>Green / Yellow / Red:</strong> Simple window/check-in codes — Safe (Green), Safe but Need Help (Yellow), Urgent Danger/911 (Red).</li>
-        <li><strong>Walkie-Talkies (FRS Ch 1–7, Tone 0):</strong> License-free family radios. Each of the 7 Wards has its own channel (<code>Ch 1–7</code>) with privacy code OFF (<code>Tone 0</code>) so any radio works at 2:00 AM.</li>
+        <li><strong>Walkie-Talkies (FRS Ch 1–7, Tone 0):</strong> License-free family radios. Each of the 7 Wards has its own channel (<code>Ch 1–7</code>) with privacy code OFF (<code>Tone 0</code>) so any radio works in an outage.</li>
         <li><strong>HAM Radio (<code>145.230</code> / <code>146.580</code> / <code>147.340 MHz</code>):</strong> Licensed volunteer radio operators who connect Wards to Stake Command &amp; City EOC when cell towers fail.</li>
         <li><strong>Extra-Care Codes (<code>SN-1</code> to <code>SN-8</code>):</strong> Simple voluntary support categories (medical power, insulin, rides, solo living, infants, hearing/vision/language)—never medical diagnoses.</li>
         <li><strong>Ward Summary Slip (<code>Form W-5</code>):</strong> A 1-page headcount slip with <em>zero member names</em> sent from Ward to Stake at Hour 1 and Hour 4.</li>
@@ -5688,8 +5692,8 @@
         const cmdBtn = document.getElementById('em-btn-command');
         if (cmdBtn) {
           cmdBtn.textContent = role === 'stake'
-            ? '2. Stake Command (Sheets S-A/S-B)'
-            : '2. Ward Command (Form W-0/0B)';
+            ? '2. Stake Command Sheet (S-A/S-B)'
+            : '2. Ward Command Sheet (W-0)';
         }
         if (role === 'member' && document.body.getAttribute('data-crisis-view') === 'command') {
           setCrisisSubView('home');
@@ -5725,7 +5729,7 @@
         const btn = document.getElementById('btn-crisis-mode');
         const txt = document.getElementById('crisis-btn-text');
         if (btn) btn.setAttribute('aria-checked', on ? 'true' : 'false');
-        if (txt) txt.textContent = on ? 'EMERGENCY MODE — 0–60 Min Actions' : 'MODE: PEACETIME & RECOVERY (Tap for Emergency Only)';
+        if (txt) txt.textContent = on ? 'EMERGENCY MODE — 0–60 Min Actions' : 'Emergency Mode — Practice & Crisis';
         try { localStorage.setItem('crossroads_v3_crisis', on ? '1' : '0'); } catch (e) {}
         if (on) {
           syncEmergencyLeaderSwitch();
@@ -5835,13 +5839,13 @@
         const isFile = location.protocol === 'file:';
         const online = navigator.onLine;
         if (isFile) {
-          badge.textContent = (online ? 'Online' : 'Offline') + ' • Opened as Local File (Print Form M-1 for Backup)';
+          badge.textContent = (online ? 'Online' : 'Offline') + ' • Opened as Local File (Print Fridge Card for Backup)';
           badge.classList.add('warn');
         } else if (!online) {
           badge.textContent = 'Offline Mode — Showing Device Copy';
           badge.classList.add('warn');
         } else {
-          badge.textContent = 'Online • Web App Ready (Print Form M-1 for Blackout)';
+          badge.textContent = 'Online • Web App Ready (Print Fridge Card for Blackout)';
           badge.classList.remove('warn');
         }
       }
