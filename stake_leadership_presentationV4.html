@@ -319,21 +319,61 @@
       border-bottom: 2px solid var(--slate-200);
       box-shadow: 0 2px 4px rgba(15,23,42,0.04);
     }
+    .help-menu-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .help-popover {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 210px;
+      background: #ffffff;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+      padding: 6px;
+      z-index: 200;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .help-popover.open { display: flex; }
+    .help-popover-item {
+      width: 100%;
+      text-align: left;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .help-popover-item:hover, .help-popover-item:focus-visible {
+      background: #eff6ff;
+      outline: none;
+    }
+    #em-status-strip #m1-status-composer .status-btn-row { display: none; }
     .tab-nav {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 8px 14px;
+      padding: 4px 14px 0;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
+      gap: 4px;
     }
     .tab-btn {
       min-height: 48px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1.5px solid var(--slate-200);
-      background: var(--slate-50);
-      color: var(--slate-900);
+      padding: 8px 10px 9px;
+      border-radius: 8px 8px 0 0;
+      border: none;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--slate-700);
       font-weight: 700;
       font-size: 0.88rem;
       line-height: 1.2;
@@ -344,19 +384,20 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
     .tab-btn small {
       font-size: 0.72rem;
       font-weight: 600;
-      color: var(--slate-700);
+      color: var(--slate-600);
     }
-    .tab-btn:hover { background: var(--navy-light); border-color: var(--navy-mid); }
+    .tab-btn:hover { background: #f1f5f9; color: var(--navy); border-bottom-color: #94a3b8; }
     .tab-btn[aria-selected="true"] {
-      background: var(--navy);
-      color: var(--white);
-      border-color: var(--navy);
+      background: #eff6ff;
+      color: var(--navy);
+      border-bottom: 3px solid var(--navy);
     }
-    .tab-btn[aria-selected="true"] small { color: #dbeafe; }
+    .tab-btn[aria-selected="true"] small { color: var(--navy-mid); }
 
     /* ===== OFFLINE BANNER & CRISIS MODE RULES ===== */
     .offline-banner {
@@ -1330,7 +1371,9 @@
       body.print-profile-stake-action-list #panel-stake,
       body.print-profile-stake-action-list #stake-pane-4b,
       body.print-profile-stake-action-list [data-print-item="stake-action-list"] { display: block !important; }
-      body.print-profile-stake-action-list #stake-pane-4b .drawer { display: none !important; }
+      body.print-profile-stake-action-list #stake-pane-4b .drawer,
+      body.print-profile-stake-action-list #stake-pane-4b #acc-stake-tabletop,
+      body.print-profile-stake-action-list #stake-pane-4b .acc-toolbar { display: none !important; }
       body.print-profile-stake-action-list .progress-bar-wrap,
       body.print-profile-stake-action-list .progress-bar-fill {
         -webkit-print-color-adjust: exact;
@@ -1537,25 +1580,35 @@
     .ward-subtabs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      gap: 5px;
       margin-bottom: 16px;
+      padding: 5px;
+      background: #eef2f7;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
     }
     .ward-subtab-btn {
-      min-height: 48px;
+      min-height: 44px;
       padding: 8px 12px;
-      border-radius: 8px;
-      border: 2px solid var(--slate-200);
-      background: var(--white);
-      color: var(--slate-900);
-      font-weight: 800;
-      font-size: 0.88rem;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--slate-700);
+      font-weight: 700;
+      font-size: 0.86rem;
       cursor: pointer;
       text-align: center;
+      transition: background 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
     }
-    .ward-subtab-btn small { display: block; font-size: 0.74rem; font-weight: 600; color: var(--slate-600); }
-    .ward-subtab-btn:hover { background: var(--navy-light); border-color: var(--navy-mid); }
-    .ward-subtab-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
-    .ward-subtab-btn.active small { color: #dbeafe; }
+    .ward-subtab-btn small { display: block; font-size: 0.73rem; font-weight: 600; color: var(--slate-600); }
+    .ward-subtab-btn:hover { background: rgba(255,255,255,0.7); color: var(--navy); }
+    .ward-subtab-btn.active {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #cbd5e1;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+    .ward-subtab-btn.active small { color: var(--teal); }
     .ward-subpane { display: none; }
     .ward-subpane.active { display: block; }
     .member-subpane { display: none; }
@@ -2229,10 +2282,15 @@
 
     <div class="utility-group">
       <button type="button" id="btn-print-kit" class="util-btn" onclick="openModal('print-modal')">Print Kit</button>
-      <button type="button" id="btn-large-text" class="util-btn" aria-pressed="false">A+ Larger Text</button>
+      <button type="button" id="btn-large-text" class="util-btn" aria-pressed="false">A+ Text</button>
       <button type="button" id="btn-forms-index" class="util-btn" data-leader-only="true" onclick="openModal('forms-modal')">Forms Index</button>
-      <button type="button" class="util-btn" onclick="openModal('glossary-modal')">Plain-English Guide</button>
-      <button type="button" class="util-btn" onclick="openModal('a2hs-modal')">Save to Phone</button>
+      <div class="help-menu-wrap">
+        <button type="button" id="btn-help-menu" class="util-btn" aria-expanded="false" aria-haspopup="menu" aria-controls="help-popover" onclick="toggleHelpMenu()">Help &#9662;</button>
+        <div id="help-popover" class="help-popover" role="menu" aria-label="Help options">
+          <button type="button" class="help-popover-item" role="menuitem" onclick="closeHelpMenu(); openModal('glossary-modal')">Plain-English Guide</button>
+          <button type="button" class="help-popover-item" role="menuitem" onclick="closeHelpMenu(); openModal('a2hs-modal')">Save to Phone</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -3622,10 +3680,20 @@
 
       <!-- ===== SUB-TAB 3B: YEAR-ROUND MINISTERING, 90-DAY LAUNCH & PREP ===== -->
       <div id="ward-pane-3b" class="ward-subpane ward-nonprint" data-mode="prep">
+        <div class="acc-toolbar screen-only" role="region" aria-label="Ward year-round section controls">
+          <strong style="color:var(--navy); font-size:0.9rem;">Ward Year-Round Sections (3):</strong>
+          <button type="button" id="btn-ward3b-acc-toggle" class="btn btn-outline" style="min-height:38px; padding:5px 12px; font-size:0.82rem;" onclick="toggleAllAccordions('#ward-pane-3b', this)">Expand All</button>
+        </div>
 
-        <!-- ROLE-LABELED 4-HORIZON EQ & RS MINISTERING PLAYBOOK (ZERO SEMICOLON WALLS) -->
-        <div class="card card-safe">
-          <h2>How Ward EQ &amp; RS Minister Across All 4 Horizons (Role-Separated Actions)</h2>
+        <!-- ROLE-LABELED 4-HORIZON EQ & RS MINISTERING PLAYBOOK -->
+        <details class="section-accordion" id="acc-ward-4h" open>
+          <summary>
+            <span class="acc-title"><span class="acc-chevron" aria-hidden="true">&#9654;</span>1. How Ward EQ &amp; RS Minister Across All 4 Horizons</span>
+            <span class="acc-badge">Role-Separated Actions</span>
+          </summary>
+          <div class="acc-body">
+          <div class="card card-safe" style="margin:0;">
+          <h2 style="margin-top:0;">How Ward EQ &amp; RS Minister Across All 4 Horizons (Role-Separated Actions)</h2>
           <p style="font-size:0.88rem;"><strong>Dignified <code>GH 21.3</code> Conversation Starter:</strong> <em>&ldquo;Our ward wants to make sure that if the power ever goes out in a storm, nobody feels forgotten. Is there any practical way we could look out for your household—like backup power, refrigerated meds, a ride, or just a quick door knock?&rdquo;</em></p>
 
           <div class="grid-2" style="margin-top:8px; font-size:0.84rem;">
@@ -3674,10 +3742,18 @@
             </div>
           </div>
         </div>
+          </div>
+        </details>
 
-        <!-- RESTORED V1 FIRST 90 DAYS 7-STEP LAUNCH CHECKLIST (INTERACTIVE) -->
-        <div class="card">
-          <h2>First 90 Days: 7-Step Ward Launch Checklist (Saves Automatically)</h2>
+        <!-- FIRST 90 DAYS 7-STEP LAUNCH CHECKLIST (INTERACTIVE) -->
+        <details class="section-accordion" id="acc-ward-90d">
+          <summary>
+            <span class="acc-title"><span class="acc-chevron" aria-hidden="true">&#9654;</span>2. First 90 Days: 7-Step Ward Launch Checklist</span>
+            <span class="acc-badge" id="acc-badge-ward90">0/7 done</span>
+          </summary>
+          <div class="acc-body">
+          <div class="card" style="margin:0;">
+          <h2 style="margin-top:0;">First 90 Days: 7-Step Ward Launch Checklist (Saves Automatically)</h2>
           <div style="font-size:0.82rem; font-weight:700; color:var(--navy-mid);" id="ward-launch-count">0 of 7 complete</div>
           <div class="progress-bar-wrap"><div class="progress-bar-fill" id="ward-launch-bar" style="background:var(--navy-mid);"></div></div>
           <ul class="check-list" style="font-size:0.86rem;">
@@ -3690,10 +3766,18 @@
             <li><input type="checkbox" data-check-group="ward90" data-save-key="v4_w90_7"><label><strong>Step 7 (Days 86–90):</strong> Submit anonymized <strong>Form W-5</strong> (zero names) to Stake Prep Rep by <strong>March 31</strong> (11th Ward Single Adult: quarterly/semi-annual).</label></li>
           </ul>
         </div>
+          </div>
+        </details>
 
         <!-- UNIFIED YEAR-ROUND 4-QUARTER RHYTHM, GRAB-AND-GO NIGHTS, ONBOARDING & 5TH-SUNDAY FLOW -->
-        <div class="card">
-          <h2>Year-Round Ward Rhythm, Onboarding &amp; Teaching Guide</h2>
+        <details class="section-accordion" id="acc-ward-rhythm">
+          <summary>
+            <span class="acc-title"><span class="acc-chevron" aria-hidden="true">&#9654;</span>3. Year-Round Ward Rhythm, Onboarding &amp; 45-Min Teaching Guide</span>
+            <span class="acc-badge">Calendar &amp; 5th-Sunday Script</span>
+          </summary>
+          <div class="acc-body">
+          <div class="card" style="margin:0;">
+          <h2 style="margin-top:0;">Year-Round Ward Rhythm, Onboarding &amp; Teaching Guide</h2>
           <p style="font-size:0.86rem;">Respects 2nd/4th Sunday General Conference lessons (<code>GH 8.2.1.2 &amp; 9.2.1.2</code>). Empower <strong>RS Service &amp; Activities Coordinators (<code>GH 9.3.3</code>)</strong> and your <strong>Ward Specialist (<code>GH 22.6.4</code>)</strong>.</p>
           <div class="grid-2" style="font-size:0.84rem;">
             <div>
@@ -3724,14 +3808,17 @@
 
               <h3>45-Min 5th-Sunday / Activity Night Teaching Flow</h3>
               <ol style="margin-bottom:0;">
-                <li><strong>Min 0–10:</strong> Hand out printed <strong>Form M-1</strong> (keep a <strong>15pt stack</strong> at door); read D&amp;C 38:30, 15-Sec Tree &amp; <code>GH 35.5.5</code> chapel rule.</li>
-                <li><strong>Min 10–25:</strong> Fill out <code>Form M-1</code> live; pair youth with seniors for Everbridge/landline signup.</li>
-                <li><strong>Min 25–38:</strong> 3-Cohort Peer Show-and-Tell (4 min each: Family Skyward/commuter; Single/Solo 1-shelf/hub rule; Senior 2.5-gal siphon/Care Slip).</li>
-                <li><strong>Min 38–45:</strong> Circle <strong>1 Tier-A Quick Win</strong> &amp; drop optional 2-min <code>W-2/3</code> slips at exit.</li>
+                <li><strong>Min 0–10:</strong> Hand out the printed <strong>1-sheet double-sided Member Fridge Card</strong> (keep a <strong>15pt Large-Print stack</strong> &amp; <strong>Espa&ntilde;ol</strong> copies at the door); read D&amp;C 38:30 &amp; the <code>GH 35.5.5</code> chapel rule.</li>
+                <li><strong>Min 10–15 (3-Min Peacetime Phone Drill):</strong> Have everyone open the red <strong>Emergency Mode &mdash; Practice &amp; Crisis</strong> bar on their phone, tap <strong>Flooding / Flash Flood</strong> (or Earthquake), and preview the 1-tap Green/Yellow/Red check-in so it feels calm and familiar before a crisis.</li>
+                <li><strong>Min 15–28:</strong> Fill out the <strong>Member Fridge Card</strong> live; pair youth with seniors for Everbridge/landline signup.</li>
+                <li><strong>Min 28–39:</strong> 3-Cohort Peer Show-and-Tell (~3.5 min each: Family Skyward/commuter; <strong>Single / Solo (11th Ward)</strong> 1-shelf/apartment &amp; buddy rule; Senior 2.5-gal siphon/Care Slip).</li>
+                <li><strong>Min 39–45:</strong> Circle <strong>1 Tier-A Quick Win</strong> &amp; drop optional 2-min <code>W-2/3</code> slips (incl. Pool 5 sump pumps/filters) at exit.</li>
               </ol>
             </div>
           </div>
         </div>
+          </div>
+        </details>
       </div><!-- end #ward-pane-3b -->
 
       <!-- ===== SUB-TAB 3C: PRINTABLE OFFLINE WARD BINDER FORMS (W-1 TO W-5) ===== -->
@@ -4518,6 +4605,10 @@
 
       <!-- ===== SUB-TAB 4B: STAKE ROLLOUT ACTION LIST & MAINTENANCE CADENCE (PEACETIME ONLY) ===== -->
       <div id="stake-pane-4b" role="tabpanel" aria-labelledby="stake-tab-4b" class="stake-subpane" data-mode="prep">
+        <div class="acc-toolbar screen-only" role="region" aria-label="Stake governance section controls">
+          <strong style="color:var(--navy); font-size:0.9rem;">Stake Governance Sections (3):</strong>
+          <button type="button" id="btn-stake4b-acc-toggle" class="btn btn-outline" style="min-height:38px; padding:5px 12px; font-size:0.82rem;" onclick="toggleAllAccordions('#stake-pane-4b', this)">Expand All</button>
+        </div>
         <div id="stake-action-sheet" class="sheet-box" data-print-item="stake-action-list">
           <div class="sheet-header">
             <div>
@@ -4530,6 +4621,12 @@
           </div>
           <p style="font-size:0.86rem; margin:0 0 8px;">Track how to enact, roll out, and maintain our Stake plan across all 3 phases. Every item has <strong>one accountable Stake role</strong>, editable owner name &amp; due date (auto-saved locally), verified contacts ("who to talk to"), and concrete completion criteria. Vanishes automatically in Emergency Mode and Stake Command Kit printouts.</p>
 
+          <details class="section-accordion" id="acc-stake-actions" open>
+            <summary>
+              <span class="acc-title"><span class="acc-chevron" aria-hidden="true">&#9654;</span>1. 12-Item Stake Rollout Action List (Phases 1&ndash;3)</span>
+              <span class="acc-badge" id="acc-badge-stakeact">0/12 done</span>
+            </summary>
+            <div class="acc-body">
           <div style="font-size:0.84rem; font-weight:800; color:var(--green);" id="stake-action-count">0 of 12 complete (0%)</div>
           <div class="progress-bar-wrap" style="margin-bottom:10px;"><div class="progress-bar-fill" id="stake-action-bar"></div></div>
 
@@ -4620,8 +4717,17 @@
             </table>
           </div>
 
+            </div>
+          </details>
+
           <!-- UNIFIED PRACTICE & MAINTENANCE FREQUENCY CADENCE (ALL 3 TIERS) -->
-          <h3 style="margin-top:12px;">Unified Practice &amp; Maintenance Frequency Cadence (Personal &bull; Ward &bull; Stake)</h3>
+          <details class="section-accordion" id="acc-stake-cadence">
+            <summary>
+              <span class="acc-title"><span class="acc-chevron" aria-hidden="true">&#9654;</span>2. Unified Practice &amp; Maintenance Frequency Cadence &amp; Transition Gates</span>
+              <span class="acc-badge">Personal &bull; Ward &bull; Stake</span>
+            </summary>
+            <div class="acc-body">
+          <h3 style="margin-top:0;">Unified Practice &amp; Maintenance Frequency Cadence (Personal &bull; Ward &bull; Stake)</h3>
           <div class="table-wrap">
             <table style="font-size:0.8rem;">
               <thead>
@@ -4662,13 +4768,18 @@
           <p style="font-size:0.82rem; margin:8px 0 0; background:#f8fafc; padding:8px 10px; border-radius:6px; border:1px solid #cbd5e1;">
             <strong>Stake Operational Transition Gates:</strong> At <strong>T+72 Hours</strong>, pivot from acute intake to sustained welfare (Bishops' Storehouse pallets, inter-stake Lehi/AF billeting, rotating charging/cooling hubs, skilled trade crews). At <strong>T+14 Days</strong>, stand down emergency radio nets, support long-term emotional/financial recovery, and hold a <strong>30-minute Stake Council After-Action Review</strong> feeding max 3 lessons back into this action list.
           </p>
+            </div>
+          </details>
           <div class="print-footer-stamp print-only">Crossroads Stake EOP V4 • Stake Rollout Action List &amp; Maintenance Cadence • Stake Council Handout</div>
         </div>
 
       <!-- COLLAPSED SCRIPTS ONLY: 10-MIN ONBOARDING & 60-MIN ANNUAL TABLETOP FACILITATOR GUIDE -->
-      <details class="drawer" data-mode="prep">
-        <summary>10-Min New Stake Leader Onboarding &amp; 60-Min Annual Tabletop Facilitator Script (With 4 Disruption Clusters) &#9662;</summary>
-        <div class="drawer-body">
+      <details class="section-accordion" id="acc-stake-tabletop" data-mode="prep">
+        <summary>
+          <span class="acc-title"><span class="acc-chevron" aria-hidden="true">&#9654;</span>3. 10-Min New Stake Leader Onboarding &amp; 60-Min Annual Tabletop Facilitator Script</span>
+          <span class="acc-badge">Facilitator Guide</span>
+        </summary>
+        <div class="acc-body">
           <h3 style="margin-top:0;">10-Minute New Stake Leader Onboarding</h3>
           <p><strong>Min 0–3:</strong> Read your half of <code>Sheet S-A</code> or <code>S-B</code> and confirm your West-of-River Backup Lead. <strong>Min 3–7:</strong> Verify off-site Go-Binder, mechanical keys/fobs (Track 1), Shay Park 12V Go-Box custodian (Track 3 / Prep Rep), or Saratoga View DON contact (Track 2). <strong>Min 7–10:</strong> Review the 3 red-line fences (HC inspects/SP opens <code>GH 35.5.5</code>; Bishops hold Storehouse keys <code>GH 22.6.1</code>; SP+Area Comms sole media voice).</p>
 
@@ -6024,6 +6135,28 @@
         restoreAccordionsAfterPrint();
       });
 
+      window.toggleHelpMenu = function () {
+        const pop = document.getElementById('help-popover');
+        const btn = document.getElementById('btn-help-menu');
+        if (!pop || !btn) return;
+        const next = !pop.classList.contains('open');
+        pop.classList.toggle('open', next);
+        btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+      };
+      window.closeHelpMenu = function () {
+        const pop = document.getElementById('help-popover');
+        const btn = document.getElementById('btn-help-menu');
+        if (pop) pop.classList.remove('open');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      };
+      document.addEventListener('click', function (e) {
+        const wrap = document.querySelector('.help-menu-wrap');
+        if (wrap && !wrap.contains(e.target)) closeHelpMenu();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeHelpMenu();
+      });
+
       window.toggleAllAccordions = function (containerSel, btn) {
         const list = Array.from(document.querySelectorAll(containerSel + ' details.section-accordion'));
         if (!list.length) return;
@@ -6077,6 +6210,14 @@
           if (g.id === 'kit72') {
             const b = document.getElementById('acc-badge-kit');
             if (b) b.textContent = checked + '/' + total + ' kit';
+          }
+          if (g.id === 'ward90') {
+            const b = document.getElementById('acc-badge-ward90');
+            if (b) b.textContent = checked + '/' + total + ' done';
+          }
+          if (g.id === 'stakeAction') {
+            const b = document.getElementById('acc-badge-stakeact');
+            if (b) b.textContent = checked + '/' + total + ' done';
           }
         });
         if (typeof syncMemberContactsSummary === 'function') syncMemberContactsSummary();
